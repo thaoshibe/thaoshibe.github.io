@@ -53,7 +53,7 @@
       08-01 08-03 08-04 08-05 08-06 08-07 08-08 08-10 08-11 08-12 08-13 08-14 08-15 08-17 08-18 08-19 08-20 08-21 08-22 08-23 08-24 08-25 08-26 08-27 08-28 08-29 08-31
       09-01 09-02 09-03 09-04 09-06 09-07 09-08 09-09 09-10 09-11 09-12 09-13 09-14 09-15 09-16 09-17 09-18 09-19 09-20 09-21 09-22 09-23 09-24 09-25 09-26 09-27 09-28 09-29 09-30
       10-01 10-02 10-03 10-04 10-05 10-06 10-07 10-08 10-09 10-10 10-12 10-13 10-14 10-15 10-16 10-18 10-19 10-20 10-21 10-22 10-23 10-24 10-25 10-26 10-27 10-28 10-29 10-30 10-31
-      11-02 11-03 11-04 11-05 11-06 11-07 11-08 11-09 11-10 11-11 11-12 11-13
+      11-02 11-03 11-04 11-05 11-06 11-07 11-08 11-09 11-10 11-11 11-12 11-13 11-16 11-23
     `
   };
 
@@ -173,6 +173,7 @@
     "really-sad":  { color: "#5b7fb5", label: "really sad" },
     lazy:          { color: "#df91a9", label: "lazy" },
     tired:         { color: "#9c7a54", label: "tired" },
+    sick:          { color: "#b1a0bd", label: "sick" },
     stressed:      { color: "#ef8354", label: "stressed" },
     terrible:      { color: "#d4614e", label: "terrible" }
   };
@@ -270,7 +271,17 @@
     "2026-11-10": { mood: "hard-working", note: "super hard-working", color: "#354f32" },
     "2026-11-11": { mood: "hard-working", note: "super hard-working", color: "#354f32" },
     "2026-11-12": { mood: "hard-working", note: "super hard-working", color: "#354f32" },
-    "2026-11-13": { mood: "hard-working", note: "super hard-working", color: "#354f32" }
+    "2026-11-13": { mood: "hard-working", note: "super hard-working", color: "#354f32" },
+    "2026-11-14": "sick",
+    "2026-11-15": "sick",
+    "2026-11-16": { mood: ["sick", "hard-working"] },
+    "2026-11-17": "sick",
+    "2026-11-18": "sick",
+    "2026-11-19": "sick",
+    "2026-11-20": "sick",
+    "2026-11-21": "sick",
+    "2026-11-22": "sick",
+    "2026-11-23": "sick"
     // add a new line each day, e.g. "2026-08-16": "really-good",
     // two moods? pass an array: "2026-08-16": { mood: ["tired", "hard-working"] }
   };
@@ -349,6 +360,20 @@
     label: `Went to work ${workdayStyles[2026].emoji}`,
     description: "Started life-of-thao — the first colored pixel."
   };
+
+  days["2026-11-18"] = {
+    color: "#d49a70",
+    label: "Flew to SJC",
+    description: "Did not go to work."
+  };
+
+  for (const key of ["2026-11-21", "2026-11-22"]) {
+    days[key] = {
+      color: "#d49a70",
+      label: "Went to SF",
+      description: "Did not go to work."
+    };
+  }
 
   days["2022-08-08"] = {
     color: "#b22234",
