@@ -94,8 +94,9 @@ h2 { margin: 0 0 10px; font-size: 16px; font-weight: 500; }
 .day { width: var(--pixel-size); height: var(--pixel-size); padding: 0; border: 1px solid var(--line); border-radius: 2px; background: rgba(255,255,255,.45); }
 .day.ghost { border-color: var(--ghost-pixel-line); background: var(--ghost-pixel-fill); }
 .day.outside-year { visibility: hidden; }
-.day.colored { border-color: transparent; background: var(--day-color); cursor: pointer; }
-.day.colored:hover, .day.colored:focus-visible { outline: 2px solid #555; outline-offset: 1px; }
+button.day { cursor: pointer; }
+.day.colored { border-color: transparent; background: var(--day-color); }
+button.day:hover, button.day:focus-visible { outline: 2px solid #555; outline-offset: 1px; }
 /* Recovered Trello + Pomello days: same gray as GitHub, marked with a light grid. */
 .day.colored[data-pattern="grid"] {
   background-color: var(--grid-fill);

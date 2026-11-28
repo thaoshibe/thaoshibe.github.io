@@ -285,7 +285,8 @@
     "2026-11-24": "terrible",
     "2026-11-25": "neutral",
     "2026-11-26": { mood: "neutral", note: "Y back to China" },
-    "2026-11-27": "neutral"
+    "2026-11-27": "neutral",
+    "2026-11-28": { mood: "neutral", note: "Fly back to Madison" }
     // add a new line each day, e.g. "2026-08-16": "really-good",
     // two moods? pass an array: "2026-08-16": { mood: ["tired", "hard-working"] }
   };
@@ -366,14 +367,12 @@
   };
 
   days["2026-11-18"] = {
-    color: "#d49a70",
     label: "Flew to SJC",
     description: "Did not go to work."
   };
 
   for (const key of ["2026-11-21", "2026-11-22"]) {
     days[key] = {
-      color: "#d49a70",
       label: "Went to SF",
       description: "Did not go to work."
     };
