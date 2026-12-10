@@ -41,7 +41,7 @@
       if (y === nowYear) cls += ' is-now';
       var m = milestones[y];
       var title = m ? y + ' · ' + m.symbol : String(y);
-      if (y === nowYear && !m) title = y + ' · hiện tại';
+      if (y === nowYear && !m) title = y + ' · hiện tại / today';
       cubes += '<span class="' + cls + (m ? ' is-milestone' : '') +
         '" title="' + escapeHtml(title) + '"' +
         (m ? ' data-emoji="' + escapeHtml(m.symbol) + '"' : '') + '></span>';
@@ -62,9 +62,17 @@
   function renderSite(site) {
     if (site.brand) {
       document.title = site.brand;
-      document.getElementById('brand').textContent = site.brand;
+      document.getElementById('brand').innerHTML = escapeHtml(site.brand) +
+        (site.brandEn ? '<span class="brand-translation" lang="en">' + escapeHtml(site.brandEn) + '</span>' : '');
     }
-    document.getElementById('tagline').textContent = site.tagline || '';
+    var tagline = escapeHtml(site.tagline || '');
+    var link = site.taglineLink;
+    if (link && link.text && link.url) {
+      tagline = tagline.replace(escapeHtml(link.text),
+        '<a href="' + escapeHtml(link.url) + '">' + escapeHtml(link.text) + '</a>');
+    }
+    document.getElementById('tagline').innerHTML = tagline +
+      (site.taglineEn ? '<span class="tagline-translation" lang="en">' + escapeHtml(site.taglineEn) + '</span>' : '');
 
     var footer = site.footer || {};
     document.getElementById('footer').innerHTML = escapeHtml(footer.text || '') +
@@ -73,29 +81,71 @@
     renderTimeline(site.timeline);
   }
 
+  function postUrl(post, language) {
+    var href = post.url || ('./post.html?post=' + encodeURIComponent(post.slug));
+    var original = post.language === 'en' ? 'en' : 'vi';
+    if (language === original) return href;
+    var translation = (post.translations || {})[language] || {};
+    var url = new URL(href, location.href);
+    if (translation.anchor) {
+      url.hash = encodeURIComponent(translation.anchor);
+    } else {
+      url.searchParams.set('lang', language);
+    }
+    return url.href;
+  }
+
   function renderPosts(posts, memories) {
     if (!posts.length) {
-      list.innerHTML = '<p class="post-status">album vẫn đang chờ câu chuyện đầu tiên.</p>';
+      list.innerHTML = '<p class="post-status">album vẫn đang chờ câu chuyện đầu tiên.<br><span lang="en">The album is waiting for its first story.</span></p>';
       return;
     }
 
-    list.innerHTML = posts.map(function (post, index) {
+    var rows = posts.map(function (post, index) {
       var soon = post.status !== 'live';
-      var tag = soon ? 'div' : 'a';
-      var href = post.url || ('./post.html?post=' + encodeURIComponent(post.slug));
+      var original = post.language === 'en' ? 'en' : 'vi';
+      var translations = post.translations || {};
+      var englishTitle = original === 'en' ? post.title :
+        (translations.en && translations.en.title) || post.titleEn;
+      var vietnameseTitle = original === 'vi' ? post.title :
+        (translations.vi && translations.vi.title) || post.titleVi;
       var status = soon && post.status ? '<span class="row-status">[' + escapeHtml(post.status) + ']</span> ' : '';
+      var titles = ['vi', 'en'].map(function (language) {
+        var title = language === 'vi' ? vietnameseTitle : englishTitle;
+        if (!title) return '';
+        var available = language === original || !!translations[language];
+        var text = escapeHtml(title);
+        if (!soon && available) {
+          text = '<a href="' + escapeHtml(postUrl(post, language)) + '">' + text + '</a>';
+        }
+        return '<div class="row-title' + (language === 'en' ? ' row-title-en' : '') +
+          '" lang="' + language + '">' + (language === original ? status : '') +
+          (language === 'en' ? '<span class="row-language-label" aria-hidden="true">↳ EN · </span>' : '') +
+          text + '</div>';
+      }).join('');
       var memory = memories.find(function (item) { return item.post === post.slug; });
       var picture = memory ?
         '<figure class="side-memory memory-' + (memory.side || (index % 2 ? 'right' : 'left')) + ' memory-' + (memory.variation || ((index % 4) + 1)) + '" aria-hidden="true">' +
           '<img src="' + escapeHtml(memory.src) + '" alt="" loading="lazy" />' +
+          (memory.caption ? '<figcaption>' + escapeHtml(memory.caption) + '</figcaption>' : '') +
         '</figure>' : '';
 
-      return '<' + tag + ' class="post-row' + (soon ? ' soon' : '') + '"' +
-        (soon ? '' : ' href="' + escapeHtml(href) + '"') + '>' +
-        '<div class="row-title">' + status + escapeHtml(post.title) + '</div>' +
-        (post.excerpt ? '<div class="row-summary">' + escapeHtml(post.excerpt) + '</div>' : '') +
-        picture + '</' + tag + '>';
-    }).join('');
+      var englishExcerpt = original === 'en' ? post.excerpt :
+        (translations.en && translations.en.excerpt) || post.excerptEn;
+      var vietnameseExcerpt = original === 'vi' ? post.excerpt :
+        (translations.vi && translations.vi.excerpt) || post.excerptVi;
+      return '<div class="post-row' + (soon ? ' soon' : '') + '">' +
+        titles +
+        (vietnameseExcerpt ? '<div class="row-summary" lang="vi">' + escapeHtml(vietnameseExcerpt) + '</div>' : '') +
+        (englishExcerpt ? '<div class="row-summary" lang="en">' + escapeHtml(englishExcerpt) + '</div>' : '') +
+        picture + '</div>';
+    });
+    var isSoon = function (post) { return post.status !== 'live'; };
+    var published = rows.filter(function (row, index) { return !isSoon(posts[index]); });
+    var upcoming = rows.filter(function (row, index) { return isSoon(posts[index]); });
+    list.innerHTML = published.join('') + (upcoming.length ?
+      '<div class="soon-deck"><div class="soon-deck-label">sắp viết · <span lang="en">coming soon</span></div>' +
+      upcoming.join('') + '</div>' : '');
   }
 
   fetch('./posts.json?_=' + Date.now())
@@ -108,7 +158,7 @@
       renderPosts(data.posts || [], (data.site && data.site.landingImages) || []);
     })
     .catch(function (error) {
-      list.innerHTML = '<p class="post-status">Không mở được album — hãy thử lại một chút nha.</p>';
+      list.innerHTML = '<p class="post-status">Không mở được album — hãy thử lại một chút nha.<br><span lang="en">The album could not load — please try again.</span></p>';
       console.error(error);
     });
 })();

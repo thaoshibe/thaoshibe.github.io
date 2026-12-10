@@ -315,7 +315,7 @@
                   <br>&nbsp;&nbsp;&nbsp;&nbsp;. <span class="research-keyword">understand</span> users' concepts/ environments/ etc. (e.g., <a href="https://thaoshibe.github.io/YoLLaVA/">yo'llava</a>, <a href="https://thaoshibe.github.io/YoChameleon/">yo'chameleon</a>);
                   <!-- <br>&nbsp;&nbsp;&nbsp;&nbsp;. perceive the world in the same "unusual" way as humans do [<a href="https://thaoshibe.github.io/relsim/">CVPR'26</a>]; -->
                   <!-- <br>It must also maintain a (long-term) memory to provide more personalized and context-aware responses [<text style="color:red">tbd</text>]. -->
-                  <br>&nbsp;&nbsp;&nbsp;&nbsp;. and <span class="research-keyword">reason</span> over user's (messy/ sparse) data to extract relevant and useful memories (e.g., <a href="https://thaoshibe.github.io/camroll/">camroll</a>, <a href="https://viettmab.github.io/visualmem-page/">visualmem</a>, and... something-good-will-be-here-soon).
+                  <br>&nbsp;&nbsp;&nbsp;&nbsp;. and <span class="research-keyword">reason</span> over user's (messy/ sparse) data to extract relevant and useful memories (e.g., <a href="https://thaoshibe.github.io/camroll/">camroll</a>, <a href="https://viettmab.github.io/visualmem-page/">visualmem</a>, <a href="https://thaoshibe.github.io/multimodal-personal-agent/#3-multimodal-personal-ai-agents">camroll-agent</a>, and <a href="https://thaoshibe.github.io/multimodal-personal-agent/#4-multimodal-memory-writer">pix2mem-agent</a>).
 
                   <br>Today's models are powerful but general-purpose (fig, left); my research steps toward adapting them into personal (and agentic) ones (fig, right) (.❛ ᴗ ❛.).
                 </span>
@@ -335,10 +335,9 @@
         </table>
         <!-- About Me Section -->
         <h2>About Me</h2>
-        <p>5th year CS PhD candidate &ndash; <a href="https://www.wisc.edu/">University of Wisconsin&ndash;Madison</a>.
-          <br> <b>Contact</b>: thao.nguyen at wisc dot edu | thao.ntp0414 at gmail dot com.
+        <p>5th year CS PhD candidate &ndash; <a href="https://www.wisc.edu/">University of Wisconsin&ndash;Madison</a>. <span style="color:#EE4B2B"><i>&gt; I'm on 2027 job market. Feel free to ping me aaaa</i></span>
+          <br> <b>Contact</b>: thao.nguyen@wisc.edu | thao.ntp0414@gmail.com
           <br> <b>Research interests</b>: <span class="research-keyword">Multimodal Personal AI Agents</span>, <span class="research-keyword">Visual Memory</span>.
-          <br> <span style="color:#EE4B2B"><i>&gt; I’ll be on the job market for Research Scientist/Engineer positions starting in 2027. <b>thao.nguyen@wisc.edu 🤗</b></i></span>
         </p>
         <a href="https://drive.google.com/file/d/1wYseVcYIx7ZLlLpPjd0-G7D6DCrtBayK/view?usp=sharing">
           <img src="./images/Picture1.jpg" alt="Thao Nguyen's research vision for personal AI agents and visual memory" width="100%" />
@@ -360,12 +359,52 @@
 
         <!-- Publications Section -->
         <h2>
-          Publications 
+          Selected Publications
           <span style="font-size: 0.7em; font-weight: normal;">
             [<a href="javascript:void(0)" class="pub-toggle active" id="toggle-selected">my favorites <span id="count-selected"></span></a> | 
             <a href="javascript:void(0)" class="pub-toggle" id="toggle-all">still my favorites, but all <span id="count-all"></span></a>]
           </span>
         </h2>
+        <!-- Pix2Mem-Agent -->
+        <table class="imgtable publication-table" data-selected="true">
+          <tr>
+            <td>
+              <a href="https://thaoshibe.github.io/multimodal-personal-agent/#4-multimodal-memory-writer">
+                <img src="./images/pix2mem-agent.png" alt="Pix2Mem-Agent connects related photos, then returns to the same photo with a richer contextualized caption" width="170" height="170" />
+              </a>&nbsp;
+            </td>
+            <td align="left;vertical-align: middle;">
+              <p>
+                <a href="https://thaoshibe.github.io/multimodal-personal-agent/#4-multimodal-memory-writer"><b>Learning to Write Contextualized Visual Memories for Personal AI Agents</b></a><br>
+                <i style="color:#888"><small>training memory writers to connect photos across time and write contextualized memories</small></i><br>
+                <i><b>Thao Nguyen</b>, Viet Nguyen, Krishna Kumar Singh, Eli Shechtman, Alexei A. Efros, Yong Jae Lee<sup>&para;</sup>, Yuheng Li<sup>&para;</sup></i><br>
+                arXiv 2026<br>
+                <i><small>(<sup>&para;</sup>: equal advising)</small></i><br>
+                [<a href="https://thaoshibe.github.io/multimodal-personal-agent/#4-multimodal-memory-writer">Project Page</a>, <a href="https://arxiv.org/abs/2612.15489">Paper</a>]
+              </p>
+            </td>
+          </tr>
+        </table>
+        <!-- CamRoll-Agent -->
+        <table class="imgtable publication-table" data-selected="true">
+          <tr>
+            <td>
+              <a href="https://thaoshibe.github.io/multimodal-personal-agent/#3-multimodal-personal-ai-agents">
+                <img src="./images/camroll-agent.png" alt="CamRoll-Agent finds and enlarges the user's conference photos, counting five distinct events during their PhD" width="170" height="170" />
+              </a>&nbsp;
+            </td>
+            <td align="left;vertical-align: middle;">
+              <p>
+                <a href="https://thaoshibe.github.io/multimodal-personal-agent/#3-multimodal-personal-ai-agents"><b>Learning to Reason over Long-Horizon Personal Visual Data</b></a><br>
+                <i style="color:#888"><small>training personal agents to know when to read text and when to look at photos</small></i><br>
+                <i><b>Thao Nguyen</b><sup>*</sup>, Viet Nguyen<sup>*</sup>, Krishna Kumar Singh, Eli Shechtman, Alexei A. Efros, Yong Jae Lee<sup>&para;</sup>, Yuheng Li<sup>&para;</sup></i><br>
+                arXiv 2026<br>
+                <i><small>(<sup>*</sup>: equal contribution; <sup>&para;</sup>: equal advising)</small></i><br>
+                [<a href="https://thaoshibe.github.io/multimodal-personal-agent/#3-multimodal-personal-ai-agents">Project Page</a>, <a href="https://arxiv.org/abs/2612.15482">Paper</a>]
+              </p>
+            </td>
+          </tr>
+        </table>
         <!-- CamRoll -->
         <table class="imgtable publication-table" data-selected="true">
           <tr>

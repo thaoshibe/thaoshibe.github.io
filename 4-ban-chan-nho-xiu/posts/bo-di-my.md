@@ -371,36 +371,43 @@ Madison, 28/08/2022.
 
 **English**: Same as my post in [CDC Dog Import Help Page (Facebook Group)](https://www.facebook.com/groups/191336279727916/posts/433744535487088/)
 
-> Hi everyone, we made it to the US!
+> Hi everyone, we made it to the US!<br>
 > May our information be helpful for you and your pet(s)!
 >
 > #### SUMMARY
 >
-> We traveled from Vietnam on 08/07/2022. Our final destination is Wisconsin (WI).
-> We arrived at Chicago O'Hare International Airport, then took Uber to WI.
-> We chose [**Option B: With Permit**](https://www.cdc.gov/importation/bringing-an-animal-into-the-united-states/dog-origin.html). Btw, I'm on an F1 Visa (Student).
+> We traveled from Vietnam on 08/07/2022. Our final destination is Wisconsin (WI).<br>
+> We arrived at Chicago O'Hare International Airport, then took Uber to WI.<br>
+> We chose [**Option B: With Permit**](https://www.cdc.gov/importation/bringing-an-animal-into-the-united-states/dog-origin.html). Btw, I'm on an F1 Visa (Student).<br>
 > We flew with All Nippon Airways, our pets travelled as checked baggage (same flight).
 >
 > #### OUR TIMELINE
 >
 > (DD/MM/YYYY)
-> 03/13/2022: Rabies Vaccination
-> 04/17/2022: Blood sample for titer test
-> 05/12/2022: Titer test result received
-> 06/03/2022: Permit application submitted
-> 07/08/2022: Permit granted 🎉
-> 08/07/2022: Travel day 🛫
-> 08/08/2022: Entered the US via O'Hare Airport 🇺🇸
-> 08/17/2022: Rabies Re-vaccination (As required by Permit)
+>
+> - 03/13/2022: Rabies Vaccination
+> - 04/17/2022: Blood sample for titer test
+> - 05/12/2022: Titer test result received
+> - 06/03/2022: Permit application submitted
+> - 07/08/2022: Permit granted 🎉
+> - 08/07/2022: Travel day 🛫
+> - 08/08/2022: Entered the US via O'Hare Airport 🇺🇸
+> - 08/17/2022: Rabies Re-vaccination (As required by Permit)
 >
 > #### NOTES
 >
 > **Customs Clearance @ O'Hare**: We went through the immigration procedures first, then picked up our pets. There's a "CDC Quarantine Desk" right next to Immigration Area. The staff only asked for the permit, and slightly looked over my pets. It was just about 5 minutes, and he stamped "PASSED" on my US Customs Declaration Form (6059B). After that, we "normally" walked out of the airport.
+>
 > **Transit @ Narita Airport (Japan)**: Ground staff do ask for Rabies Certificate and Pet Health Certificate for pet transit here.
+>
 > **Permit documents**: You might want to see our paper/ documents which we submitted for CDC. Link to [Google Drive here!](https://drive.google.com/drive/folders/1k4AKPZQpZW801G8DlOpfNMkpse6drKlJ?usp=sharing)
+>
 > We hope our experience can help you (and your pet) relieve stress. It was a tiring process (I know!). Nearly 6 months, multiple papers work, etc. But in the end, it was worth it. 😌🥰🥳
+>
 > We sincerely thank Yeşim Erke-Magent, Wilma Stallknecht Herrera, and Michele Lindsey. Thank you for being so active and supportive. We couldn't be here without your advice!
-> Finally, we wish everyone a safe journey with your beloved pets.
-> Don't give up, don't leave them behind!
+>
+> Finally, we wish everyone a safe journey with your beloved pets.<br>
+> Don't give up, don't leave them behind!<br>
 > You guys will make it, I know! 🫰🫰🫰
+>
 > P.s: We also travelled with a cat as well. There's no problems with cat at all. No one at the airport ever ask for any paper/ document! (Crazy, I know!) 🤡

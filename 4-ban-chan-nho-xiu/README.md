@@ -56,7 +56,53 @@ live site uses `index.html`, `post.html`, `posts.json`, and the Markdown files.
 
 The order in `posts.json` is the order shown on the landing page.
 
+## Add an English or Vietnamese version
+
+Existing posts keep their original `posts/<slug>.md` file and default to
+Vietnamese. To add English, write `posts/<slug>.en.md` and add `translations`
+to that post's entry in `posts.json`:
+
+```json
+"translations": {
+  "en": {
+    "title": "39/42 things we did together",
+    "dateLabel": "May 2026"
+  }
+}
+```
+
+Readers choose a language using the linked titles on the homepage; there are
+no VN / EN controls on the reading page.
+Translations are written by you, not generated automatically. The selected
+language is shareable in the URL, for example
+`post.html?post=39-42-dieu-hai-chi-em-cung-lam&lang=en`.
+An unavailable or invalid language falls back to the post's original language.
+A configured translation whose file is missing shows an error instead.
+
+For an English-original post, set `"language": "en"` on its entry, keep English
+in `posts/<slug>.md`, and add `"vi"` under `translations` with a
+`posts/<slug>.vi.md` file. Translation metadata overrides the original title
+and date label; other settings are inherited.
+
+If the English version is already a section in the original Markdown file,
+keep it there and configure `"translations": { "en": { "anchor": "english" } }`.
+With an existing `<a id="english"></a>` in that file, the English homepage title
+jumps to `#english` and the Vietnamese title opens the original post without
+the fragment. No second file is
+needed for this inline-language mode.
+
 ## Change the landing page
+
+The homepage shows Vietnamese and English together. Set `site.brandEn` and
+`site.taglineEn` for the English heading and tagline. English story titles and
+summaries come from `translations.en.title` and `translations.en.excerpt`.
+For a story without an English reading version, use `titleEn` and `excerptEn`
+for homepage-only translations; these do not enable an English reading link.
+English-original stories can likewise use `titleVi` and `excerptVi`.
+Each published story's Vietnamese title links to its Vietnamese version, and
+the English title below links to its English version when available. There
+are no separate homepage language buttons.
+Unpublished stories remain non-clickable in both languages.
 
 All frequently changed landing settings are at the top of `posts.json`, inside
 `site`:

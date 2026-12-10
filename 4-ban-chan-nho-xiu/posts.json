@@ -1,7 +1,9 @@
 {
   "site": {
     "brand": "4 bàn chân nhỏ xíu",
-    "tagline": "Những chuyện về Bơ — chú chó đầu tiên của mình.",
+    "brandEn": "Four little paws",
+    "tagline": "Nơi chị Thảo viết về những người bạn bốn chân của chị Thảo.",
+    "taglineLink": { "text": "chị Thảo", "url": "../index.html" },
     "author": "chị Thảo",
     "avatar": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=P_6-46UAAAAJ&citpid=23",
     "footer": {
@@ -10,10 +12,10 @@
       "url": "../index.html"
     },
     "landingImages": [
-      { "post": "bo-di-my", "src": "https://thaoshibe.github.io/images/bo.png", "side": "left", "variation": 1 },
-      { "post": "39-42-dieu-hai-chi-em-cung-lam", "src": "./39-42-dieu-hai-chi-em-cung-lam/PXL_20230209_154004992-EDIT.jpeg", "side": "right", "variation": 2 },
-      { "post": "tam-biet-bo", "src": "./bo-di-my/Untitled 18.png", "side": "left", "variation": 3 },
-      { "post": "cho-den-khi-minh-gap-lai", "src": "https://raw.githubusercontent.com/thaoshibe/relsim/refs/heads/main/anonymous_caption/bo.jpg", "side": "right", "variation": 4 }
+      { "post": "bo-di-my", "src": "https://thaoshibe.github.io/images/bo.png", "caption": "Bơ", "side": "left", "variation": 1 },
+      { "post": "39-42-dieu-hai-chi-em-cung-lam", "src": "./39-42-dieu-hai-chi-em-cung-lam/PXL_20230209_154004992-EDIT.jpeg", "caption": "Bơ @ Madison, WI 2023", "side": "right", "variation": 2 },
+      { "post": "tam-biet-bo", "src": "./bo-di-my/Untitled 18.png", "caption": "chị Thảo, Bơ và Mắm", "side": "left", "variation": 3 },
+      { "post": "cho-den-khi-minh-gap-lai", "src": "https://thaoshibe.github.io/images/mam.jpg", "caption": "Mắm", "side": "right", "variation": 4 }
     ],
     "timeline": {
       "start": { "date": "1997-04-01", "label": "04/97", "symbol": "🌱" },
@@ -27,33 +29,43 @@
       "slug": "bo-di-my",
       "status": "live",
       "emoji": "✈️",
-      "title": "Cùng Bơ đi Mỹ | Tự làm thủ tục đưa chó/ mèo đi Mỹ",
-      "excerpt": "chuẩn bị giấy tờ thủ tục đưa chó/ mèo đi Mỹ từ Việt Nam",
+      "title": "Tự làm thủ tục đưa chó/ mèo đi Mỹ",
       "date": "2022-08-28",
-      "dateLabel": "Aug 2022"
+      "dateLabel": "Aug 2022",
+      "translations": {
+        "en": {
+          "anchor": "english",
+          "title": "My journey of bringing pets from Vietnam to the US"
+        }
+      }
     },
     {
       "slug": "chao-bo",
       "status": "soon",
-      "title": "chào Bơ"
+      "title": "chào Bơ",
+      "titleEn": "Adopting my first pet"
     },
     {
       "slug": "bo-day-chi-thao",
       "status": "soon",
-      "title": "Bơ dạy chị Thảo"
+      "title": "Bơ dạy chị Thảo",
+      "titleEn": "What my dog taught me"
     },
     {
       "slug": "39-42-dieu-hai-chi-em-cung-lam",
       "status": "soon",
       "emoji": "🥑",
-      "title": "39/42 điều hai chị em cùng làm",
+      "language": "en",
+      "title": "39/42 things we did together",
+      "titleVi": "39/42 điều hai chị em cùng làm",
       "date": "2026-05-24",
       "dateLabel": "May 2026"
     },
     {
       "slug": "thay-nang-qua-tim",
       "status": "soon",
-      "title": "Nghe thấy nắng | Chăm sóc chó bị mù"
+      "title": "Chăm sóc chó bị mù",
+      "titleEn": "Caring for a blind dog"
     },
     {
       "slug": "tam-biet-bo",
@@ -61,13 +73,15 @@
       "url": "./tam-biet-bo.html",
       "emoji": "🕊️",
       "title": "Tạm biệt Bơ",
+      "titleEn": "Goodbye, Bơ",
       "date": "2026-05-24",
       "dateLabel": "May 2026"
     },
     {
       "slug": "cho-den-khi-minh-gap-lai",
       "status": "soon",
-      "title": "Cho đến khi mình gặp lại"
+      "title": "Cho đến khi mình gặp lại",
+      "titleEn": "Until we meet again"
     }
   ]
 }
