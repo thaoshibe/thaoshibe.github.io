@@ -54,7 +54,8 @@ live site uses `index.html`, `post.html`, `posts.json`, and the Markdown files.
 4. Set `status` to `live` when it should be clickable. Use `soon` while it is a
    visible placeholder. Then commit and push as usual; there is no build step.
 
-The order in `posts.json` is the order shown on the landing page.
+Published (and `pinned`) stories are shown oldest first by `date`; stories
+without a date, and the "coming soon" ones, keep their order in `posts.json`.
 
 ## Add an English or Vietnamese version
 
@@ -65,7 +66,7 @@ to that post's entry in `posts.json`:
 ```json
 "translations": {
   "en": {
-    "title": "39/42 things we did together",
+    "title": "39/42 things my dog and I did together",
     "dateLabel": "May 2026"
   }
 }
@@ -93,15 +94,18 @@ needed for this inline-language mode.
 
 ## Change the landing page
 
-The homepage shows Vietnamese and English together. Set `site.brandEn` and
-`site.taglineEn` for the English heading and tagline. English story titles and
-summaries come from `translations.en.title` and `translations.en.excerpt`.
-For a story without an English reading version, use `titleEn` and `excerptEn`
-for homepage-only translations; these do not enable an English reading link.
-English-original stories can likewise use `titleVi` and `excerptVi`.
-Each published story's Vietnamese title links to its Vietnamese version, and
-the English title below links to its English version when available. There
-are no separate homepage language buttons.
+The site shows one language at a time. Visitors pick it with the
+`Language: EN, VN` switch next to Theme (saved in the browser; Vietnamese by
+default). Set `site.brandEn` and `site.taglineEn` (plus `taglineLink.textEn`)
+for the English heading and tagline. English story titles and summaries come
+from `translations.en.title` and `translations.en.excerpt`. For a story without
+an English reading version, use `titleEn` and `excerptEn` for homepage-only
+translations; these do not enable an English reading link. English-original
+stories can likewise use `titleVi` and `excerptVi`. A missing title falls back
+to the other language. Each published story links to its version in the chosen
+language when available, else to the original. On a post page the switch
+changes the page's own text and opens the translation (or jumps to its inline
+section) when there is one.
 Unpublished stories remain non-clickable in both languages.
 
 All frequently changed landing settings are at the top of `posts.json`, inside
@@ -113,8 +117,42 @@ All frequently changed landing settings are at the top of `posts.json`, inside
   `variation` (1–4) selects one of the subtle tilts. Reorder, replace, add, or
   remove these entries freely.
 - `timeline` controls all four dates, labels, and symbols. The current-day marker
-  positions itself automatically.
-- `footer` controls the copyright line and link.
+  positions itself automatically. (The cube calendar is currently commented out
+  in `index.html`.)
+- `footer` controls the copyright line and link. Its `photoCredits` list
+  (`text`, optional Vietnamese `textVi`, `label`, `url`) credits the Day and
+  Night background photos.
+
+The Mắm and Bơ cutouts at the bottom-left and bottom-right of the landing page
+are drawn by `assets/js/theme.js` (names, dates and images in its `pets` list;
+styles under `.pet-intro` in `assets/css/theme.css`) and use the
+background-removed images in `assets/img/`. To show them on a post too, add
+`"pets": ["mam", "bo"]` (or just `["bo"]`) to it in `posts.json`, to make clear
+who the story is about. They hide below 1100px wide.
+
+Add `"layout": "board"` to a post in `posts.json` to drop the paper card and the
+contents sidebar and pin its bucket photos as taped polaroids on the background,
+like the landing page (used by the 39/42 bucket list). The styles are the
+`body.board-page` rules at the end of `assets/css/theme.css`. A bucket item with
+several photos shows as a stacked pile of square crops (a single photo is a square
+crop too); click it to open that
+deck's uncropped photos in the full-screen viewer, starting at the top photo. The widest
+photo lies on top of the pile; add `"top": true` to a photo to put it there instead. Move a
+photo inside its square with `"crop": "50% 20%"` (CSS `object-position`), and add
+`"zoom": 1.5` to enlarge it around that point. Give a
+bucket item a `"scribble"` to write a handwritten aside above its card with an
+arrow pointing at it (a `"note"` stays a small line inside the card). Below the
+first row, a scribble moves beside the card (left or right column) or under its
+caption (middle column or narrower screens).
+
+The "Bơ's footprints" post (`posts/dau-chan-cua-bo.md`) has a `"special"` label in
+`posts.json`, so instead of a stamp it shows as one "Special: …" line under the stories. It is one big map:
+`<div class="footprints" data-src="./dau-chan-cua-bo/footprints.json"></div>`. Its
+`"places"` list pins one photo per spot Bơ visited (under `dau-chan-cua-bo/places/`),
+with a popup that reads "Bơ was here ♡" (or the place's own `"text"`). `"bucket"` points
+at the 39/42 JSON so every bucket photo with `lat`/`lng` is pinned too. `"route"` is a
+list of `[lat, lng]` stops in time order that draws Bơ's path; mark a leg
+`[lat, lng, "flight"]` to draw it as a great-circle arc with a ✈️ in the middle.
 
 ## Change the theme
 

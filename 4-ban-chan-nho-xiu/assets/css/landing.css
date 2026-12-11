@@ -1,23 +1,25 @@
 /* Landing page only. Content and photos are configured in posts.json. */
 
 .landing-head {
-  padding: clamp(42px, 6vw, 72px) 24px clamp(28px, 4vw, 42px);
+  padding: clamp(52px, 6vw, 72px) 24px clamp(72px, 8vw, 100px);
   text-align: center;
 }
 
 .landing-brand {
   color: var(--ink);
   font-family: var(--hand);
-  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  font-size: var(--fs-display);
   font-weight: 500;
   letter-spacing: -.035em;
   line-height: 1;
   text-decoration: none;
 }
 
+.landing-head { position: relative; }
 .landing-head .theme-switch {
-  position: static;
-  margin-top: 12px;
+  position: absolute;
+  top: 16px;
+  right: 18px;
 }
 
 .brand-translation {
@@ -28,152 +30,303 @@
 .tagline-translation { display: block; margin-top: 4px; }
 .landing-note:empty { display: none; }
 
-.landing-note {
-  color: var(--ink-4);
-  font-family: var(--sans);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: .04em;
-  margin-top: 12px;
+/* the tagline is a handwritten note with an arrow, to the right of the brand */
+.brand-wrap { display: inline-block; position: relative; }
+.tagline-note {
+  align-items: flex-start;
+  color: var(--ink);
+  display: flex;
+  gap: 4px;
+  left: calc(100% + 6px);
+  position: absolute;
+  text-align: left;
+  top: -100%;
+  transform: rotate(-4deg);
+  width: 240px;
 }
+.tagline-note:has(.landing-note:empty) { display: none; }
+.tagline-note svg {
+  fill: none;
+  flex: none;
+  height: 34px;
+  margin-top: 14px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  width: 48px;
+}
+.landing-note {
+  font-family: var(--hand);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  text-shadow: 0 0 6px #fff, 0 0 12px rgba(255,255,255,.9);
+}
+html[data-theme="dark"] .landing-note { text-shadow: 0 0 8px rgba(0,0,0,.8); }
+@media (max-width: 900px) {
+  .brand-wrap { display: block; }
+  .tagline-note { justify-content: center; margin: 14px auto 0; position: static; text-align: center; transform: rotate(-2deg); width: auto; }
+  .tagline-note svg { display: none; }
+}
+
+/* ── Front page: a polaroid collection ──────────────────────────── */
+/* the Day/Night background photos are shared with post pages in theme.css */
+.landing-brand { font-weight: 700; }
+.landing-head { text-shadow: 0 1px 10px rgba(255,255,255,.55); }
+html[data-theme="dark"] .landing-head { text-shadow: 0 1px 10px rgba(0,0,0,.5); }
 
 .story-stage {
   margin: 0 auto;
-  max-width: 1280px;
-  overflow: visible;
-  padding: 0 28px clamp(80px, 11vw, 140px);
+  max-width: 1080px;
+  padding: 48px 28px clamp(60px, 8vw, 100px);
 }
 
-.post-list {
-  margin: 0 auto;
-  max-width: 460px;
+.post-list,
+.soon-deck {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 64px 64px;
 }
 
 .post-row {
-  color: inherit;
-  display: block;
-  padding: 9px 0 10px;
+  display: flex;
+  flex-direction: column;
   position: relative;
-  text-align: left;
-  text-decoration: none;
+  transition: transform .22s ease;
+  --photo-h: 170px;
 }
+/* polaroids sit flat; polaroids in the same row share one height */
+.post-row > .stamp { flex: 1; }
+.post-row:not(.soon):hover { transform: rotate(-2.5deg); z-index: 3; }
+.post-row:not(.soon):nth-child(even):hover { transform: rotate(2.5deg); }
 
-.post-row.soon { cursor: default; }
-
-.post-list > .post-row {
-  max-width: 100%;
-  width: fit-content;
+/* polaroid: plain white paper with a soft shadow, matching the photos
+   inside posts (the class keeps its old "stamp" name) */
+.stamp {
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 8px 20px rgba(0,0,0,.10);
+  color: #2b2724;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 12px;
+  position: relative;
+  text-align: center;
 }
-
-.post-row::before {
-  border: .5px solid var(--border);
-  border-radius: 4px;
+/* a strip of washi tape holding each polaroid up, like the photos inside posts */
+.stamp::before {
+  background: rgba(236,214,160,.78);
+  box-shadow: 0 1px 2px rgba(0,0,0,.10);
   content: "";
-  inset: 3px -12px 3px;
+  height: 22px;
+  left: 50%;
   pointer-events: none;
   position: absolute;
+  top: -11px;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 84px;
+  z-index: 2;
 }
+.post-row:nth-child(3n+2) > .stamp::before { background: rgba(176,206,222,.75); transform: translateX(-50%) rotate(4deg); }
+.post-row:nth-child(3n) > .stamp::before { background: rgba(178,214,168,.78); transform: translateX(-50%) rotate(-1.5deg); }
+.soon-deck .stamp::before { height: 18px; top: -9px; width: 64px; }
 
-.post-row::after {
-  content: "📎";
-  font-size: 12px;
-  pointer-events: none;
-  position: absolute;
-  right: -18px;
-  top: -4px;
-  transform: rotate(18deg);
+/* every photo shares one height and keeps its own shape */
+.card-photo {
+  background: #ece6da;
+  height: var(--photo-h);
+  order: -1;
+  overflow: hidden;
+  position: relative;
 }
-
-.post-row.soon::before { border-style: dashed; }
-.post-row.soon::after { opacity: .45; }
-
-.row-title a { color: inherit; text-decoration: none; }
-.row-title a:hover { text-decoration: underline; }
-.row-title-en {
-  margin-top: 5px;
-  padding-left: 14px;
-  font-size: .78rem;
-  color: var(--ink-3);
+.card-photo img { display: block; height: 100%; max-width: 100%; object-fit: cover; width: auto; }
+.card-photo.is-blank {
+  align-items: center;
+  aspect-ratio: 1;
+  background: repeating-linear-gradient(135deg, #efe9de 0 10px, #e9e2d5 10px 20px);
+  display: flex;
+  font-size: 42px;
+  justify-content: center;
 }
-.row-language-label { font-size: 10px; letter-spacing: .02em; }
-.row-title a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* at night the polaroids are printed on dark paper */
+html[data-theme="dark"] .stamp { background: #232734; box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 22px rgba(0,0,0,.45); }
+html[data-theme="dark"] .card-photo { background: #2c3140; }
+html[data-theme="dark"] .card-photo.is-blank { background: repeating-linear-gradient(135deg, #2c3140 0 10px, #282c3a 10px 20px); color: #c9c4bb; }
+html[data-theme="dark"] .stamp .row-title { color: #ece7de; }
+html[data-theme="dark"] .stamp .row-summary { color: #b3aca2; }
+html[data-theme="dark"] .stamp .row-status { color: #8f8a83; }
+html[data-theme="dark"] .stamp::before { opacity: .85; }
 
 .row-title {
-  font-family: var(--serif);
-  font-size: clamp(.92rem, 1.4vw, 1.05rem);
-  font-weight: 500;
-  letter-spacing: -.018em;
-  line-height: 1.25;
-  transition: color .18s ease;
+  color: #2b2724;
+  font-family: var(--hand);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 10px;
 }
-
-.row-status {
-  color: var(--ink-4);
-  font-family: var(--sans);
-  font-size: .64em;
+/* in a row of equal-height polaroids, shorter titles sit centred in the strip */
+.stamp > .row-title { margin-block: auto; padding-top: 10px; }
+/* titles and summaries wrap to the photo's width rather than stretching the frame */
+.stamp > .row-title, .stamp > .row-summary { min-width: 100%; width: 0; }
+.row-title a { color: inherit; text-decoration: none; }
+/* the whole stamp / postcard opens the story */
+.card-link::after { content: ""; inset: 0; position: absolute; z-index: 1; }
+.row-title-en {
+  color: #6d665e;
+  font-size: var(--fs-sm);
   font-weight: 400;
-  letter-spacing: .03em;
-  vertical-align: .08em;
+  margin-top: 4px;
+  position: relative;
+  z-index: 2;
 }
-
-.post-row:not(.soon) .row-title a:hover { color: var(--accent); }
-.post-row.soon .row-title { color: var(--ink-2); }
-
-.row-summary {
-  color: var(--ink-3);
-  font-size: 11.5px;
-  line-height: 1.35;
-  margin: 2px 0 0;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.row-title-en a:hover { text-decoration: underline; }
+.row-language-label { display: none; }
+.row-status {
+  color: #9a9086;
+  font-family: var(--sans);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: .06em;
+  margin-right: 2px;
+  text-transform: uppercase;
+  vertical-align: .2em;
 }
+.row-title a:focus-visible { outline: 2px solid #2b2724; outline-offset: 3px; }
+.row-date { color: #8a8279; display: block; font-size: var(--fs-sm); font-weight: 400; margin-top: 2px; }
+html[data-theme="dark"] .row-date { color: #9a948b; }
+.row-summary { color: #6d665e; font-size: var(--fs-xs); line-height: 1.35; margin-top: 4px; }
 
-.side-memory {
-  --memory-rotate: -2deg;
-  --memory-shift: 0px;
-  border: 8px solid var(--photo-frame);
-  border-bottom-width: 0;
-  background: var(--photo-frame);
-  box-shadow: 0 14px 38px rgba(0, 0, 0, .12);
-  height: 200px;
-  max-height: 200px;
-  overflow: hidden;
+/* handwritten note + arrow pointing at a stamp */
+.scribble {
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: var(--fs-base);
+  font-weight: 700;
   pointer-events: none;
   position: absolute;
-  top: calc(50% + var(--memory-shift));
-  transform: translateY(-50%) rotate(var(--memory-rotate));
-  width: max-content;
-  z-index: 1;
-}
-
-.side-memory img {
-  display: block;
-  height: calc(100% - 22px);
-  max-height: none;
-  max-width: none;
-  width: auto;
-}
-
-.side-memory figcaption {
-  color: var(--ink-2);
-  font-family: var(--hand);
-  font-size: 15px;
-  height: 22px;
-  line-height: 22px;
-  overflow: hidden;
-  text-align: center;
-  text-overflow: ellipsis;
+  right: -24px;
+  text-shadow: 0 0 6px #fff, 0 0 12px rgba(255,255,255,.9);
+  top: -70px;
+  transform: rotate(5deg);
   white-space: nowrap;
+  z-index: 4;
+}
+html[data-theme="dark"] .scribble { text-shadow: 0 0 8px rgba(0,0,0,.8); }
+.scribble svg {
+  display: block;
+  fill: none;
+  height: 42px;
+  margin: 0 0 0 8px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  width: 60px;
 }
 
-.memory-left { right: calc(100% + clamp(64px, 8vw, 128px)); }
-.memory-right { left: calc(100% + clamp(64px, 8vw, 128px)); }
-.memory-1 { --memory-rotate: -3.5deg; --memory-shift: -12px; }
-.memory-2 { --memory-rotate: 2.7deg; --memory-shift: -86px; }
-.memory-3 { --memory-rotate: -1.4deg; --memory-shift: 4px; }
-.memory-4 { --memory-rotate: 4deg; --memory-shift: 44px; }
+/* ── the pinned story: a postcard with its cover stamped on ── */
+.postcard-row {
+  --tilt: -1.2deg;
+  flex-basis: 100%;
+  margin-bottom: 70px;
+  max-width: 680px;
+  width: 680px;
+}
+.postcard-row:not(.soon):hover { transform: rotate(-.4deg) translateY(-4px); }
+.postcard {
+  --pc-ink: #2f5d55;
+  background: #fbfaf6;
+  display: grid;
+  gap: 0 30px;
+  grid-template-columns: 1.15fr 1fr;
+  min-height: 380px;
+  outline: 1.5px solid var(--pc-ink);
+  outline-offset: -13px;
+  padding: 30px 40px 40px;
+}
+.pc-kicker {
+  color: #4a4540;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: var(--fs-sm);
+  grid-column: 1 / -1;
+  letter-spacing: .32em;
+  margin-bottom: 26px;
+  text-align: center;
+  text-transform: uppercase;
+}
+.pc-left { border-right: 1px solid rgba(0,0,0,.22); padding-right: 26px; text-align: left; }
+.pc-left .row-title { font-size: var(--fs-2xl); line-height: 1.12; margin-top: 18px; }
+.pc-left .row-title-en { font-size: var(--fs-md); margin-top: 10px; }
+.pc-from { color: #6d665e; font-family: var(--hand); font-size: var(--fs-base); margin-top: 16px; }
+.pc-right { position: relative; text-align: left; }
+.pc-postmark {
+  align-items: center;
+  border: 1.5px dashed rgba(47,93,85,.55);
+  border-radius: 50%;
+  display: flex;
+  float: right;
+  font-size: var(--fs-lg);
+  height: 58px;
+  justify-content: center;
+  transform: rotate(-12deg);
+  width: 58px;
+}
+.pc-note {
+  background: repeating-linear-gradient(transparent 0 33px, rgba(0,0,0,.2) 33px 34px);
+  clear: both;
+  color: var(--pc-ink);
+  font-family: var(--hand);
+  font-size: var(--fs-md);
+  line-height: 34px;
+  margin: 18px 0 0;
+  padding-top: 4px;
+}
+.pc-stamp {
+  bottom: -96px;
+  position: absolute;
+  right: -34px;
+  transform: rotate(5deg);
+  width: 200px;
+}
+.pc-stamp .card-photo { aspect-ratio: 1; }
+.postcard-row .scribble { bottom: -74px; right: 186px; top: auto; transform: rotate(-3deg); }
+.postcard-row .scribble svg { display: inline-block; margin: 0 0 -14px 4px; vertical-align: middle; }
+
+/* one-line links under the stamps for "special" posts (Bơ's footprints map) */
+.special-line {
+  color: var(--ink-2);
+  flex-basis: 100%;
+  font-family: var(--hand);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  margin: 6px 0 0;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(255,255,255,.9);
+}
+.special-line a { color: var(--ink); text-underline-offset: 3px; }
+html[data-theme="dark"] .special-line { text-shadow: 0 0 8px rgba(0,0,0,.8); }
+
+/* stories still being written: smaller, quieter stamps */
+.soon-deck { flex-basis: 100%; margin-top: 40px; gap: 40px 30px; }
+.soon-deck-label {
+  color: var(--ink-2);
+  flex-basis: 100%;
+  font-family: var(--hand);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(255,255,255,.9);
+}
+html[data-theme="dark"] .soon-deck-label { text-shadow: 0 0 8px rgba(0,0,0,.8); }
+.post-row.soon { cursor: default; }
+.soon-deck .post-row { --photo-h: 125px; }
+.soon-deck .stamp { padding: 8px 8px 10px; }
+.soon-deck .row-title { font-size: var(--fs-base); padding-top: 7px; }
+.soon-deck .row-title-en { font-size: var(--fs-xs); }
+
 
 /* ── Life line — the story of us, from 🌱 to ✨ ────────────────
    One cube per year (birth → 2100), a year-in-pixels grid. The warm
@@ -239,61 +392,52 @@
   gap: 5px;
   font-family: var(--sans);
 }
-.life-emoji { font-size: 15px; line-height: 1; }
+.life-emoji { font-size: var(--fs-base); line-height: 1; }
 .life-key time {
   color: var(--ink-3);
-  font-size: 9px;
+  font-size: var(--fs-2xs);
   font-weight: 600;
   letter-spacing: .06em;
 }
 
-@media (max-width: 1040px) {
-  .memory-left { right: calc(100% + 38px); }
-  .memory-right { left: calc(100% + 38px); }
-  .side-memory { opacity: .82; }
-}
-
-@media (max-width: 980px) {
-  .story-stage { max-width: 650px; overflow: visible; padding-inline: 22px; }
-  .side-memory { display: none; }
-}
-
 @media (max-width: 520px) {
-  .landing-head { padding-bottom: 26px; }
-  .story-stage { padding-inline: 20px; }
-  .post-row { padding-block: 9px; }
-  .row-summary { font-size: 11px; white-space: normal; }
+  .landing-head { padding-bottom: 44px; }
+  .story-stage { padding-inline: 16px; }
+  .post-list, .soon-deck { gap: 30px 18px; }
+  .post-list { row-gap: 80px; }
+  .post-row { --photo-h: 160px; max-width: 100%; }
+  .soon-deck .post-row { --photo-h: 105px; }
+  .postcard-row { margin-bottom: 110px; width: 100%; }
+  .postcard { grid-template-columns: 1fr; min-height: 0; padding: 26px 26px 30px; }
+  .pc-left { border-right: 0; padding-right: 0; }
+  .pc-left .row-title:not(.row-title-en) { font-size: var(--fs-xl); }
+  .pc-stamp { bottom: -110px; right: -8px; width: 150px; }
+  .postcard-row .scribble { bottom: -70px; right: 160px; }
+  .scribble { font-size: var(--fs-sm); right: -10px; top: -44px; }
   .life-line { padding: 44px 20px 40px; }
-  .life-emoji { font-size: 13px; }
-  .life-key time { font-size: 8px; }
+  .life-emoji { font-size: var(--fs-sm); }
   .year-grid { --cube: 10px; --cube-gap: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .row-title { transition: none; }
+  .post-row { transition: none; }
 }
 
 .landing-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .landing-note a:hover { color: var(--accent); }
 
-.soon-deck {
-  border: .5px dashed var(--border);
-  border-radius: 6px;
-  margin: 26px auto 0;
-  padding: 6px 10px 4px;
-  position: relative;
-  text-align: left;
-  width: fit-content;
-}
-.soon-deck .post-row { padding: 3px 0 4px; }
-.soon-deck .row-title { font-size: .76rem; }
-.soon-deck .row-title-en { font-size: .66rem; margin-top: 2px; }
-.soon-deck .row-language-label { font-size: 8px; }
-.soon-deck-label {
-  color: var(--ink-4);
+
+/* ── the caption under the Mắm and Bơ cutouts (the cutouts are in theme.css) ── */
+.pet-together {
+  color: var(--ink);
   font-family: var(--hand);
-  font-size: 11px;
-  margin-bottom: 2px;
+  font-size: var(--fs-base);
+  font-weight: 700;
+  margin: 48px auto 0;
+  padding: 0 24px;
+  text-align: center;
+  text-shadow: 0 0 6px #fff, 0 0 12px rgba(255,255,255,.9);
+  transform: rotate(-1.5deg);
 }
-.soon-deck .post-row::before,
-.soon-deck .post-row::after { display: none; }
+html[data-theme="dark"] .pet-together { text-shadow: 0 0 8px rgba(0,0,0,.8); }
+

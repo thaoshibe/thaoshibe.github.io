@@ -7,10 +7,10 @@
   <meta property="og:title" content="4 bàn chân nhỏ xíu" />
   <meta property="og:description" content="Những câu chuyện về Bơ, Mắm, và chuyện nuôi chó mèo." />
   <meta property="og:image" content="./bo-di-my/our_journey_to_us.png" />
-  <link rel="icon" type="image/png" sizes="64x64" href="./images/favicon-pets.png" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fuzzy+Bubbles:wght@400;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
   <script src="./assets/js/theme.js"></script>
   <link rel="stylesheet" href="./assets/css/theme.css" />
   <link rel="stylesheet" href="./assets/css/landing.css" />
@@ -19,8 +19,13 @@
   <div class="bg-layer"></div>
 
   <header class="landing-head">
-    <a class="landing-brand" id="brand" href="./index.html">4 bàn chân nhỏ xíu</a>
-    <p class="landing-note" id="tagline"></p>
+    <div class="brand-wrap">
+      <a class="landing-brand" id="brand" href="./index.html">4 bàn chân nhỏ xíu</a>
+      <div class="tagline-note">
+        <svg viewBox="0 0 60 42" aria-hidden="true"><path d="M56 8C40 6 20 14 8 32M8 32l1-9M8 32l9-3"/></svg>
+        <p class="landing-note" id="tagline"></p>
+      </div>
+    </div>
     <button class="theme-toggle" id="theme-toggle" type="button">Theme</button>
   </header>
 
@@ -30,9 +35,19 @@
     </section>
   </main>
 
+  <!-- Calendar (cube timeline) temporarily hidden; uncomment to bring it back.
   <section class="life-line" id="life-line" aria-label="Dòng thời gian của chị và Bơ / Our timeline">
     <div class="life-line-track" id="life-line-track"></div>
   </section>
+  -->
+
+  <!-- Mắm (left) and Bơ (right) sit on the hills at the page edges (hidden on narrow screens). -->
+  <aside class="pet-intros" data-pets="mam bo" aria-label="Bơ và Mắm / Meet Bơ and Mắm"></aside>
+
+  <p class="pet-together">
+    <span class="pet-lang" lang="vi">🥑 Bơ và Mắm đi học cùng chị Thảo @thaoshibe (🇺🇸 08/08/22)</span>
+    <span class="pet-lang" lang="en">🥑 Bơ and Mắm came along when Thảo @thaoshibe went to study (🇺🇸 08/08/22)</span>
+  </p>
 
   <footer class="foot" id="footer"></footer>
   <script src="./assets/js/landing.js"></script>

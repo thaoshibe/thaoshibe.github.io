@@ -3,9 +3,14 @@
 
   var content = document.getElementById('post-content');
   var slug = new URLSearchParams(location.search).get('post');
-  var language = 'vi';
+  // The language picked in the Theme/Language switch (theme.js): it sets the
+  // page's own text and which translation to open. `language` is the story's.
+  var root = document.documentElement || {};
+  var siteLanguage = root.dataset && (root.dataset.lang === 'en' || root.dataset.lang === 'vi') ? root.dataset.lang : '';
+  var language = siteLanguage || 'vi';
   var labels = {
     vi: {
+      loading: 'đang tải…',
       back: '← về trang chính',
       allPosts: '← tất cả bài viết',
       toc: 'mục lục',
@@ -14,27 +19,31 @@
       views: 'Chế độ xem',
       photos: 'Ảnh',
       list: 'Danh sách',
-      map: 'Bản đồ',
       notYet: 'chưa kịp…',
-      mapError: 'Không tải được bản đồ.'
+      mapError: 'Không tải được bản đồ.',
+      beenHere: 'Bơ đã đến đây ♡'
     },
     en: {
+      loading: 'loading…',
       back: '← home',
       allPosts: '← all stories',
       toc: 'contents',
       notFound: 'Story not found.',
       unavailable: 'This story is not available yet.',
       views: 'Views',
-      photos: 'Photos',
+      photos: 'Images',
       list: 'List',
-      map: 'Map',
       notYet: 'not yet…',
-      mapError: 'Could not load the map.'
+      mapError: 'Could not load the map.',
+      beenHere: 'Bơ was here ♡'
     }
   };
 
+  var inlineAnchor = '';
+  function uiLanguage() { return siteLanguage || language; }
+
   function showError(message) {
-    content.innerHTML = '<div class="post-status">' + message + ' <a href="./index.html">' + labels[language].back + '</a></div>';
+    content.innerHTML = '<div class="post-status">' + message + ' <a href="./index.html">' + labels[uiLanguage()].back + '</a></div>';
     document.getElementById('post-header').hidden = true;
   }
 
@@ -47,19 +56,35 @@
     var inlineVersions = available.some(function (value) {
       return !!(translations[value] && translations[value].anchor);
     });
-    var requested = new URLSearchParams(location.search).get('lang');
+    var requested = new URLSearchParams(location.search).get('lang') || siteLanguage;
     language = !inlineVersions && available.indexOf(requested) > -1 ? requested : defaultLanguage;
+    // Stories with the other language inline (e.g. an "english" section) open there.
+    var inline = siteLanguage && siteLanguage !== defaultLanguage && translations[siteLanguage];
+    inlineAnchor = inline && inline.anchor || '';
     document.documentElement.lang = language;
+    var ui = uiLanguage();
     var back = document.getElementById('post-back');
-    back.textContent = labels[language].back + ' · ' + (site.brand || '4 bàn chân nhỏ xíu');
+    back.textContent = labels[ui].back + ' · ' + ((ui === 'en' && site.brandEn) || site.brand || '4 bàn chân nhỏ xíu');
 
     return {
       meta: Object.assign({}, meta, translations[language] || {}),
-      path: './posts/' + slug + (language === defaultLanguage ? '' : '.' + language) + '.md'
+      // Posts written as plain HTML (format: "html") skip the markdown step.
+      html: meta.format === 'html',
+      path: './posts/' + slug + (language === defaultLanguage ? '' : '.' + language) +
+        (meta.format === 'html' ? '.html' : '.md')
     };
   }
 
+  // "layout": "board" posts (the 39/42 bucket list) drop the paper sheet and the
+  // contents sidebar and pin polaroids straight onto the sky, like the landing page.
+  var isBoard = false;
+
   function renderHeader(meta, site) {
+    // "layout": "map" (Bơ's footprints) is a board whose map fills the whole screen
+    isBoard = meta.layout === 'board' || meta.layout === 'map';
+    if (isBoard && document.body) document.body.classList.add('board-page');
+    if (meta.layout === 'map' && document.body) document.body.classList.add('map-page');
+    if (window.showPetIntros) window.showPetIntros(meta.pets);
     if (!meta.title) return;
     document.getElementById('post-emoji').textContent = meta.emoji || '';
     document.getElementById('post-title').textContent = meta.title;
@@ -75,6 +100,19 @@
     var label = document.createElement('span');
     label.textContent = (site.author || '') + (meta.dateLabel ? ' · ' + meta.dateLabel : '');
     metaElement.appendChild(label);
+    // "credit": { text, link, url } adds e.g. "· Post written with help of <a>…</a>"
+    if (meta.credit && meta.credit.url) {
+      var credit = document.createElement('span');
+      credit.className = 'post-credit';
+      credit.appendChild(document.createTextNode('· ' + (meta.credit.text ? meta.credit.text + ' ' : '')));
+      var creditLink = document.createElement('a');
+      creditLink.href = meta.credit.url;
+      creditLink.target = '_blank';
+      creditLink.rel = 'noopener';
+      creditLink.textContent = meta.credit.link || meta.credit.url;
+      credit.appendChild(creditLink);
+      metaElement.appendChild(credit);
+    }
     document.getElementById('post-header').hidden = false;
   }
 
@@ -216,7 +254,7 @@
     });
 
     toc.innerHTML = '<div class="toc-head"><span class="toc-title"></span><span class="toc-meta"></span></div>';
-    toc.querySelector('.toc-title').textContent = labels[language].toc;
+    toc.querySelector('.toc-title').textContent = labels[uiLanguage()].toc;
     var meta = toc.querySelector('.toc-meta');
     var scroller = document.createElement('div');
     scroller.className = 'toc-scroll';
@@ -229,7 +267,7 @@
     var back = document.createElement('a');
     back.className = 'toc-back';
     back.href = './index.html';
-    back.textContent = labels[language].allPosts;
+    back.textContent = labels[uiLanguage()].allPosts;
     toc.appendChild(back);
     toc.hidden = false;
 
@@ -293,6 +331,13 @@
     requestAnimationFrame(function () { toc.classList.add('is-ready'); });
   }
 
+  // note text with web addresses turned into links (shown without https:// and the trailing slash)
+  function noteHtml(value) {
+    return escapeHtml(value).replace(/https?:\/\/[^\s<]+[^\s<.,!?)]/g, function (url) {
+      return '<a href="' + url + '" target="_blank" rel="noopener">' + url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') + '</a>';
+    });
+  }
+
   function escapeHtml(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
@@ -302,18 +347,35 @@
   function bucketCardHtml(item, folder) {
     var text = escapeHtml(item.text);
     var photos = item.photos || [];
+    var pile = isBoard && photos.length > 1;
+    // In a pile, a photo marked "top": true lies on top (else the widest one); the rest follow in list order.
+    var top = 0;
+    photos.forEach(function (photo, i) {
+      if (photo.w / photo.h > photos[top].w / photos[top].h) top = i;
+    });
+    photos.forEach(function (photo, i) { if (photo.top) top = i; });
     var media = photos.length
-      ? '<div class="bucket-photos">' + photos.map(function (photo) {
+      ? '<div class="bucket-photos' + (pile ? ' is-pile" data-count="+' + (photos.length - 1) : '') + '">' + photos.map(function (photo, i) {
           var src = escapeHtml(folder + photo.src);
-          var crop = photo.crop ? ' style="object-position:' + escapeHtml(photo.crop) + '"' : '';
-          return '<div class="polaroid"><a href="' + src + '" target="_blank" rel="noopener">' +
+          // "zoom" enlarges the photo inside its square, centered on "crop".
+          var styles = [];
+          if (photo.crop) styles.push('object-position:' + escapeHtml(photo.crop));
+          if (photo.zoom) styles.push('transform:scale(' + Number(photo.zoom) + ');transform-origin:' + escapeHtml(photo.crop || 'center'));
+          var crop = styles.length ? ' style="' + styles.join(';') + '"' : '';
+          var layer = i === top ? 0 : i < top ? i + 1 : i;
+          return '<div class="polaroid' + (pile ? ' pile-' + Math.min(layer, 3) : '') + '"><a href="' + src + '" target="_blank" rel="noopener">' +
             '<img src="' + src + '" width="' + photo.w + '" height="' + photo.h + '" alt="' + text + '"' + crop + ' loading="lazy" /></a>' +
             '<span class="polaroid-note">' + escapeHtml(photo.note || item.date) + '</span></div>';
         }).join('') + '</div>'
-      : '<div class="bucket-photo"><span class="bucket-empty">' + labels[language].notYet + '</span></div>';
+      : '<div class="bucket-photo"><span class="bucket-empty">' + labels[uiLanguage()].notYet + '</span></div>';
     return '<div class="bucket-card' + (item.done ? '' : ' is-todo') + '">' + media +
       '<div class="bucket-caption"><span class="bucket-num">' + item.n + '.</span> <span class="bucket-text">' + text + '</span></div>' +
-      (item.note ? '<p class="bucket-note">' + escapeHtml(item.note) + '</p>' : '') + '</div>';
+      (item.note ? '<p class="bucket-note">' + noteHtml(item.note) + '</p>' : '') +
+      // a handwritten aside outside the card with an arrow onto it (landing-page style); a plain note elsewhere
+      (item.scribble ? (isBoard
+        ? '<span class="bucket-scribble">' + noteHtml(item.scribble) +
+          '<svg viewBox="0 0 60 42" aria-hidden="true"><path d="M46 4C44 22 30 32 10 36M10 36l8-7M10 36l10 2"/></svg></span>'
+        : '<p class="bucket-note">' + noteHtml(item.scribble) + '</p>') : '') + '</div>';
   }
 
   function renderBuckets() {
@@ -328,17 +390,40 @@
         var items = data.items || [];
         bucket.setAttribute('data-view', bucket.getAttribute('data-view') || 'images');
         bucket.innerHTML =
-          '<div class="bucket-switch" role="group" aria-label="' + labels[language].views + '">' +
-          '<button type="button" data-bucket-view="images" aria-pressed="true">' + labels[language].photos + '</button>' +
-          '<button type="button" data-bucket-view="list" aria-pressed="false">' + labels[language].list + '</button>' +
-          '<button type="button" data-bucket-view="map" aria-pressed="false">' + labels[language].map + '</button></div>' +
+          '<div class="bucket-switch" role="group" aria-label="' + labels[uiLanguage()].views + '">' +
+          '<button type="button" data-bucket-view="images" aria-pressed="true">' + labels[uiLanguage()].photos + '</button>' +
+          '<button type="button" data-bucket-view="list" aria-pressed="false">' + labels[uiLanguage()].list + '</button></div>' +
           '<div class="bucket-grid">' + items.map(function (item) { return bucketCardHtml(item, folder); }).join('') + '</div>' +
           '<ol class="bucket-list">' + items.map(function (item) {
             var text = escapeHtml(item.text);
             return '<li value="' + item.n + '">' + (item.done ? '<s>' + text + '</s>' : text) + '</li>';
-          }).join('') + '</ol>' +
-          '<div class="bucket-map"></div>';
-        bucket.bucketData = { folder: folder, items: items };
+          }).join('') + '</ol>';
+      });
+    }));
+  }
+
+  // "Bơ's footprints": one map of every place he visited. The JSON lists its own
+  // "places" and "route", and can point at a bucket file whose photos get pinned too.
+  function renderFootprints() {
+    var hosts = Array.prototype.slice.call(content.querySelectorAll('.footprints[data-src]'));
+    return Promise.all(hosts.map(function (host) {
+      var getJson = function (src) {
+        return fetch(src + cacheBust).then(function (response) {
+          if (!response.ok) throw new Error('map data not found');
+          return response.json();
+        });
+      };
+      return getJson(host.getAttribute('data-src')).then(function (data) {
+        return (data.bucket ? getJson(data.bucket) : Promise.resolve({})).then(function (bucket) {
+          host.innerHTML = '<div class="footprints-map"></div>';
+          showMap(host, {
+            folder: data.folder || '',
+            places: data.places || [],
+            route: data.route || [],
+            bucketFolder: bucket.folder || '',
+            items: bucket.items || []
+          });
+        });
       });
     }));
   }
@@ -371,15 +456,53 @@
       (count ? '<span class="map-pin-count">' + count + '</span>' : '') + '</div>';
   }
 
-  function showBucketMap(bucket) {
-    var data = bucket.bucketData;
-    var container = bucket.querySelector('.bucket-map');
-    if (!data || !container) return;
-    if (bucket.bucketMap) { bucket.bucketMap.invalidateSize(); return; }
+  // "route": Bơ's stops in time order, [lat, lng] or [lat, lng, "flight"] when the
+  // leg into that stop was flown; flights get a ✈️ halfway along.
+  // Pacific-centred map: the Americas sit east of Asia, so the Hanoi → Narita → Chicago flights read left to right
+  function pacificLng(lng) { return lng < -30 ? lng + 360 : lng; }
+
+  // Flights follow the great circle (the way planes fly, e.g. NH12 Narita → Chicago arcs over Alaska)
+  function greatCircle(a, b) {
+    var rad = Math.PI / 180;
+    var toVec = function (p) {
+      return [Math.cos(p[0] * rad) * Math.cos(p[1] * rad), Math.cos(p[0] * rad) * Math.sin(p[1] * rad), Math.sin(p[0] * rad)];
+    };
+    var u = toVec(a), v = toVec(b);
+    var angle = Math.acos(Math.min(1, u[0] * v[0] + u[1] * v[1] + u[2] * v[2]));
+    if (!angle) return [[a[0], a[1]], [b[0], b[1]]];
+    var points = [];
+    for (var i = 0; i <= 64; i++) {
+      var t = i / 64, k1 = Math.sin((1 - t) * angle) / Math.sin(angle), k2 = Math.sin(t * angle) / Math.sin(angle);
+      var x = k1 * u[0] + k2 * v[0], y = k1 * u[1] + k2 * v[1], z = k1 * u[2] + k2 * v[2];
+      points.push([Math.atan2(z, Math.sqrt(x * x + y * y)) / rad, Math.atan2(y, x) / rad]);
+    }
+    return points;
+  }
+
+  function drawRoute(L, map, route) {
+    var ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#333';
+    for (var i = 1; i < route.length; i++) {
+      var a = route[i - 1], b = route[i];
+      var style = { color: ink, weight: 2, opacity: 0.55, interactive: false };
+      var line = (b[2] === 'flight' ? greatCircle(a, b) : [[a[0], a[1]], [b[0], b[1]]]).map(function (point) {
+        return [point[0], pacificLng(point[1])];
+      });
+      L.polyline(line, style).addTo(map);
+      if (b[2] === 'flight') {
+        L.marker(line[Math.floor(line.length / 2)], {
+          icon: L.divIcon({ className: 'map-flight', html: '✈️', iconSize: [24, 24], iconAnchor: [12, 12] }),
+          interactive: false,
+          keyboard: false
+        }).addTo(map);
+      }
+    }
+  }
+
+  function showMap(host, data) {
+    var container = host.querySelector('.footprints-map');
     loadLeaflet().then(function () {
       var L = window.L;
-      var map = L.map(container, { scrollWheelZoom: false });
-      bucket.bucketMap = map;
+      var map = L.map(container, { scrollWheelZoom: true, wheelPxPerZoomLevel: 120 });
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -398,9 +521,9 @@
       data.items.forEach(function (item) {
         (item.photos || []).forEach(function (photo) {
           if (typeof photo.lat !== 'number' || typeof photo.lng !== 'number') return;
-          var src = escapeHtml(data.folder + photo.src);
+          var src = escapeHtml(data.bucketFolder + photo.src);
           var crop = photo.crop ? ' style="object-position:' + escapeHtml(photo.crop) + '"' : '';
-          var marker = L.marker([photo.lat, photo.lng], { thumb: src, icon: pinIcon(src) });
+          var marker = L.marker([photo.lat, pacificLng(photo.lng)], { thumb: src, icon: pinIcon(src) });
           marker.bindPopup(
             '<div class="map-popup"><div class="polaroid"><img src="' + src + '" alt="' + escapeHtml(item.text) + '"' + crop + ' />' +
             '<span class="polaroid-note">' + escapeHtml(photo.note || item.date) + '</span></div>' +
@@ -408,14 +531,29 @@
             { maxWidth: 240, minWidth: 200 }
           );
           group.addLayer(marker);
-          bounds.push([photo.lat, photo.lng]);
+          bounds.push([photo.lat, pacificLng(photo.lng)]);
         });
       });
+      // "places": one photo per spot Bơ visited, pinned without a bucket item
+      data.places.forEach(function (photo) {
+        if (typeof photo.lat !== 'number' || typeof photo.lng !== 'number') return;
+        var src = escapeHtml(data.folder + photo.src);
+        var marker = L.marker([photo.lat, pacificLng(photo.lng)], { thumb: src, icon: pinIcon(src) });
+        marker.bindPopup(
+          '<div class="map-popup"><div class="polaroid"><img src="' + src + '" alt="" />' +
+          '<span class="polaroid-note">' + escapeHtml(photo.note || '') + '</span></div>' +
+          '<div class="map-popup-text">' + noteHtml(photo.text || labels[uiLanguage()].beenHere) + '</div></div>',
+          { maxWidth: 240, minWidth: 200 }
+        );
+        group.addLayer(marker);
+        bounds.push([photo.lat, pacificLng(photo.lng)]);
+      });
+      drawRoute(L, map, data.route);
       map.addLayer(group);
       if (bounds.length) map.fitBounds(bounds, { padding: [40, 40] });
       else map.setView([39, -98], 3);
     }).catch(function () {
-      container.textContent = labels[language].mapError;
+      container.textContent = labels[uiLanguage()].mapError;
     });
   }
 
@@ -426,7 +564,6 @@
         button.addEventListener('click', function () {
           var view = button.getAttribute('data-bucket-view');
           bucket.setAttribute('data-view', view);
-          if (view === 'map') showBucketMap(bucket);
           buttons.forEach(function (other) {
             other.setAttribute('aria-pressed', String(other === button));
           });
@@ -435,16 +572,68 @@
     });
   }
 
+  // Full-screen photo viewer (PhotoSwipe), loaded only on the first click.
+  var PHOTOSWIPE = 'https://unpkg.com/photoswipe@5.4.4/dist/';
+  var LIGHTBOX_IMAGES = 'figure.story-image img, .bucket-grid .polaroid img';
+  var photoSwipe;
+
+  function loadPhotoSwipe() {
+    if (!photoSwipe) {
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = PHOTOSWIPE + 'photoswipe.css';
+      document.head.appendChild(css);
+      photoSwipe = import(PHOTOSWIPE + 'photoswipe.esm.min.js').then(function (module) { return module.default; });
+    }
+    return photoSwipe;
+  }
+
+  function setupLightbox() {
+    content.addEventListener('click', function (event) {
+      // Board stacks: a click anywhere on the pile opens just that deck, starting at the top photo.
+      var pile = event.target.closest('.bucket-photos.is-pile');
+      var image = pile ? pile.querySelector('.pile-0 img') : event.target.closest(LIGHTBOX_IMAGES);
+      if (!image) return;
+      event.preventDefault();
+      var images = Array.from((pile || content).querySelectorAll(pile ? 'img' : LIGHTBOX_IMAGES));
+      var items = images.map(function (img) {
+        return {
+          src: img.currentSrc || img.src,
+          width: img.naturalWidth || Number(img.getAttribute('width')) || 1200,
+          height: img.naturalHeight || Number(img.getAttribute('height')) || 1200,
+          alt: img.alt
+        };
+      });
+      loadPhotoSwipe().then(function (PhotoSwipe) {
+        new PhotoSwipe({ dataSource: items, index: images.indexOf(image), bgOpacity: 0.92 }).init();
+      }).catch(function () {
+        window.open(image.src, '_blank', 'noopener');
+      });
+    });
+  }
+
   function scrollToHash() {
-    if (!location.hash) return;
-    var id;
-    try { id = decodeURIComponent(location.hash.slice(1)); } catch (error) { return; }
+    var id = inlineAnchor;
+    if (location.hash) {
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch (error) { return; }
+    }
+    if (!id) return;
     var target = document.getElementById(id);
     if (target) target.scrollIntoView({ block: 'start' });
   }
 
+  // Switching language reopens the story in that language (dropping any ?lang=).
+  if (document.addEventListener) {
+    document.addEventListener('sitelanguagechange', function () {
+      var url = new URL(location.href);
+      url.searchParams.delete('lang');
+      location.replace(url.href);
+    });
+  }
+  if (siteLanguage) content.innerHTML = '<div class="post-status">' + labels[siteLanguage].loading + '</div>';
+
   if (!slug || !/^[a-z0-9-]+$/i.test(slug)) {
-    showError(labels[language].notFound);
+    showError(labels[uiLanguage()].notFound);
     return;
   }
 
@@ -461,22 +650,24 @@
       return fetch(selected.path + cacheBust).then(function (response) {
         if (!response.ok) throw new Error('not found');
         return response.text();
-      }).then(function (markdown) {
+      }).then(function (body) {
         renderHeader(selected.meta, site);
-        return markdown;
+        if (selected.html) return body;
+        marked.setOptions({ gfm: true, breaks: false });
+        return marked.parse(body);
       });
-    }).then(function (markdown) {
-      marked.setOptions({ gfm: true, breaks: false });
-      content.innerHTML = marked.parse(markdown);
+    }).then(function (html) {
+      content.innerHTML = html;
       createFigures();
       groupSections();
       arrangeImages();
-      return renderBuckets();
+      return Promise.all([renderBuckets(), renderFootprints()]);
     }).then(function () {
       setupBucketViews();
-      buildToc();
+      setupLightbox();
+      if (!isBoard) buildToc();
       scrollToHash();
     }).catch(function () {
-      showError(labels[language].unavailable);
+      showError(labels[uiLanguage()].unavailable);
     });
 })();

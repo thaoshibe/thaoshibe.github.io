@@ -13,15 +13,29 @@
   --ink-4:    #111;
   --accent:   #111;
   --sage-deep:#111;
-  --photo-frame: rgba(255,254,249,.96);
+  --photo-frame: #fff;
+  --paper-bg: #f5f5f2;
+  --paper-dot: rgba(0,0,0,.13);
   --post-edge: #f4efe5;
-  --post-fill: rgba(252,248,241,.94);
-  --post-frame: #e6dfd2;
+  --post-fill: rgba(255,255,255,.8);
+  --post-frame: rgba(255,255,255,.7);
   --r:        14px;
   --maxw:     760px;
-  --serif:    'Inter', Arial, sans-serif;
-  --sans:     'Inter', Arial, sans-serif;
-  --hand:     'Fuzzy Bubbles', 'Inter', cursive;
+  --serif:    'Source Sans 3', 'Source Sans Pro', ui-sans-serif, system-ui, sans-serif;
+  --sans:     'Source Sans 3', 'Source Sans Pro', ui-sans-serif, system-ui, sans-serif;
+  --hand:     'Fuzzy Bubbles', 'Source Sans 3', cursive;
+
+  /* Type scale — every font-size on the site should use one of these. */
+  --fs-2xs:     10px;  /* tiny stamp/status labels */
+  --fs-xs:      11px;  /* meta, footer, captions */
+  --fs-sm:      12px;  /* secondary text, table of contents */
+  --fs-base:    15px;  /* body text (Source Sans reads ~1px smaller than Inter) */
+  --fs-md:      16px;  /* h3, card titles */
+  --fs-lg:      clamp(18px, 2vw, 22px);  /* h2 */
+  --fs-xl:      24px;
+  --fs-2xl:     28px;
+  --fs-title:   clamp(24px, 3vw, 32px);  /* post title */
+  --fs-display: clamp(32px, 4.5vw, 48px); /* landing brand */
 }
 
 html[data-theme="dark"] {
@@ -37,57 +51,67 @@ html[data-theme="dark"] {
   --accent:   #9bbbd8;
   --sage-deep:#e4a34c;
   --photo-frame: #302e2b;
+  --paper-bg: #222221;
+  --paper-dot: rgba(255,255,255,.10);
   --post-edge: #10131d;
-  --post-fill: rgba(16,19,29,.94);
+  --post-fill: rgba(16,19,29,.62);
   --post-frame: #262b39;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { background: var(--bg); }
+html { background: var(--paper-bg); }
 body { background: transparent; }
 .landing-page,
 .reading-page { overflow-x: hidden; }
 html, body {
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 15px;
-  line-height: 1.58;
+  font-size: var(--fs-base);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
 }
-/* fixed background layer — subtle dotted grid, shared across every page */
+/* fixed background layer — Moleskine-ivory dot-grid paper, shared across every page */
 .bg-layer {
   position: fixed; inset: 0; z-index: -1;
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(var(--paper-dot) .9px, transparent 1.1px);
+  background-size: 24px 24px;
+  background-position: 12px 12px;
+}
+/* Day = green hills under a blue sky (photo: Enq 1998 on Unsplash, credited in
+   the landing footer), Night = the starry sky photo.
+   Shared by the landing page and every post page. */
+.landing-page .bg-layer,
+.reading-page .bg-layer {
   background-color: #cfe0ef;
-  background-image: url("https://images.unsplash.com/photo-1499346030926-9a72daac6c63?q=80&w=2340&auto=format&fit=crop");
+  background-image: url("https://images.unsplash.com/photo-1617691818067-acfe8dc8b489?q=80&w=1631&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
   background-position: center;
   background-size: cover;
 }
-.bg-layer::after {
-  content: "";
-  position: absolute; inset: 0;
-  background: rgba(255,255,255,.1);
-}
-
-html[data-sky="night"] .bg-layer {
+.landing-page .bg-layer::after,
+.reading-page .bg-layer::after { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,.1); }
+html[data-sky="night"] .landing-page .bg-layer,
+html[data-sky="night"] .reading-page .bg-layer {
   background-color: #242321;
   background-image: url("https://images.unsplash.com/photo-1460751398360-a8d6be9b8208?q=80&w=2346&auto=format&fit=crop");
 }
-html[data-sky="night"] .bg-layer::after { background: rgba(8,10,16,.14); }
+html[data-sky="night"] .landing-page .bg-layer::after,
+html[data-sky="night"] .reading-page .bg-layer::after { background: rgba(8,10,16,.14); }
 
 a { color: inherit; }
 
 /* ── Footer ─────────────────────────────────────────────────── */
 .foot {
-  border-top: 1px solid var(--border);
   text-align: center;
-  padding: 22px 16px;
-  font-size: 11.5px;
-  color: var(--ink-4);
-  background: var(--card);
+  padding: 22px 16px 28px;
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+  text-shadow: 0 0 6px rgba(255,255,255,.9), 0 0 12px rgba(255,255,255,.6);
 }
-.foot a { color: var(--ink-3); text-decoration: none; }
+html[data-theme="dark"] .foot { text-shadow: 0 0 6px rgba(0,0,0,.8), 0 0 12px rgba(0,0,0,.5); }
+.foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .foot a:hover { color: var(--accent); }
 
 /* ════════════════════════════════════════════════════════════
@@ -99,7 +123,7 @@ a { color: inherit; }
   top: 96px; left: clamp(14px, 3.5vw, 46px);
   width: min(260px, 24vw);
   z-index: 40;
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 .toc-head {
   align-items: baseline;
@@ -110,14 +134,14 @@ a { color: inherit; }
 }
 .toc-title {
   color: var(--ink-4);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
 .toc-meta {
   color: var(--ink-4);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -152,7 +176,7 @@ a { color: inherit; }
 .toc-list a {
   color: var(--ink-4);
   display: block;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.35;
   padding: 4px 0;
   text-decoration: none;
@@ -161,9 +185,9 @@ a { color: inherit; }
 .toc-list a:hover { color: var(--ink); }
 .toc-list a.is-read { color: color-mix(in srgb, var(--ink) 45%, transparent); }
 .toc-list a.active { color: var(--ink); font-weight: 600; }
-.toc-list .lvl-3 a { font-size: 12.5px; padding: 3px 0 3px 12px; }
+.toc-list .lvl-3 a { font-size: var(--fs-sm); padding: 3px 0 3px 12px; }
 .toc-list .lvl-item a {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   padding: 3px 0 3px 12px;
   text-indent: -1.4em;
   padding-left: calc(12px + 1.4em);
@@ -172,59 +196,52 @@ a { color: inherit; }
 .toc-back {
   color: var(--ink-4);
   display: inline-block;
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   margin-top: 12px;
   text-decoration: none;
 }
 .toc-back:hover { color: var(--ink); }
+.reading-page .toc {
+  background: var(--post-fill);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid var(--post-frame);
+  border-radius: var(--r);
+  box-shadow: 0 2px 6px rgba(0,0,0,.06), 0 12px 32px rgba(0,0,0,.12);
+  padding: 16px 18px;
+}
+.reading-page .theme-switch {
+  background: var(--post-fill);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid var(--post-frame);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
 
 @media (max-width: 1160px) { .toc { display: none; } }
 
 .post {
-  --scallop: 6px;
-  --scallop-gap: 17px;
   position: relative;
   isolation: isolate;
   max-width: 760px;
   margin: clamp(34px,5vw,60px) auto clamp(40px,6vw,72px);
   padding: clamp(28px,5vw,58px) clamp(24px,6vw,68px);
-}
-.post::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-color: var(--post-edge);
-  border-style: solid;
-  border-width: 1px 9px;
   background: var(--post-fill);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  -webkit-mask:
-    radial-gradient(var(--scallop) at 0 50%, #0000 97%, #000) 0 50% / 100% var(--scallop-gap) repeat-y,
-    radial-gradient(var(--scallop) at 100% 50%, #0000 97%, #000) 100% 50% / 100% var(--scallop-gap) repeat-y;
-  -webkit-mask-composite: source-in;
-  mask:
-    radial-gradient(var(--scallop) at 0 50%, #0000 97%, #000) 0 50% / 100% var(--scallop-gap) repeat-y,
-    radial-gradient(var(--scallop) at 100% 50%, #0000 97%, #000) 100% 50% / 100% var(--scallop-gap) repeat-y;
-  mask-composite: intersect;
-  filter: drop-shadow(0 8px 22px rgba(44,52,58,.18));
-}
-.post::after {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  z-index: 1;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
   border: 1px solid var(--post-frame);
-  pointer-events: none;
+  border-radius: var(--r);
+  box-shadow: 0 2px 6px rgba(0,0,0,.06), 0 18px 48px rgba(0,0,0,.14);
 }
+/* notebook page: a frosted-glass sheet over the Day/Night background */
 .post > * { position: relative; z-index: 2; }
-html[data-theme="dark"] .post::before { filter: drop-shadow(0 9px 25px rgba(0,0,0,.48)); }
 .post-header { padding: 0 0 24px; text-align: center; }
-.post-emoji { font-size: 1.6rem; line-height: 1; }
+.post-emoji { font-size: var(--fs-xl); line-height: 1; }
+body.board-page .post-emoji { display: none; }
 .post-title {
   font-family: var(--hand);
-  font-size: clamp(1.85rem,4vw,2.45rem);
+  font-size: var(--fs-title);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -.02em;
@@ -232,11 +249,14 @@ html[data-theme="dark"] .post::before { filter: drop-shadow(0 9px 25px rgba(0,0,
   margin-top: 14px;
 }
 .post-meta {
-  font-family: var(--sans);font-size: 11px; color: var(--ink-3);
+  font-family: var(--sans);font-size: var(--fs-xs); color: var(--ink-3);
   margin-top: 14px;
   display: flex; align-items: center; justify-content: center; gap: 8px;
 }
 .post-meta img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+.post-meta { flex-wrap: wrap; }
+.post-credit { margin-left: -4px; }
+.post-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .post-header hr,
 .post-divider {
   border: none; border-top: 2px solid var(--border-2);
@@ -244,19 +264,19 @@ html[data-theme="dark"] .post::before { filter: drop-shadow(0 9px 25px rgba(0,0,
 }
 
 /* rendered markdown body */
-.post-content { font-family: var(--serif);font-size: 15px; line-height: 1.62; color: var(--ink-2); }
+.post-content { font-family: var(--serif);font-size: var(--fs-base); line-height: 1.6; color: var(--ink-2); }
 .post-content > *:first-child { margin-top: 0; }
 .post-content p { margin: 1.05em 0; }
 .post-content h1, .post-content h2, .post-content h3, .post-content h4 {
-  font-family: var(--hand);
+  font-family: var(--sans);
   color: var(--ink);
   font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -.02em;
+  line-height: 1.25;
+  letter-spacing: -.01em;
   scroll-margin-top: 22px;
 }
-.post-content h2 { font-size: 1.6rem; margin: 1.4em 0 .5em; }
-.post-content h3 { font-size: 1.25rem; margin: 1.35em 0 .4em; }
+.post-content h2 { font-size: var(--fs-lg); margin: 1.4em 0 .5em; }
+.post-content h3 { font-size: var(--fs-md); font-weight: 700; margin: 1.35em 0 .4em; }
 
 /* each big-title section wrapped in a readable card */
 .post-section {
@@ -272,7 +292,7 @@ html[data-theme="dark"] .post::before { filter: drop-shadow(0 9px 25px rgba(0,0,
 .post-section + .post-section {border-top:1px solid var(--border);padding-top:34px}
 .post-section > *:first-child { margin-top: 0; }
 .post-section > *:last-child { margin-bottom: 0; }
-.post-content h4 { font-size: 1.05rem; margin: 1.3em 0 .3em; }
+.post-content h4 { font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: .04em; margin: 1.3em 0 .3em; }
 .post-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
 .post-content a:hover { text-decoration-thickness: 2px; }
 .post-content strong { color: var(--ink); font-weight: 600; }
@@ -319,9 +339,43 @@ html[data-theme="dark"] .post::before { filter: drop-shadow(0 9px 25px rgba(0,0,
   height: 250px;
   max-width: none;
 }
+/* story photos are taped-in polaroids */
+.post-content figure.story-image {
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 8px 20px rgba(0,0,0,.10);
+  padding: 10px 10px 0;
+  position: relative;
+}
+.post-content figure.story-image::before {
+  content: "";
+  position: absolute;
+  top: -11px; left: 50%;
+  width: 84px; height: 22px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(236,214,160,.72);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+  z-index: 1;
+}
+.post-content figure.story-image-2::before,
+.post-content figure.story-image-4::before { background: rgba(176,206,222,.7); transform: translateX(-50%) rotate(4deg); }
+.post-content figure.story-image-3::before { background: rgba(178,214,168,.75); transform: translateX(-50%) rotate(-1.5deg); }
+/* at night the polaroids are printed on dark paper */
+html[data-theme="dark"] .post-content figure.story-image { background: #232734; box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 22px rgba(0,0,0,.45); }
+html[data-theme="dark"] .post-content figure.story-image figcaption { color: #ece7de; }
+html[data-theme="dark"] .post-content figure.story-image::before { opacity: .85; }
+html[data-theme="dark"] .post-content .polaroid { background: #232734; box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.45); }
+html[data-theme="dark"] .post-content .polaroid-note { color: #ece7de; }
+.post-content figure.story-image img { cursor: zoom-in; }
+.post-content figure.story-image figcaption {
+  color: #4a4540;
+  font-family: var(--hand);
+  font-size: var(--fs-sm);
+  font-style: normal;
+  text-align: center;
+}
 .post-content figcaption {
   color: var(--ink-4);
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   font-style: italic;
   line-height: 1.4;
   min-width: 100%;
@@ -349,13 +403,14 @@ html[data-theme="dark"] .post::before { filter: drop-shadow(0 9px 25px rgba(0,0,
 
 /* callouts (Notion callouts became blockquotes) */
 .post-content blockquote {
-  background: rgba(0,0,0,.045);
+  background: var(--photo-frame);
   border-left: 3px solid var(--accent);
-  border-radius: 10px;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.05);
   padding: 16px 20px;
   margin: 1.6em 0;
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--fs-base);
 }
 .post-content blockquote p { margin: .5em 0; }
 .post-content blockquote p:first-child { margin-top: 0; }
@@ -363,7 +418,7 @@ html[data-theme="dark"] .post::before { filter: drop-shadow(0 9px 25px rgba(0,0,
 .post-content blockquote h4 { margin-top: .6em; }
 
 /* tables */
-.post-content table { border-collapse: collapse; width: 100%; margin: 1.6em 0; font-size: 14px; }
+.post-content table { border-collapse: collapse; width: 100%; margin: 1.6em 0; font-size: var(--fs-base); }
 .post-content th, .post-content td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
 .post-content th { background: rgba(0,0,0,.05); font-weight: 600; color: var(--ink); }
 
@@ -380,7 +435,7 @@ html[data-theme="dark"] .post::before { filter: drop-shadow(0 9px 25px rgba(0,0,
 }
 .post-foot a {
   font-family: var(--hand);
-  font-size: 15px; font-weight: 500;
+  font-size: var(--fs-base); font-weight: 500;
   color: var(--accent); text-decoration: none;
 }
 .post-foot a:hover { color: var(--ink); }
@@ -394,7 +449,7 @@ html[data-theme="dark"] .post::before { filter: drop-shadow(0 9px 25px rgba(0,0,
   right: 18px;
   color: var(--ink-4);
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 .theme-switch-label { margin-right: 3px; }
 .theme-switch button {
@@ -410,7 +465,6 @@ html[data-theme="dark"] .post::before { filter: drop-shadow(0 9px 25px rgba(0,0,
 .theme-switch button:hover { color: var(--ink); }
 .theme-switch button[aria-pressed="true"] { color: var(--ink); font-weight: 600; text-decoration: none; cursor: default; }
 
-html[data-theme="dark"] .post-content blockquote,
 html[data-theme="dark"] .post-content th,
 html[data-theme="dark"] .post-content code { background: rgba(255,255,255,.07); }
 
@@ -438,8 +492,7 @@ html[data-theme="dark"] .post-content code { background: rgba(255,255,255,.07); 
   .wrap { padding: 28px 16px 48px; }
   .hero-col { flex-direction: column; }
   .post {width:calc(100% - 18px);margin:20px auto 30px;padding:36px 24px 42px}
-  .post-title { font-size: 1.8rem; }
-  .post-content { font-size: 14.5px; line-height:1.6; }
+  .post-content { line-height:1.6; }
   .post-section {margin:28px 0}
   .post-section + .post-section {padding-top:28px}
   .post-content figure,
@@ -457,8 +510,67 @@ html[data-theme="dark"] .post-content code { background: rgba(255,255,255,.07); 
     max-width: 100%;
   }
   .post-content .story-gallery { gap: 20px; }
-  .feat-title { font-size: 1.45rem; }
+  .feat-title { font-size: var(--fs-lg); }
   .theme-switch { top: 12px; right: 12px; }
+}
+
+/* ── Tạm biệt Bơ: medical-record boxes and small text styles ── */
+.post-content .record {
+  background: var(--photo-frame);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--ink-4);
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.05);
+  padding: 14px 18px;
+  margin: 1.3em 0;
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--ink-2);
+  text-shadow: none;
+}
+.post-content .record .rlabel {
+  display: block;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  margin-bottom: 8px;
+}
+.post-content .record p { margin: .5em 0; }
+.post-content .record p:first-of-type { margin-top: 0; }
+.post-content .record p:last-child { margin-bottom: 0; }
+.post-content .record ul { margin: .4em 0; }
+
+.time-chip {
+  display: inline-block;
+  font-family: var(--hand);
+  font-size: var(--fs-sm);
+  color: var(--accent);
+  background: rgba(0,0,0,.05);
+  border-radius: 8px;
+  padding: 1px 11px;
+  margin-bottom: 2px;
+}
+.signalment {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 4px 22px;
+  font-size: var(--fs-sm);
+  margin: 1em 0;
+}
+.signalment div { border-bottom: 1px dotted var(--border-2); padding: 4px 0; }
+.signalment b { color: var(--ink); font-weight: 600; }
+@media (max-width:560px){ .signalment { grid-template-columns: 1fr; } }
+
+.lede {
+  font-size: var(--fs-md);
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+.softnote {
+  font-style: italic;
+  color: var(--ink-3);
 }
 
 /* ── Bucket list (39/42): photo grid ↔ plain list ─────────────── */
@@ -476,7 +588,7 @@ html[data-theme="dark"] .post-content code { background: rgba(255,255,255,.07); 
   color: var(--ink-4);
   cursor: pointer;
   font-family: var(--hand);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   padding: 3px 14px;
 }
 .post-content .bucket-switch button[aria-pressed="true"] {
@@ -501,7 +613,7 @@ html[data-theme="dark"] .post-content code { background: rgba(255,255,255,.07); 
   padding: 4px 6px 8px;
 }
 .post-content .polaroid {
-  background: #fbf8f1;
+  background: #fff;
   border-radius: 2px;
   box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 6px 16px rgba(0,0,0,.10);
   display: flex;
@@ -529,7 +641,7 @@ html[data-theme="dark"] .post-content code { background: rgba(255,255,255,.07); 
 .post-content .polaroid-note {
   color: #4a4540;
   font-family: var(--hand);
-  font-size: 13px;
+  font-size: var(--fs-base);
   line-height: 1;
   min-height: 13px;
   padding: 10px 2px 12px;
@@ -543,12 +655,12 @@ html[data-theme="dark"] .post-content code { background: rgba(255,255,255,.07); 
 .post-content .bucket-empty {
   color: var(--ink-4);
   font-family: var(--hand);
-  font-size: 12px;
+  font-size: var(--fs-sm);
 }
 .post-content .bucket-caption {
   color: var(--ink-2);
   font-family: var(--hand);
-  font-size: 16px;
+  font-size: var(--fs-md);
   line-height: 1.4;
   text-align: left;
 }
@@ -561,7 +673,7 @@ html[data-theme="dark"] .post-content code { background: rgba(255,255,255,.07); 
 }
 .post-content .bucket-note {
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: var(--fs-base);
   line-height: 1.6;
   margin: 0;
   max-width: 62ch;
@@ -570,19 +682,24 @@ html[data-theme="dark"] .post-content code { background: rgba(255,255,255,.07); 
 .post-content .bucket[data-view="list"] .bucket-grid { display: none; }
 .post-content .bucket[data-view="list"] .bucket-list { display: block; }
 .post-content .bucket-list s { color: var(--ink-4); }
-.post-content .bucket-map { display: none; }
-.post-content .bucket[data-view="map"] .bucket-grid { display: none; }
-.post-content .bucket[data-view="map"] .bucket-map {
+/* a thin line and small gap after every 5 items make the long list easier to scan */
+.post-content .bucket-list li:nth-child(5n):not(:last-child) {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  margin-bottom: .7em;
+  padding-bottom: .7em;
+}
+.post-content .footprints-map {
   border: .5px solid var(--border-2);
   border-radius: 10px;
   display: block;
   height: min(620px, 75vh);
   overflow: hidden;
 }
-.post-content .bucket-map img { margin: 0; max-width: none; }
+.post-content .footprints-map img { margin: 0; max-width: none; }
 .post-content .map-pin-wrap { background: none; border: 0; }
+.post-content .map-flight { background: none; border: 0; font-size: 20px; line-height: 24px; text-align: center; }
 .post-content .map-pin {
-  background: #fbf8f1;
+  background: #fff;
   box-shadow: 0 2px 6px rgba(0,0,0,.35);
   box-sizing: border-box;
   height: 60px;
@@ -601,7 +718,7 @@ html[data-theme="dark"] .post-content code { background: rgba(255,255,255,.07); 
   background: #2b2724;
   border-radius: 999px;
   color: #fff;
-  font: 600 11px/18px system-ui, sans-serif;
+  font: 600 var(--fs-xs)/18px system-ui, sans-serif;
   min-width: 18px;
   padding: 0 5px;
   position: absolute;
@@ -614,13 +731,13 @@ html[data-theme="dark"] .post-content code { background: rgba(255,255,255,.07); 
 .post-content .map-popup-text {
   color: #2b2724;
   font-family: var(--hand);
-  font-size: 15px;
+  font-size: var(--fs-base);
   line-height: 1.35;
   margin-top: 4px;
 }
 
 @media (max-width: 640px) {
-  .post-content .bucket-caption { font-size: 15px; }
+  .post-content .bucket-caption { font-size: var(--fs-base); }
 }
 
 /* wider page only for the bucket-list post */
@@ -632,3 +749,338 @@ html[data-theme="dark"] .post-content code { background: rgba(255,255,255,.07); 
   }
 }
 .post-content .bucket-card { scroll-margin-top: 24px; }
+
+/* ── Board layout: posts with "layout": "board" in posts.json (the 39/42
+   bucket list). No paper sheet or contents sidebar; the title and polaroids
+   sit straight on the Day/Night background, like the landing page. ── */
+body.board-page .post,
+body.board-page:has(.bucket) .post {
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  box-shadow: none;
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: clamp(52px, 6vw, 72px) 24px 48px;
+}
+body.board-page .toc { display: none; }
+body.board-page .post-header { padding-bottom: 8px; text-shadow: 0 1px 10px rgba(255,255,255,.55); }
+html[data-theme="dark"] body.board-page .post-header { text-shadow: 0 1px 10px rgba(0,0,0,.5); }
+body.board-page .post-title { font-size: var(--fs-display); font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+body.board-page .post-meta { color: var(--ink-2); }
+body.board-page .post-divider,
+body.board-page .post-content hr { display: none; }
+body.board-page .post-section + .post-section { border-top: 0; }
+
+/* Photos / List / Map tabs: plain text links, like the theme switch */
+body.board-page .bucket-switch { gap: 18px; margin: 10px 0 60px; }
+body.board-page .bucket-switch button {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink-3);
+  font-size: var(--fs-base);
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body.board-page .bucket-switch button:hover { color: var(--ink); }
+body.board-page .bucket-switch button[aria-pressed="true"] { color: var(--ink); cursor: default; font-weight: 700; text-decoration: none; }
+
+/* Photos: a wall of taped polaroids, natural ratio at one height */
+/* always 3 per row; photos shrink with the window so the widest card still fits a column */
+body.board-page .bucket-grid {
+  --photo-h: clamp(110px, 14vw, 170px);
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  align-items: stretch;
+  gap: 40px clamp(20px, 3vw, 40px);
+  justify-content: center;
+}
+body.board-page .bucket-card {
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 8px 20px rgba(0,0,0,.10);
+  color: #2b2724;
+  gap: 0;
+  display: flex;
+  flex-direction: column;
+  justify-self: center;
+  max-width: 100%;
+  min-width: 0;
+  padding: 10px 10px 12px;
+  position: relative;
+  text-align: center;
+  transition: transform .22s ease;
+}
+body.board-page .bucket-card:hover { transform: rotate(-2.5deg); z-index: 3; }
+body.board-page .bucket-card:nth-child(even):hover { transform: rotate(2.5deg); }
+body.board-page .bucket-card::before {
+  background: rgba(236,214,160,.78);
+  box-shadow: 0 1px 2px rgba(0,0,0,.10);
+  content: "";
+  height: 22px;
+  left: 50%;
+  pointer-events: none;
+  position: absolute;
+  top: -11px;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 84px;
+  z-index: 2;
+}
+body.board-page .bucket-card:nth-child(3n+2)::before { background: rgba(178,206,222,.78); transform: translateX(-50%) rotate(2deg); }
+body.board-page .bucket-card:nth-child(3n)::before { background: rgba(178,214,168,.78); transform: translateX(-50%) rotate(-1deg); }
+body.board-page .bucket-photos { flex-wrap: nowrap; gap: 8px; justify-content: center; padding: 0; }
+body.board-page .post-content .bucket-card .polaroid,
+body.board-page .post-content .bucket-card .polaroid:hover { background: none; box-shadow: none; padding: 0; transform: none; }
+body.board-page .bucket-card .polaroid img { aspect-ratio: auto; cursor: zoom-in; height: var(--photo-h); max-width: none; width: auto; }
+body.board-page .bucket-card .polaroid-note { display: none; }
+/* Multi-photo cards start as a stacked pile (first photo on top); a click spreads them side by side. */
+body.board-page .bucket-photos.is-pile { cursor: pointer; display: grid; padding: 6px 18px; place-items: center; position: relative; }
+body.board-page .post-content .bucket-photos.is-pile .polaroid {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  grid-area: 1 / 1;
+  padding: 4px;
+  transition: transform .25s ease;
+}
+/* single photos are square crops too (uncropped in the lightbox) */
+body.board-page .bucket-photos:not(.is-pile) .polaroid img { aspect-ratio: 1; object-fit: cover; width: var(--photo-h); }
+body.board-page .bucket-photos .polaroid a { display: block; overflow: hidden; }
+/* a deck shows square crops; clicking it opens the uncropped photos in the lightbox */
+body.board-page .bucket-photos.is-pile .polaroid img { aspect-ratio: 1; cursor: pointer; height: calc(var(--photo-h) - 8px); object-fit: cover; width: calc(var(--photo-h) - 8px); }
+body.board-page .post-content .bucket-photos.is-pile .polaroid.pile-0 { transform: rotate(-1deg); z-index: 4; }
+body.board-page .post-content .bucket-photos.is-pile .polaroid.pile-1 { transform: translateX(14px) rotate(7deg); z-index: 3; }
+body.board-page .post-content .bucket-photos.is-pile .polaroid.pile-2 { transform: translateX(-14px) rotate(-8deg); z-index: 2; }
+body.board-page .post-content .bucket-photos.is-pile .polaroid.pile-3 { transform: translateY(-6px) rotate(3deg); z-index: 1; }
+body.board-page .post-content .bucket-card:hover .bucket-photos.is-pile .polaroid.pile-1 { transform: translateX(22px) rotate(9deg); }
+body.board-page .post-content .bucket-card:hover .bucket-photos.is-pile .polaroid.pile-2 { transform: translateX(-22px) rotate(-10deg); }
+body.board-page .bucket-photos.is-pile::after {
+  background: rgba(43,39,36,.78);
+  border-radius: 999px;
+  bottom: 0;
+  color: #fff;
+  content: attr(data-count);
+  font-size: var(--fs-xs);
+  padding: 2px 8px;
+  position: absolute;
+  right: 6px;
+  z-index: 5;
+}
+html[data-theme="dark"] body.board-page .post-content .bucket-photos.is-pile .polaroid { background: #f3efe7; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+body.board-page .is-todo .bucket-photo {
+  align-items: center;
+  background: repeating-linear-gradient(135deg, #efe9de 0 10px, #e9e2d5 10px 20px);
+  border: 0;
+  display: flex;
+  height: var(--photo-h);
+  justify-content: center;
+  padding: 0;
+  width: var(--photo-h);
+}
+/* captions wrap to the photo's width and sit centred in the strip below it */
+body.board-page .bucket-caption,
+body.board-page .bucket-note { min-width: 100%; width: 0; }
+body.board-page .bucket-caption {
+  color: #2b2724;
+  font-size: var(--fs-base);
+  font-weight: 700;
+  line-height: 1.35;
+  margin-block: auto;
+  order: 0;
+  padding-top: 10px;
+  text-align: center;
+}
+body.board-page .bucket-num { color: inherit; }
+body.board-page .bucket-card:not(.is-todo) .bucket-text { text-decoration-color: rgba(43,39,36,.45); text-decoration-thickness: 1.5px; }
+body.board-page .is-todo .bucket-caption { color: #6d665e; }
+body.board-page .bucket-note { color: #6d665e; font-size: var(--fs-xs); line-height: 1.35; margin-top: 4px; }
+
+/* List: the original checklist on a frosted note */
+body.board-page .bucket-list {
+  background: var(--post-fill);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid var(--post-frame);
+  border-radius: var(--r);
+  box-shadow: 0 2px 6px rgba(0,0,0,.06), 0 12px 32px rgba(0,0,0,.12);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: var(--fs-md);
+  line-height: 1.75;
+  margin: 0 auto;
+  max-width: 680px;
+  padding: 28px 40px 28px 64px;
+}
+
+/* Map: framed like a big polaroid */
+body.board-page .footprints-map {
+  border: 10px solid #fff;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 10px 28px rgba(0,0,0,.16);
+  height: min(680px, 75vh);
+  margin: 0 auto;
+  max-width: 1080px;
+}
+
+/* closing note and back link */
+body.board-page .post-content blockquote {
+  background: var(--post-fill);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid var(--post-frame);
+  border-radius: var(--r);
+  box-shadow: 0 2px 6px rgba(0,0,0,.06), 0 12px 32px rgba(0,0,0,.12);
+  margin: 88px auto 0;
+  max-width: 680px;
+  padding: 24px 30px;
+}
+body.board-page .post-foot { border-top: 0; text-shadow: 0 0 6px #fff, 0 0 12px rgba(255,255,255,.9); }
+html[data-theme="dark"] body.board-page .post-foot { text-shadow: 0 0 8px rgba(0,0,0,.8); }
+
+/* Map layout (Bơ's footprints): the map is the whole page; title and back link float on it */
+body.map-page { overflow: hidden; }
+body.map-page .post { padding-top: clamp(28px, 4vw, 44px); pointer-events: none; position: relative; z-index: 2; }
+body.map-page .post a, body.map-page .post-meta { pointer-events: auto; }
+body.board-page.map-page .pet-intro { z-index: 3; }
+body.map-page .post-header { position: relative; z-index: 3; text-shadow: 0 0 6px #fff, 0 0 14px #fff, 0 0 22px rgba(255,255,255,.9); }
+html[data-theme="dark"] body.map-page .post-header { text-shadow: 0 0 8px #000, 0 0 16px rgba(0,0,0,.9); }
+body.map-page .post-content { pointer-events: auto; }
+body.map-page .post-content .footprints-map,
+body.map-page .footprints-map {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  height: 100vh;
+  height: 100dvh;
+  inset: 0;
+  max-width: none;
+  position: fixed;
+  z-index: 0;
+}
+body.map-page .post-foot { bottom: 18px; left: 50%; margin: 0; padding: 0; position: fixed; transform: translateX(-50%); }
+body.map-page .leaflet-top { top: 60px; }
+
+/* at night the polaroids are printed on dark paper */
+html[data-theme="dark"] body.board-page .bucket-card { background: #232734; box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 22px rgba(0,0,0,.45); }
+html[data-theme="dark"] body.board-page .bucket-card::before { opacity: .85; }
+html[data-theme="dark"] body.board-page .bucket-caption { color: #ece7de; }
+html[data-theme="dark"] body.board-page .is-todo .bucket-caption,
+html[data-theme="dark"] body.board-page .bucket-note { color: #b3aca2; }
+/* a handwritten aside floating above a card, arrow pointing down onto it (like the landing-page scribbles) */
+body.board-page .bucket-scribble {
+  bottom: calc(100% + 4px);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  left: 58%;
+  line-height: 1.3;
+  pointer-events: none;
+  position: absolute;
+  text-align: left;
+  text-shadow: 0 0 6px #fff, 0 0 12px rgba(255,255,255,.9);
+  transform: rotate(4deg);
+  width: 300px;
+  z-index: 4;
+}
+body.board-page .bucket-card:first-child .bucket-scribble { left: 30%; }
+/* wide screens have room to hang the first scribble out to the left, arrow pointing right */
+@media (min-width: 1301px) {
+  body.board-page .bucket-card:first-child .bucket-scribble { left: auto; right: 62%; text-align: right; transform: rotate(-4deg); }
+  body.board-page .bucket-card:first-child .bucket-scribble svg { margin: 2px -14px -18px auto; transform: scaleX(-1); }
+}
+body.board-page .bucket-scribble svg {
+  display: block;
+  fill: none;
+  height: 42px;
+  margin: 2px 0 -18px 2px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  width: 60px;
+}
+body.board-page .bucket-scribble a { color: inherit; pointer-events: auto; text-decoration: underline; text-underline-offset: 3px; }
+html[data-theme="dark"] body.board-page .bucket-scribble { text-shadow: 0 0 8px rgba(0,0,0,.8); }
+/* first-row scribbles sit above their card, so leave room for them under the view tabs */
+body.board-page .bucket-grid:has(.bucket-card:nth-child(-n+3) .bucket-scribble) { margin-top: 84px; }
+/* lower rows have no room above, so the scribble goes beside the card: left of the
+   left column, right of the right column (in the margin beside the grid) */
+body.board-page .bucket-card:nth-child(n+4) .bucket-scribble { bottom: auto; top: 18%; width: 210px; }
+body.board-page .bucket-card:nth-child(3n+1):nth-child(n+4) .bucket-scribble { left: auto; right: calc(100% + 18px); text-align: right; transform: rotate(-4deg); }
+body.board-page .bucket-card:nth-child(3n+1):nth-child(n+4) .bucket-scribble svg { margin: 2px -14px 0 auto; transform: scaleX(-1); }
+body.board-page .bucket-card:nth-child(3n):nth-child(n+4) .bucket-scribble { left: calc(100% + 18px); }
+body.board-page .bucket-card:nth-child(3n):nth-child(n+4) .bucket-scribble svg { margin: 2px 0 0 -14px; }
+/* middle column, or no margin beside the grid: write it under the caption instead */
+body.board-page .bucket-card:nth-child(3n+2):nth-child(n+4) .bucket-scribble { font-size: var(--fs-sm); margin-top: 6px; min-width: 100%; position: static; text-align: center; transform: none; width: 0; }
+body.board-page .bucket-card:nth-child(3n+2):nth-child(n+4) .bucket-scribble svg { display: none; }
+@media (max-width: 1300px) {
+  body.board-page .post-content .bucket-card:nth-child(n+4) .bucket-scribble { font-size: var(--fs-sm); margin-top: 6px; min-width: 100%; position: static; text-align: center; transform: none; width: 0; }
+  body.board-page .post-content .bucket-card:nth-child(n+4) .bucket-scribble svg { display: none; }
+}
+html[data-theme="dark"] body.board-page .bucket-card:not(.is-todo) .bucket-text { text-decoration-color: rgba(236,231,222,.5); }
+html[data-theme="dark"] body.board-page .is-todo .bucket-photo { background: repeating-linear-gradient(135deg, #2c3140 0 10px, #282c3a 10px 20px); }
+html[data-theme="dark"] body.board-page .footprints-map { border-color: #232734; }
+
+@media (max-width: 640px) {
+  body.board-page .bucket-grid { --photo-h: 130px; gap: 44px 24px; grid-template-columns: 1fr; }
+  body.board-page .bucket-scribble { font-size: var(--fs-sm); left: 30%; width: 220px; }
+  body.board-page .bucket-list { padding: 22px 22px 22px 46px; }
+}
+
+/* ── Mắm (left) and Bơ (right): background-removed cutouts on the hills (landing page and posts with "pets") ── */
+.pet-intro {
+  align-items: flex-start;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  pointer-events: none;
+  position: fixed;
+  width: clamp(120px, 12vw, 175px);
+  z-index: 3;
+}
+.pet-left { left: clamp(8px, 3vw, 48px); }
+.pet-right { align-items: flex-end; right: clamp(8px, 3vw, 48px); }
+.pet-intro img {
+  display: block;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,.22));
+  height: auto;
+  width: 100%;
+}
+.pet-mam img { width: 88%; }
+html[data-theme="dark"] .pet-intro img { filter: brightness(.82) drop-shadow(0 10px 14px rgba(0,0,0,.5)); }
+.pet-note {
+  color: var(--ink);
+  font-family: var(--hand);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 2px;
+  text-shadow: 0 0 6px #fff, 0 0 12px rgba(255,255,255,.9);
+}
+html[data-theme="dark"] .pet-note { text-shadow: 0 0 8px rgba(0,0,0,.8); }
+.pet-left .pet-note { transform: rotate(-4deg); }
+.pet-right .pet-note { text-align: right; transform: rotate(4deg); }
+.pet-name { display: block; font-size: var(--fs-xl); }
+.pet-dates { display: block; font-size: var(--fs-sm); margin-top: 2px; white-space: nowrap; }
+.pet-dates > span { display: block; }
+html[data-lang="en"] [class^="pet-"][lang="vi"],
+html:not([data-lang="en"]) [class^="pet-"][lang="en"] { display: none; }
+.pet-note svg {
+  display: block;
+  fill: none;
+  height: 36px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  width: 52px;
+}
+.pet-left .pet-note svg { margin: 2px 0 0 24px; }
+.pet-right .pet-note svg { margin: 2px 24px 0 auto; }
+/* on the board the polaroids can reach the page edges, so the cutouts sit behind them */
+body.board-page .pet-intro { z-index: auto; }
+@media (max-width: 1100px) {
+  .pet-intros { display: none; }
+}

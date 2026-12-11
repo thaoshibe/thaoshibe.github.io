@@ -3,13 +3,28 @@
     "brand": "4 bàn chân nhỏ xíu",
     "brandEn": "Four little paws",
     "tagline": "Nơi chị Thảo viết về những người bạn bốn chân của chị Thảo.",
-    "taglineLink": { "text": "chị Thảo", "url": "../index.html" },
+    "taglineEn": "Where Thảo writes about her four-legged friends.",
+    "taglineLink": { "text": "chị Thảo", "textEn": "Thảo", "url": "../index.html" },
     "author": "chị Thảo",
     "avatar": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=P_6-46UAAAAJ&citpid=23",
     "footer": {
       "text": "Copyright © 2026",
       "label": "Thảo Shibe",
-      "url": "../index.html"
+      "url": "../index.html",
+      "photoCredits": [
+        {
+          "text": "Day background by",
+          "textVi": "Ảnh nền ngày:",
+          "label": "Enq 1998 on Unsplash",
+          "url": "https://unsplash.com/photos/green-grass-field-under-blue-sky-during-daytime-IJUWnGbyA5A"
+        },
+        {
+          "text": "Night background by",
+          "textVi": "Ảnh nền đêm:",
+          "label": "Anton Nikolov on Unsplash",
+          "url": "https://images.unsplash.com/photo-1460751398360-a8d6be9b8208"
+        }
+      ]
     },
     "landingImages": [
       { "post": "bo-di-my", "src": "https://thaoshibe.github.io/images/bo.png", "caption": "Bơ", "side": "left", "variation": 1 },
@@ -28,6 +43,9 @@
     {
       "slug": "bo-di-my",
       "status": "live",
+      "pets": ["mam", "bo"],
+      "cover": "./bo-di-my/Untitled 18.png",
+      "scribble": "our big move ✈",
       "emoji": "✈️",
       "title": "Tự làm thủ tục đưa chó/ mèo đi Mỹ",
       "date": "2022-08-28",
@@ -53,13 +71,35 @@
     },
     {
       "slug": "39-42-dieu-hai-chi-em-cung-lam",
-      "status": "soon",
+      "layout": "board",
+      "pets": ["bo"],
+      "status": "live",
+      "pinned": true,
+      "postcardNote": "— at some point, I realize that my dog has been the biggest motivation in my life…",
+      "scribble": "Bơ's bucket list ♡",
+      "cover": "./39-42-dieu-hai-chi-em-cung-lam/cover.jpg",
       "emoji": "🥑",
       "language": "en",
-      "title": "39/42 things we did together",
-      "titleVi": "39/42 điều hai chị em cùng làm",
-      "date": "2026-05-24",
-      "dateLabel": "May 2026"
+      "title": "39/42 things my dog and I did together",
+      "titleVi": "39/42 điều Bơ và chị Thảo cùng làm",
+      "date": "2026-12-10",
+      "dateLabel": "Dec 2026",
+      "credit": { "text": "Post written with help of", "link": "Multimodal Personal AI agents", "url": "https://thaoshibe.github.io/multimodal-personal-agent/" }
+    },
+    {
+      "slug": "dau-chan-cua-bo",
+      "special": { "en": "Bơ's footprints map ✨", "vi": "Bản đồ dấu chân của Bơ ✨" },
+      "layout": "map",
+      "pets": ["bo"],
+      "status": "live",
+      "scribble": "where on earth Bơ has been ✈",
+      "cover": "./dau-chan-cua-bo/cover.jpg",
+      "emoji": "🐾",
+      "language": "en",
+      "title": "Bơ's footprints 🐾",
+      "titleVi": "Dấu chân của Bơ 🐾",
+      "date": "2026-12-10",
+      "dateLabel": "Dec 2026"
     },
     {
       "slug": "thay-nang-qua-tim",
@@ -70,12 +110,13 @@
     {
       "slug": "tam-biet-bo",
       "status": "soon",
-      "url": "./tam-biet-bo.html",
+      "format": "html",
+      "cover": "./tam-biet-bo/image 5.png",
       "emoji": "🕊️",
       "title": "Tạm biệt Bơ",
       "titleEn": "Goodbye, Bơ",
       "date": "2026-05-24",
-      "dateLabel": "May 2026"
+      "dateLabel": "20–24 tháng 5, 2026"
     },
     {
       "slug": "cho-den-khi-minh-gap-lai",

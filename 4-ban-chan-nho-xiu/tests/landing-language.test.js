@@ -8,10 +8,11 @@ const vm = require('node:vm');
 
 const script = fs.readFileSync(path.join(__dirname, '../assets/js/landing.js'), 'utf8');
 
-async function loadLanding(posts, site = {}) {
+async function loadLanding(posts, site = {}, lang) {
   const elements = {};
   vm.runInNewContext(script, {
     document: {
+      documentElement: { dataset: lang ? { lang } : {} },
       getElementById(id) {
         return elements[id] || (elements[id] = { innerHTML: '', textContent: '', hidden: false });
       }
@@ -25,69 +26,86 @@ async function loadLanding(posts, site = {}) {
   return elements;
 }
 
-test('homepage displays Vietnamese and English branding together', async () => {
-  const result = await loadLanding([], {
-    brand: 'Tên', brandEn: 'Name', tagline: 'Chuyện', taglineEn: 'Stories'
-  });
-  assert.match(result.brand.innerHTML, /Tên.*lang="en">Name/);
-  assert.match(result.tagline.innerHTML, /Chuyện.*lang="en">Stories/);
+const site = { brand: 'Tên', brandEn: 'Name', tagline: 'Chuyện', taglineEn: 'Stories' };
+
+test('homepage shows only the chosen language, Vietnamese by default', async () => {
+  const vi = await loadLanding([], site);
+  assert.equal(vi.brand.textContent, 'Tên');
+  assert.equal(vi.tagline.innerHTML, 'Chuyện');
+  const en = await loadLanding([], site, 'en');
+  assert.equal(en.brand.textContent, 'Name');
+  assert.equal(en.tagline.innerHTML, 'Stories');
 });
 
-test('the two title lines link directly to Vietnamese and inline English versions', async () => {
-  const result = await loadLanding([{
+test('each card shows one title linking to the chosen language version', async () => {
+  const post = {
     slug: 'story', status: 'live', title: 'Vietnamese title',
     translations: { en: { anchor: 'english', title: 'English title' } }
-  }]);
-  const html = result['post-list'].innerHTML;
-  assert.match(html, /href="\.\/post\.html\?post=story">Vietnamese title/);
-  assert.match(html, /href="http:\/\/127\.0\.0\.1:8000\/post\.html\?post=story#english">English title/);
-  assert.match(html, /class="row-title row-title-en" lang="en"><span class="row-language-label" aria-hidden="true">↳ EN · <\/span>/);
-  assert.equal((html.match(/<a /g) || []).length, 2);
-  assert.doesNotMatch(html, /<nav |row-languages/);
-  assert.ok(html.indexOf('Vietnamese title') < html.indexOf('English title'));
-  assert.match(html, /^<div class="post-row">/);
+  };
+  const vi = (await loadLanding([post])) ['post-list'].innerHTML;
+  assert.match(vi, /class="card-link" href="\.\/post\.html\?post=story">Vietnamese title/);
+  assert.doesNotMatch(vi, /English title/);
+  assert.equal((vi.match(/<a /g) || []).length, 1);
+  assert.match(vi, /^<div class="post-row">/);
+  const en = (await loadLanding([post], {}, 'en'))['post-list'].innerHTML;
+  assert.match(en, /href="http:\/\/127\.0\.0\.1:8000\/post\.html\?post=story#english">English title/);
+  assert.doesNotMatch(en, /Vietnamese title/);
 });
 
-test('homepage-only translated titles do not imply an English reading version', async () => {
-  const result = await loadLanding([{
+test('homepage-only English titles still open the original post', async () => {
+  const html = (await loadLanding([{
     slug: 'story', status: 'live', title: 'Vietnamese', titleEn: 'English title'
-  }]);
-  const html = result['post-list'].innerHTML;
-  assert.match(html, /lang="en"><span[^>]*>↳ EN · <\/span>English title<\/div>/);
-  assert.equal((html.match(/<a /g) || []).length, 1);
-  assert.match(html, /href="\.\/post\.html\?post=story">Vietnamese/);
+  }], {}, 'en'))['post-list'].innerHTML;
+  assert.match(html, /lang="en"><a class="card-link" href="\.\/post\.html\?post=story">English title/);
+  assert.doesNotMatch(html, /Vietnamese|lang=en/);
 });
 
-test('unpublished bilingual stories stay non-clickable', async () => {
-  const result = await loadLanding([{
+test('missing titles fall back to the other language', async () => {
+  const html = (await loadLanding([{ slug: 'story', status: 'live', title: 'Vietnamese' }], {}, 'en'))['post-list'].innerHTML;
+  assert.match(html, /lang="vi"><a class="card-link" href="\.\/post\.html\?post=story">Vietnamese/);
+});
+
+test('unpublished stories stay non-clickable', async () => {
+  const html = (await loadLanding([{
     slug: 'story', status: 'soon', title: 'Vietnamese',
     translations: { en: { title: 'English' } }
-  }]);
-  const html = result['post-list'].innerHTML;
+  }], {}, 'en'))['post-list'].innerHTML;
   assert.match(html, /post-row soon/);
-  assert.match(html, /Vietnamese/);
+  assert.match(html, /coming soon/);
   assert.match(html, /English/);
-  assert.doesNotMatch(html, /<a |<nav /);
+  assert.doesNotMatch(html, /<a |Vietnamese|sắp viết/);
 });
 
-test('separate translations use language URLs and escape bilingual text', async () => {
-  const result = await loadLanding([{
+test('separate translations use language URLs and escape text', async () => {
+  const html = (await loadLanding([{
     slug: 'story', status: 'live', title: '<Vietnamese>',
     translations: { en: { title: '<English>' } }
-  }]);
-  const html = result['post-list'].innerHTML;
+  }], {}, 'en'))['post-list'].innerHTML;
   assert.match(html, /post=story&amp;lang=en/);
-  assert.match(html, /&lt;Vietnamese&gt;/);
   assert.match(html, /&lt;English&gt;/);
-  assert.doesNotMatch(html, /<English>|<Vietnamese>/);
+  assert.doesNotMatch(html, /<English>/);
 });
 
-test('English-original posts link each title to its corresponding language', async () => {
-  const result = await loadLanding([{
+test('English-original posts link to their Vietnamese translation in Vietnamese', async () => {
+  const post = {
     slug: 'story', status: 'live', language: 'en', title: 'English',
     translations: { vi: { title: 'Vietnamese' } }
-  }]);
+  };
+  assert.match((await loadLanding([post]))['post-list'].innerHTML, /post=story&amp;lang=vi">Vietnamese/);
+  assert.match((await loadLanding([post], {}, 'en'))['post-list'].innerHTML, /href="\.\/post\.html\?post=story">English/);
+});
+
+test('top-row stories are ordered by date, oldest first, pinned drafts included', async () => {
+  const result = await loadLanding([
+    { slug: 'new', status: 'live', title: 'Newer story', date: '2026-05-24' },
+    { slug: 'draft', status: 'soon', pinned: true, title: 'Pinned draft', date: '2024-01-01' },
+    { slug: 'old', status: 'live', title: 'Older story', date: '2022-08-28' },
+    { slug: 'later', status: 'soon', title: 'Later story' }
+  ]);
   const html = result['post-list'].innerHTML;
-  assert.match(html, /post=story&amp;lang=vi">Vietnamese/);
-  assert.match(html, /href="\.\/post\.html\?post=story">English/);
+  const deck = html.indexOf('soon-deck');
+  assert.ok(html.indexOf('Older story') < html.indexOf('Pinned draft'));
+  assert.ok(html.indexOf('Pinned draft') < html.indexOf('Newer story'));
+  assert.ok(html.indexOf('Newer story') < deck);
+  assert.ok(deck < html.indexOf('Later story'));
 });

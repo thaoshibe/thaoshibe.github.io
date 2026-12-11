@@ -19,6 +19,7 @@ async function loadPost(meta, query = '', missingFile = false, buckets = [], dat
       textContent: '',
       innerHTML: '',
       scrollIntoView() { this.scrolled = true; },
+      addEventListener() {},
       appendChild(child) { this.children.push(child); },
       setAttribute(name, value) { this.attributes[name] = value; },
       querySelectorAll(selector) { return selector === '.bucket' ? buckets : selector === '.bucket[data-src]' ? dataBuckets : []; }
@@ -160,4 +161,10 @@ test('bucket items render from their JSON data file', async () => {
   assert.match(html, /<div class="bucket-card is-todo"><div class="bucket-photo">/);
   assert.match(html, /<li value="1"><s>Walk &lt;in&gt; the rain<\/s><\/li><li value="2">Win<\/li>/);
   assert.equal(bucket.attributes['data-view'], 'images');
+});
+
+test('html-format posts load their .html body directly', async () => {
+  const result = await loadPost({ title: 'Story', format: 'html' });
+  assert.deepEqual(result.requests, ['./posts.json', './posts/story.html']);
+  assert.equal(result.elements['post-content'].innerHTML, 'Loaded ./posts/story.html');
 });
