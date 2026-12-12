@@ -7,8 +7,12 @@
     night: { theme: 'dark', sky: 'night', label: '☾ Night' }
   };
   var storageKey = 'four-little-paws-theme';
-  var languages = [{ value: 'en', label: 'EN' }, { value: 'vi', label: 'VN' }];
+  var languages = [{ value: 'en', label: 'English' }, { value: 'vi', label: 'Tiếng Việt' }];
   var languageKey = 'four-little-paws-language';
+  var controlLabels = {
+    en: { theme: 'Theme', midday: '☀ Day', night: '☾ Night', language: '🌐 Language' },
+    vi: { theme: 'Giao diện', midday: '☀ Ngày', night: '☾ Đêm', language: '🌐 Ngôn ngữ' }
+  };
 
   function applyMode(mode) {
     var setting = config[mode] || config.midday;
@@ -115,7 +119,7 @@
     languageGroup.appendChild(document.createTextNode(' · '));
     var languageLabel = document.createElement('span');
     languageLabel.className = 'theme-switch-label';
-    languageLabel.textContent = 'Language:';
+    languageLabel.textContent = '🌐 Language:';
     languageGroup.appendChild(languageLabel);
 
     var languageButtons = languages.map(function (language, index) {
@@ -139,10 +143,16 @@
 
     function update() {
       var current = document.documentElement.dataset.mode;
+      var currentLanguage = document.documentElement.dataset.lang;
+      var copy = controlLabels[currentLanguage] || controlLabels.vi;
+      label.textContent = copy.theme + ':';
+      group.setAttribute('aria-label', copy.theme);
+      languageLabel.textContent = copy.language + ':';
+      languageGroup.setAttribute('aria-label', copy.language);
       buttons.forEach(function (button) {
+        button.textContent = copy[button.dataset.themeValue];
         button.setAttribute('aria-pressed', button.dataset.themeValue === current ? 'true' : 'false');
       });
-      var currentLanguage = document.documentElement.dataset.lang;
       languageButtons.forEach(function (button) {
         button.setAttribute('aria-pressed', button.dataset.languageValue === currentLanguage ? 'true' : 'false');
       });

@@ -8,7 +8,7 @@ const vm = require('node:vm');
 
 const script = fs.readFileSync(path.join(__dirname, '../assets/js/post.js'), 'utf8');
 
-async function loadPost(meta, query = '', missingFile = false, buckets = [], dataBuckets = [], files = {}) {
+async function loadPost(meta, query = '', missingFile = false, buckets = [], dataBuckets = [], files = {}, siteLanguage, calendars = [], enableCalendarMap = false) {
   const elements = {};
   function element() {
     return {
@@ -22,24 +22,37 @@ async function loadPost(meta, query = '', missingFile = false, buckets = [], dat
       addEventListener() {},
       appendChild(child) { this.children.push(child); },
       setAttribute(name, value) { this.attributes[name] = value; },
-      querySelectorAll(selector) { return selector === '.bucket' ? buckets : selector === '.bucket[data-src]' ? dataBuckets : []; }
+      querySelectorAll(selector) { return selector === '.bucket' ? buckets : selector === '.bucket[data-src]' ? dataBuckets : selector === '.life-calendar[data-src]' ? calendars : []; }
     };
   }
   const document = {
-    documentElement: {},
+    head: { appendChild(node) { node.onload(); } },
+    documentElement: { dataset: siteLanguage ? { lang: siteLanguage } : {} },
     getElementById(id) { return elements[id] || (elements[id] = element()); },
+    addEventListener(name, listener) { events[name] = listener; },
     createElement: element,
+    createTextNode(text) { return { textContent: text }; },
     querySelectorAll() { return []; }
   };
   const requests = [];
   const url = new URL('https://example.test/post.html?post=story' + query);
-  const location = { href: url.href, search: url.search, hash: url.hash };
+  const location = {
+    href: url.href, search: url.search, hash: url.hash,
+    reload() { this.reloaded = true; },
+    replace(href) { this.replaced = href; }
+  };
   const events = {};
   vm.runInNewContext(script, {
     document,
     location,
     URL, URLSearchParams,
-    window: { addEventListener(name, listener) { events[name] = listener; } },
+    window: {
+      addEventListener(name, listener) { events[name] = listener; },
+      renderLifeCalendar(host, data, language) { host.rendered = { data, language }; },
+      setupLifeCalendarMap: enableCalendarMap ? function (host, photos, language, leaflet, boundaries, confirmedLocations, cityNames) {
+        host.mapData = { photos, language, boundaries, confirmedLocations, cityNames };
+      } : undefined
+    },
     marked: { setOptions() {}, parse(text) { return text; } },
     fetch: async function (request) {
       const file = request.split('?')[0];
@@ -60,6 +73,7 @@ test('existing Vietnamese posts retain their original file without language cont
   assert.equal(result.document.documentElement.lang, 'vi');
   assert.equal(result.elements['post-languages'], undefined);
   assert.equal(result.elements['post-header'].hidden, false);
+  assert.equal(result.elements['post-subtitle'].hidden, true);
 });
 
 test('English translation loads its own file and metadata without language controls', async () => {
@@ -168,3 +182,121 @@ test('html-format posts load their .html body directly', async () => {
   assert.deepEqual(result.requests, ['./posts.json', './posts/story.html']);
   assert.equal(result.elements['post-content'].innerHTML, 'Loaded ./posts/story.html');
 });
+
+test('post headers use available title translations even when the body has no separate translation', async () => {
+  const result = await loadPost({
+    language: 'en', title: 'English title', titleVi: 'Tiêu đề tiếng Việt'
+  }, '', false, [], [], {}, 'vi');
+  assert.equal(result.elements['post-title'].textContent, 'Tiêu đề tiếng Việt');
+  assert.match(result.document.title, /^Tiêu đề tiếng Việt ·/);
+  assert.equal(result.requests[1], './posts/story.md');
+  assert.equal(result.document.documentElement.lang, 'en');
+});
+
+test('photo calendar loads its shared data with the selected language', async () => {
+  for (const language of ['vi', 'en']) {
+    const host = { getAttribute() { return './life-of-bo/calendar.json'; } };
+    const data = { start: '2021-06-05', end: '2026-05-24', photos: [] };
+    const result = await loadPost({
+      title: 'Cuộc sống của Bơ', titleEn: 'Life of Bơ', layout: 'calendar'
+    }, '', false, [], [], { './life-of-bo/calendar.json': data }, language, [host]);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(result.elements['post-title'].textContent, language === 'en' ? 'Life of Bơ' : 'Cuộc sống của Bơ');
+    assert.equal(host.rendered.language, language);
+    assert.equal(result.document.documentElement.lang, language);
+    assert.deepEqual(host.rendered.data, data);
+    assert.equal(result.requests[1], './posts/story.md');
+  }
+});
+
+test('calendar map uses the daily photos GPS rather than the old footprints subset', async () => {
+  const host = { getAttribute() { return './life-of-bo/calendar.json'; } };
+  const photos = [{ date: '2023-02-01', location: { lat: 43.07, lng: -89.38 } }];
+  const boundaries = { type: 'FeatureCollection', features: [] };
+  const confirmedLocations = { '2021-07': { lat: 20.99, lng: 105.94 } };
+  const cityNames = { '43.07,-89.38': 'Madison' };
+  const result = await loadPost({ title: 'Calendar', layout: 'calendar' }, '', false, [], [], {
+    './life-of-bo/calendar.json': { start: '2023-02-01', end: '2023-02-28', photos, confirmedLocations, cityNames },
+    './life-of-bo/boundaries.json': boundaries
+  }, 'en', [host], true);
+  assert.deepEqual(host.mapData, { photos, language: 'en', boundaries, confirmedLocations, cityNames });
+  assert.ok(!result.requests.includes('./dau-chan-cua-bo/footprints.json'));
+});
+
+test('daily calendar replaces its date tagline with a localized linked AI credit', async () => {
+  const posts = JSON.parse(fs.readFileSync(path.join(__dirname, '../posts.json'), 'utf8'));
+  const { slug, ...meta } = posts.posts.find(post => post.slug === 'life-of-bo');
+  for (const language of ['en', 'vi']) {
+    const result = await loadPost(meta, '', false, [], [], {}, language);
+    assert.equal(result.elements['post-title'].textContent, language === 'en'
+      ? '1815 days of Bơ' : '1815 ngày của Bơ');
+    assert.equal(result.elements['post-subtitle'].textContent, language === 'en'
+      ? 'through my eyes' : 'qua góc nhìn của tôi');
+    assert.equal(result.elements['post-subtitle'].hidden, false);
+    const children = result.elements['post-meta'].children;
+    assert.equal(children[0].textContent, 'Author');
+    const credit = children.find(child => child.className === 'post-credit');
+    assert.equal(credit.children[0].textContent, language === 'en'
+      ? '· Post written with help of ' : '· Bài viết được hoàn thành với sự hỗ trợ của ');
+    assert.equal(credit.children[1].href, 'https://thaoshibe.github.io/multimodal-personal-agent/');
+    assert.equal(credit.children[1].textContent, language === 'en'
+      ? 'Multimodal Personal AI agent' : 'Multimodal Personal AI Agent');
+  }
+});
+
+test('missing calendar data displays a localized error instead of an empty page', async () => {
+  const host = { getAttribute() { return './missing-calendar.json'; } };
+  await loadPost({ title: 'Calendar', layout: 'calendar' }, '', false, [], [], {}, 'vi', [host]);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(host.textContent, /Không tải được lịch ảnh của Bơ/);
+});
+
+test('switching languages reloads a selected calendar month instead of navigating to the same hash', async () => {
+  const result = await loadPost({ title: 'Calendar', layout: 'calendar' }, '#month-2024-02');
+  result.events.sitelanguagechange();
+  assert.equal(result.location.reloaded, true);
+  assert.equal(result.location.replaced, undefined);
+  assert.equal(result.location.hash, '#month-2024-02');
+  const explicit = await loadPost({ title: 'Calendar', layout: 'calendar' }, '&lang=en#month-2024-02');
+  explicit.events.sitelanguagechange();
+  assert.equal(explicit.location.replaced, 'https://example.test/post.html?post=story#month-2024-02');
+});
+
+for (const language of ['vi', 'en']) {
+  test(`bucket post localizes its header, all 42 items, and side notes in ${language}`, async () => {
+    const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../posts.json'), 'utf8'));
+    const meta = manifest.posts.find(post => post.slug === '39-42-dieu-hai-chi-em-cung-lam');
+    const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../39-42-dieu-hai-chi-em-cung-lam/bo_bucket.json'), 'utf8'));
+    const bucket = {
+      attributes: { 'data-src': './story/bo_bucket.json' },
+      getAttribute(name) { return this.attributes[name]; },
+      setAttribute(name, value) { this.attributes[name] = value; }
+    };
+    const result = await loadPost({ ...meta, slug: 'story' }, '', false, [], [bucket], {
+      './story/bo_bucket.json': data
+    }, language);
+    await new Promise(resolve => setImmediate(resolve));
+    const vietnamese = language === 'vi';
+    const escape = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    assert.equal(result.elements['post-header'].hidden, false);
+    assert.equal(result.elements['post-title'].textContent, vietnamese ? meta.titleVi : meta.title);
+    assert.equal(result.document.documentElement.lang, language);
+    assert.equal(result.requests[1], vietnamese ? './posts/story.vi.md' : './posts/story.md');
+    assert.ok(fs.existsSync(path.join(__dirname, '../posts/', meta.slug + (vietnamese ? '.vi' : '') + '.md')));
+    assert.match(result.elements['post-meta'].children[0].textContent, vietnamese ? /Tháng 12, 2026/ : /Dec 2026/);
+    const credit = result.elements['post-meta'].children[1];
+    assert.equal(credit.children[0].textContent, '· ' + (vietnamese ? meta.credit.textVi : meta.credit.text) + ' ');
+    assert.equal(data.items.length, 42);
+    for (const item of data.items) {
+      if (vietnamese) assert.ok(item.textVi, `Missing Vietnamese title for item ${item.n}`);
+      const text = escape(vietnamese ? item.textVi : item.text);
+      assert.ok(bucket.innerHTML.includes('<span class="bucket-text">' + text + '</span>'));
+      assert.ok(bucket.innerHTML.includes('<li value="' + item.n + '">' + (item.done ? '<s>' + text + '</s>' : text) + '</li>'));
+      if (item.scribble) {
+        if (vietnamese) assert.ok(item.scribbleVi, `Missing Vietnamese side note for item ${item.n}`);
+        const note = vietnamese ? item.scribbleVi : item.scribble;
+        if (!note.includes('https://')) assert.ok(bucket.innerHTML.includes(escape(note)));
+      }
+    }
+  });
+}

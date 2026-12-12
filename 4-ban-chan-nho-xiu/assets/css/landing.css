@@ -1,7 +1,7 @@
 /* Landing page only. Content and photos are configured in posts.json. */
 
 .landing-head {
-  padding: clamp(52px, 6vw, 72px) 24px clamp(72px, 8vw, 100px);
+  padding: clamp(76px, 6vw, 96px) 24px clamp(72px, 8vw, 100px);
   text-align: center;
 }
 

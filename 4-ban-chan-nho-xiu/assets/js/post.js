@@ -14,6 +14,7 @@
       back: '← về trang chính',
       allPosts: '← tất cả bài viết',
       toc: 'mục lục',
+      timeline: 'Dòng thời gian',
       notFound: 'Không tìm thấy bài viết.',
       unavailable: 'Bài viết này chưa có nội dung.',
       views: 'Chế độ xem',
@@ -21,6 +22,7 @@
       list: 'Danh sách',
       notYet: 'chưa kịp…',
       mapError: 'Không tải được bản đồ.',
+      calendarError: 'Không tải được lịch ảnh của Bơ. Vui lòng tải lại trang.',
       beenHere: 'Bơ đã đến đây ♡'
     },
     en: {
@@ -28,6 +30,7 @@
       back: '← home',
       allPosts: '← all stories',
       toc: 'contents',
+      timeline: 'Timeline',
       notFound: 'Story not found.',
       unavailable: 'This story is not available yet.',
       views: 'Views',
@@ -35,12 +38,16 @@
       list: 'List',
       notYet: 'not yet…',
       mapError: 'Could not load the map.',
+      calendarError: 'Could not load Bơ’s photo calendar. Please reload the page.',
       beenHere: 'Bơ was here ♡'
     }
   };
 
   var inlineAnchor = '';
   function uiLanguage() { return siteLanguage || language; }
+  function localizedField(object, key) {
+    return object[key + (uiLanguage() === 'vi' ? 'Vi' : 'En')] || object[key] || '';
+  }
 
   function showError(message) {
     content.innerHTML = '<div class="post-status">' + message + ' <a href="./index.html">' + labels[uiLanguage()].back + '</a></div>';
@@ -61,13 +68,16 @@
     // Stories with the other language inline (e.g. an "english" section) open there.
     var inline = siteLanguage && siteLanguage !== defaultLanguage && translations[siteLanguage];
     inlineAnchor = inline && inline.anchor || '';
-    document.documentElement.lang = language;
+    document.documentElement.lang = meta.layout === 'calendar' ? uiLanguage() : language;
     var ui = uiLanguage();
     var back = document.getElementById('post-back');
     back.textContent = labels[ui].back + ' · ' + ((ui === 'en' && site.brandEn) || site.brand || '4 bàn chân nhỏ xíu');
 
+    var selectedMeta = Object.assign({}, meta, translations[language] || {});
+    selectedMeta.title = localizedField(selectedMeta, 'title');
+    selectedMeta.dateLabel = localizedField(selectedMeta, 'dateLabel');
     return {
-      meta: Object.assign({}, meta, translations[language] || {}),
+      meta: selectedMeta,
       // Posts written as plain HTML (format: "html") skip the markdown step.
       html: meta.format === 'html',
       path: './posts/' + slug + (language === defaultLanguage ? '' : '.' + language) +
@@ -81,14 +91,18 @@
 
   function renderHeader(meta, site) {
     // "layout": "map" (Bơ's footprints) is a board whose map fills the whole screen
-    isBoard = meta.layout === 'board' || meta.layout === 'map';
+    isBoard = meta.layout === 'board' || meta.layout === 'map' || meta.layout === 'calendar';
     if (isBoard && document.body) document.body.classList.add('board-page');
     if (meta.layout === 'map' && document.body) document.body.classList.add('map-page');
+    if (meta.layout === 'calendar' && document.body) document.body.classList.add('calendar-page');
     if (window.showPetIntros) window.showPetIntros(meta.pets);
     if (!meta.title) return;
     document.getElementById('post-emoji').textContent = meta.emoji || '';
     document.getElementById('post-title').textContent = meta.title;
-    document.title = meta.title + ' · ' + (site.brand || '4 bàn chân nhỏ xíu');
+    var subtitle = document.getElementById('post-subtitle');
+    subtitle.textContent = localizedField(meta, 'subtitle') || '';
+    subtitle.hidden = !subtitle.textContent;
+    document.title = meta.title + ' · ' + localizedField(site, 'brand');
 
     var metaElement = document.getElementById('post-meta');
     if (site.avatar) {
@@ -104,12 +118,13 @@
     if (meta.credit && meta.credit.url) {
       var credit = document.createElement('span');
       credit.className = 'post-credit';
-      credit.appendChild(document.createTextNode('· ' + (meta.credit.text ? meta.credit.text + ' ' : '')));
+      var creditText = localizedField(meta.credit, 'text');
+      credit.appendChild(document.createTextNode('· ' + (creditText ? creditText + ' ' : '')));
       var creditLink = document.createElement('a');
       creditLink.href = meta.credit.url;
       creditLink.target = '_blank';
       creditLink.rel = 'noopener';
-      creditLink.textContent = meta.credit.link || meta.credit.url;
+      creditLink.textContent = localizedField(meta.credit, 'link') || meta.credit.url;
       credit.appendChild(creditLink);
       metaElement.appendChild(credit);
     }
@@ -254,7 +269,8 @@
     });
 
     toc.innerHTML = '<div class="toc-head"><span class="toc-title"></span><span class="toc-meta"></span></div>';
-    toc.querySelector('.toc-title').textContent = labels[uiLanguage()].toc;
+    toc.querySelector('.toc-title').textContent = document.body && document.body.classList.contains('calendar-page')
+      ? labels[uiLanguage()].timeline : labels[uiLanguage()].toc;
     var meta = toc.querySelector('.toc-meta');
     var scroller = document.createElement('div');
     scroller.className = 'toc-scroll';
@@ -297,7 +313,8 @@
       });
       var doc = document.documentElement;
       var max = doc.scrollHeight - window.innerHeight;
-      meta.textContent = Math.round(max > 0 ? Math.min(1, window.scrollY / max) * 100 : 100) + '%';
+      var progress = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 1;
+      meta.textContent = Math.round(progress * 100) + '%';
       if (index === current) return;
       current = index;
       links.forEach(function (link, i) {
@@ -345,7 +362,9 @@
   }
 
   function bucketCardHtml(item, folder) {
-    var text = escapeHtml(item.text);
+    var text = escapeHtml(localizedField(item, 'text'));
+    var note = localizedField(item, 'note');
+    var scribble = localizedField(item, 'scribble');
     var photos = item.photos || [];
     var pile = isBoard && photos.length > 1;
     // In a pile, a photo marked "top": true lies on top (else the widest one); the rest follow in list order.
@@ -370,12 +389,12 @@
       : '<div class="bucket-photo"><span class="bucket-empty">' + labels[uiLanguage()].notYet + '</span></div>';
     return '<div class="bucket-card' + (item.done ? '' : ' is-todo') + '">' + media +
       '<div class="bucket-caption"><span class="bucket-num">' + item.n + '.</span> <span class="bucket-text">' + text + '</span></div>' +
-      (item.note ? '<p class="bucket-note">' + noteHtml(item.note) + '</p>' : '') +
+      (note ? '<p class="bucket-note">' + noteHtml(note) + '</p>' : '') +
       // a handwritten aside outside the card with an arrow onto it (landing-page style); a plain note elsewhere
-      (item.scribble ? (isBoard
-        ? '<span class="bucket-scribble">' + noteHtml(item.scribble) +
+      (scribble ? (isBoard
+        ? '<span class="bucket-scribble">' + noteHtml(scribble) +
           '<svg viewBox="0 0 60 42" aria-hidden="true"><path d="M46 4C44 22 30 32 10 36M10 36l8-7M10 36l10 2"/></svg></span>'
-        : '<p class="bucket-note">' + noteHtml(item.scribble) + '</p>') : '') + '</div>';
+        : '<p class="bucket-note">' + noteHtml(scribble) + '</p>') : '') + '</div>';
   }
 
   function renderBuckets() {
@@ -395,7 +414,7 @@
           '<button type="button" data-bucket-view="list" aria-pressed="false">' + labels[uiLanguage()].list + '</button></div>' +
           '<div class="bucket-grid">' + items.map(function (item) { return bucketCardHtml(item, folder); }).join('') + '</div>' +
           '<ol class="bucket-list">' + items.map(function (item) {
-            var text = escapeHtml(item.text);
+            var text = escapeHtml(localizedField(item, 'text'));
             return '<li value="' + item.n + '">' + (item.done ? '<s>' + text + '</s>' : text) + '</li>';
           }).join('') + '</ol>';
       });
@@ -424,6 +443,36 @@
             items: bucket.items || []
           });
         });
+      });
+    }));
+  }
+
+  function renderCalendars() {
+    var hosts = Array.prototype.slice.call(content.querySelectorAll('.life-calendar[data-src]'));
+    return Promise.all(hosts.map(function (host) {
+      return fetch(host.getAttribute('data-src') + cacheBust).then(function (response) {
+        if (!response.ok) throw new Error('calendar not found');
+        return response.json();
+      }).then(function (data) {
+        window.renderLifeCalendar(host, data, uiLanguage());
+        if (window.setupLifeCalendarNotes) window.setupLifeCalendarNotes(host, data, uiLanguage());
+        if (window.setupLifeCalendarMap) {
+          Promise.all([
+            loadLeaflet(),
+            fetch('./life-of-bo/boundaries.json' + cacheBust).then(function (response) {
+              if (!response.ok) throw new Error('map outlines not found');
+              return response.json();
+            })
+          ]).then(function (results) {
+            window.setupLifeCalendarMap(host, data.photos || [], uiLanguage(), window.L, results[1], data.confirmedLocations, data.cityNames);
+          }).catch(function () {
+            var status = host.querySelector('.calendar-map-status');
+            if (status) status.textContent = uiLanguage() === 'en'
+              ? 'Could not load the map. Please reload the page.' : 'Không tải được bản đồ. Vui lòng tải lại trang.';
+          });
+        }
+      }).catch(function () {
+        host.textContent = labels[uiLanguage()].calendarError;
       });
     }));
   }
@@ -525,9 +574,9 @@
           var crop = photo.crop ? ' style="object-position:' + escapeHtml(photo.crop) + '"' : '';
           var marker = L.marker([photo.lat, pacificLng(photo.lng)], { thumb: src, icon: pinIcon(src) });
           marker.bindPopup(
-            '<div class="map-popup"><div class="polaroid"><img src="' + src + '" alt="' + escapeHtml(item.text) + '"' + crop + ' />' +
+            '<div class="map-popup"><div class="polaroid"><img src="' + src + '" alt="' + escapeHtml(localizedField(item, 'text')) + '"' + crop + ' />' +
             '<span class="polaroid-note">' + escapeHtml(photo.note || item.date) + '</span></div>' +
-            '<div class="map-popup-text"><span class="bucket-num">' + item.n + '.</span> ' + escapeHtml(item.text) + '</div></div>',
+            '<div class="map-popup-text"><span class="bucket-num">' + item.n + '.</span> ' + escapeHtml(localizedField(item, 'text')) + '</div></div>',
             { maxWidth: 240, minWidth: 200 }
           );
           group.addLayer(marker);
@@ -574,7 +623,7 @@
 
   // Full-screen photo viewer (PhotoSwipe), loaded only on the first click.
   var PHOTOSWIPE = 'https://unpkg.com/photoswipe@5.4.4/dist/';
-  var LIGHTBOX_IMAGES = 'figure.story-image img, .bucket-grid .polaroid img';
+  var LIGHTBOX_IMAGES = 'figure.story-image img, .bucket-grid .polaroid img, .calendar-photo img';
   var photoSwipe;
 
   function loadPhotoSwipe() {
@@ -597,17 +646,19 @@
       event.preventDefault();
       var images = Array.from((pile || content).querySelectorAll(pile ? 'img' : LIGHTBOX_IMAGES));
       var items = images.map(function (img) {
+        var calendarPhoto = img.closest('.calendar-photo');
         return {
-          src: img.currentSrc || img.src,
-          width: img.naturalWidth || Number(img.getAttribute('width')) || 1200,
-          height: img.naturalHeight || Number(img.getAttribute('height')) || 1200,
+          src: calendarPhoto ? calendarPhoto.href : img.currentSrc || img.src,
+          width: (calendarPhoto ? Number(img.getAttribute('width')) : img.naturalWidth) || Number(img.getAttribute('width')) || 1200,
+          height: (calendarPhoto ? Number(img.getAttribute('height')) : img.naturalHeight) || Number(img.getAttribute('height')) || 1200,
           alt: img.alt
         };
       });
       loadPhotoSwipe().then(function (PhotoSwipe) {
         new PhotoSwipe({ dataSource: items, index: images.indexOf(image), bgOpacity: 0.92 }).init();
       }).catch(function () {
-        window.open(image.src, '_blank', 'noopener');
+        var link = image.closest('.calendar-photo');
+        window.open(link ? link.href : image.src, '_blank', 'noopener');
       });
     });
   }
@@ -627,7 +678,8 @@
     document.addEventListener('sitelanguagechange', function () {
       var url = new URL(location.href);
       url.searchParams.delete('lang');
-      location.replace(url.href);
+      if (url.href === location.href) location.reload();
+      else location.replace(url.href);
     });
   }
   if (siteLanguage) content.innerHTML = '<div class="post-status">' + labels[siteLanguage].loading + '</div>';
@@ -661,11 +713,14 @@
       createFigures();
       groupSections();
       arrangeImages();
-      return Promise.all([renderBuckets(), renderFootprints()]);
+      return Promise.all([renderBuckets(), renderFootprints(), renderCalendars()]);
     }).then(function () {
       setupBucketViews();
       setupLightbox();
-      if (!isBoard) buildToc();
+      if (!isBoard || (document.body && document.body.classList.contains('calendar-page'))) buildToc();
+      if (document.body && document.body.classList.contains('calendar-page') && document.fonts) {
+        return document.fonts.ready.then(scrollToHash);
+      }
       scrollToHash();
     }).catch(function () {
       showError(labels[uiLanguage()].unavailable);

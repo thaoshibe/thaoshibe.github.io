@@ -109,3 +109,14 @@ test('top-row stories are ordered by date, oldest first, pinned drafts included'
   assert.ok(html.indexOf('Newer story') < deck);
   assert.ok(deck < html.indexOf('Later story'));
 });
+
+test('life-of-bo appears alongside the map as a localized special-page link', async () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../posts.json'), 'utf8'));
+  for (const language of ['vi', 'en']) {
+    const result = await loadLanding(manifest.posts, manifest.site, language);
+    const html = result['post-list'].innerHTML;
+    assert.match(html, /href="\.\/post\.html\?post=life-of-bo"/);
+    assert.match(html, language === 'en' ? /1815 days of Bơ/ : /1815 ngày của Bơ/);
+    assert.match(html, /href="\.\/post\.html\?post=dau-chan-cua-bo"/);
+  }
+});

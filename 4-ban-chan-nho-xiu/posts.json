@@ -80,11 +80,12 @@
       "cover": "./39-42-dieu-hai-chi-em-cung-lam/cover.jpg",
       "emoji": "🥑",
       "language": "en",
-      "title": "39/42 things my dog and I did together",
-      "titleVi": "39/42 điều Bơ và chị Thảo cùng làm",
+      "title": "40/42 things my dog and I did together",
+      "titleVi": "40/42 điều Bơ và chị Thảo cùng làm",
+      "translations": { "vi": { "title": "40/42 điều Bơ và chị Thảo cùng làm", "dateLabel": "Tháng 12, 2026" } },
       "date": "2026-12-10",
       "dateLabel": "Dec 2026",
-      "credit": { "text": "Post written with help of", "link": "Multimodal Personal AI agents", "url": "https://thaoshibe.github.io/multimodal-personal-agent/" }
+      "credit": { "text": "Post written with help of", "textVi": "Bài viết được hoàn thành với sự hỗ trợ của", "link": "Multimodal Personal AI agents", "linkVi": "Multimodal Personal AI Agent", "url": "https://thaoshibe.github.io/multimodal-personal-agent/" }
     },
     {
       "slug": "dau-chan-cua-bo",
@@ -98,8 +99,21 @@
       "language": "en",
       "title": "Bơ's footprints 🐾",
       "titleVi": "Dấu chân của Bơ 🐾",
+      "dateLabelVi": "Tháng 12, 2026",
       "date": "2026-12-10",
       "dateLabel": "Dec 2026"
+    },
+    {
+      "slug": "life-of-bo",
+      "special": { "en": "1815 days of Bơ", "vi": "1815 ngày của Bơ" },
+      "layout": "calendar",
+      "pets": ["bo"],
+      "status": "live",
+      "title": "1815 ngày của Bơ",
+      "titleEn": "1815 days of Bơ",
+      "subtitle": "qua góc nhìn của tôi",
+      "subtitleEn": "through my eyes",
+      "credit": { "text": "Post written with help of", "textVi": "Bài viết được hoàn thành với sự hỗ trợ của", "link": "Multimodal Personal AI agent", "linkVi": "Multimodal Personal AI Agent", "url": "https://thaoshibe.github.io/multimodal-personal-agent/" }
     },
     {
       "slug": "thay-nang-qua-tim",
