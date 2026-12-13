@@ -79,6 +79,79 @@
       });
       close.addEventListener('click', closeEditor);
       form.append(label, input, save, close, status);
+      if (!day.classList.contains('has-photo')) {
+        var pasteHint = document.createElement('p');
+        pasteHint.textContent = 'Ô trống: dán ảnh bằng ⌘V / Ctrl+V, hoặc chọn ảnh bên dưới.';
+        var choose = document.createElement('input');
+        choose.type = 'file';
+        choose.accept = 'image/*';
+        choose.setAttribute('aria-label', 'Chọn ảnh cho ngày ' + date);
+        var preview = document.createElement('img');
+        preview.className = 'calendar-paste-preview';
+        preview.hidden = true;
+        preview.alt = 'Ảnh chuẩn bị thêm cho ngày ' + date;
+        var savePhoto = document.createElement('button');
+        savePhoto.type = 'button';
+        savePhoto.textContent = 'Lưu ảnh';
+        savePhoto.hidden = true;
+        var imageData = null;
+        function preparePhoto(file) {
+          if (!file || !file.type.startsWith('image/')) return;
+          if (file.size > 20000000) { status.textContent = 'Ảnh cần nhỏ hơn 20 MB.'; return; }
+          var reader = new FileReader();
+          reader.onload = function () {
+            if (form !== currentForm) return;
+            imageData = reader.result.split(',')[1];
+            preview.src = reader.result;
+            preview.hidden = savePhoto.hidden = false;
+            status.textContent = 'Ảnh chưa lưu · bấm Lưu ảnh để thêm vào ngày này.';
+            window.positionLifeCalendarNotes(host);
+          };
+          reader.onerror = function () { status.textContent = 'Không đọc được ảnh. Vui lòng thử lại.'; };
+          reader.readAsDataURL(file);
+        }
+        choose.addEventListener('change', function () { preparePhoto(choose.files[0]); });
+        form.addEventListener('paste', function (event) {
+          var item = Array.prototype.find.call(event.clipboardData.items, function (entry) { return entry.type.startsWith('image/'); });
+          if (!item) return;
+          event.preventDefault();
+          preparePhoto(item.getAsFile());
+        });
+        savePhoto.addEventListener('click', function () {
+          if (!imageData || savePhoto.disabled) return;
+          savePhoto.disabled = choose.disabled = true;
+          status.textContent = 'Đang lưu ảnh…';
+          fetch('/api/photo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Notes-Token': token },
+            body: JSON.stringify({ date: date, image: imageData })
+          }).then(function (response) {
+            if (!response.ok) throw new Error(response.status === 409 ? 'Ngày này đã có ảnh. Tải lại trang để xem.' : 'Chưa lưu được ảnh. Vui lòng thử lại.');
+            return response.json();
+          }).then(function (result) {
+            data.photos.push(result.photo);
+            day.classList.remove('is-empty');
+            day.classList.add('has-photo');
+            day.querySelectorAll('.calendar-paw, .calendar-sr-only').forEach(function (element) { element.remove(); });
+            var link = document.createElement('a');
+            link.className = 'calendar-photo';
+            link.href = result.photo.src;
+            link.setAttribute('aria-label', 'Bơ · ' + date);
+            var image = document.createElement('img');
+            image.src = result.photo.thumb;
+            image.width = result.photo.w;
+            image.height = result.photo.h;
+            image.alt = 'Bơ · ' + date;
+            link.appendChild(image);
+            day.prepend(link);
+            preview.hidden = savePhoto.hidden = choose.hidden = pasteHint.hidden = true;
+            window.positionLifeCalendarNotes(host);
+            status.textContent = 'Đã lưu ảnh vào website ✓';
+          }).catch(function (error) { status.textContent = error.message; })
+            .finally(function () { savePhoto.disabled = choose.disabled = false; });
+        });
+        form.append(pasteHint, choose, preview, savePhoto);
+      }
       var currentForm = form;
       form.addEventListener('submit', function (event) {
         event.preventDefault();
@@ -108,7 +181,7 @@
           save.disabled = input.disabled = close.disabled = false;
         });
       });
-      side.appendChild(form);
+      day.closest('.calendar-month').appendChild(form);
       window.positionLifeCalendarNotes(host);
       input.focus({ preventScroll: true });
       form.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -133,7 +206,7 @@
       toggle.setAttribute('aria-pressed', 'false');
       var hint = document.createElement('p');
       hint.hidden = true;
-      hint.textContent = 'Chọn một ngày, viết ghi chú, rồi bấm Lưu. Chỉ có trên bản localhost.';
+      hint.textContent = 'Chọn ngày để viết ghi chú hoặc dán ảnh vào ô trống, rồi bấm Lưu. Chỉ có trên bản localhost.';
       toggle.addEventListener('click', function () {
         editing = !editing;
         host.classList.toggle('is-editing-notes', editing);

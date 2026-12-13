@@ -161,10 +161,8 @@
     months.forEach(function (month) {
       month.querySelector('.calendar-month-layout').style.minHeight = '';
     });
-    var toc = document.querySelector('.toc');
-    var rail = host.querySelector('.calendar-side');
-    var leftLimit = wide && toc ? Math.max(12, toc.getBoundingClientRect().right + 12) : 12;
-    var rightLimit = wide && rail ? Math.min(window.innerWidth - 12, rail.getBoundingClientRect().left - 12) : window.innerWidth - 12;
+    var leftLimit = 12;
+    var rightLimit = window.innerWidth - 12;
 
     function overlap(a, b) {
       return Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
@@ -207,6 +205,7 @@
       side.querySelectorAll('.calendar-note').forEach(function (note) {
         var arrow = note.querySelector('.calendar-note-arrow');
         note.style.top = note.style.left = '';
+        note.style.textAlign = '';
         arrow.style.width = arrow.style.height = arrow.style.left = arrow.style.top = '';
         arrow.setAttribute('viewBox', '0 0 60 42');
         arrow.querySelector('path').setAttribute('d', 'M46 38C44 20 30 10 10 4M10 4l8 7M10 4l10-2');
@@ -220,15 +219,27 @@
         var centerY = (day.top + day.bottom) / 2;
         var choices = [0, -24, 24, -48, 48].map(function (offset) {
           return { position: 'top', x: centerX - size.width / 2 + offset, y: day.top - size.height - 20 };
-        }).concat([
+        }).concat([0, -24, 24, -48, 48].map(function (offset) {
+          return { position: 'bottom-near', x: centerX - size.width / 2 + offset, y: day.bottom + 20 };
+        })).concat([
           { position: 'left', x: day.left - size.width - 20, y: centerY - size.height / 2 },
           { position: 'right', x: day.right + 20, y: centerY - size.height / 2 },
           { position: 'bottom-right', x: day.right + 16, y: day.bottom + 16 },
           { position: 'bottom-left', x: day.left - size.width - 16, y: day.bottom + 16 },
           { position: 'left', x: bounds.left - size.width - 16, y: day.top + 12 },
           { position: 'right', x: bounds.right + 16, y: day.top + 12 },
+          { position: 'left', x: leftLimit, y: centerY - size.height / 2 },
+          { position: 'right', x: rightLimit - size.width, y: centerY - size.height / 2 },
           { position: 'bottom', x: Math.max(leftLimit, Math.min(rightLimit - size.width, centerX - size.width / 2)), y: Math.max(bounds.bottom + 20, bounds.top + bottom + 16) }
         ]);
+        month.querySelectorAll('.calendar-day.is-empty, .calendar-day.is-outside, .calendar-padding').forEach(function (cell) {
+          var empty = cell.getBoundingClientRect();
+          choices.push({
+            position: 'empty-cell',
+            x: (empty.left + empty.right - size.width) / 2,
+            y: (empty.top + empty.bottom - size.height) / 2
+          });
+        });
         choices.forEach(function (choice) {
           choice.rect = box(choice.x, choice.y, size.width, size.height);
           var spill = Math.max(0, leftLimit - choice.x) + Math.max(0, choice.rect.right - rightLimit);
@@ -242,8 +253,25 @@
         });
         choices.sort(function (a, b) { return a.score - b.score; });
         var chosen = choices[0];
+        var previous = note.calendarPlacement;
+        var photoCount = month.querySelectorAll('.calendar-photo').length;
+        if (previous && previous.gridWidth === bounds.width &&
+            previous.width === size.width && previous.height === size.height &&
+            previous.photoCount === photoCount) {
+          var previousRect = box(bounds.left + previous.left, bounds.top + previous.top, size.width, size.height);
+          if (previousRect.left >= leftLimit && previousRect.right <= rightLimit &&
+              !occupied.some(function (rect) { return overlap(previousRect, rect) > 0; })) {
+            chosen = { x: previousRect.left, y: previousRect.top, rect: previousRect, position: previous.position };
+          }
+        }
+        note.calendarPlacement = {
+          left: chosen.x - bounds.left, top: chosen.y - bounds.top,
+          width: size.width, height: size.height, gridWidth: bounds.width,
+          photoCount: photoCount, position: chosen.position
+        };
         note.style.left = (chosen.x - bounds.left) + 'px';
         note.style.top = (chosen.y - bounds.top) + 'px';
+        note.style.textAlign = centerX > chosen.rect.right ? 'right' : centerX < chosen.x ? 'left' : 'center';
         note.setAttribute('data-position', chosen.position);
         occupied.push(box(chosen.x - 8, chosen.y - 8, size.width + 16, size.height + 16));
         bottom = Math.max(bottom, chosen.rect.bottom - bounds.top + 16);
@@ -265,13 +293,17 @@
             };
           });
         }
-        var target = nearestBorder(points, chosen.x + size.width / 2, chosen.y + size.height / 2);
+        var textRange = document.createRange();
+        textRange.selectNodeContents(note.querySelector('span'));
+        var textBounds = textRange.getBoundingClientRect();
+        if (!textBounds.width || !textBounds.height) textBounds = note.getBoundingClientRect();
+        var target = nearestBorder(points, (textBounds.left + textBounds.right) / 2, (textBounds.top + textBounds.bottom) / 2);
         var endX = target.x, endY = target.y;
-        var startX = Math.max(chosen.x + 8, Math.min(chosen.rect.right - 8, endX));
-        var startY = Math.max(chosen.y + 8, Math.min(chosen.rect.bottom - 8, endY));
-        if (endX < chosen.x) startX = chosen.x - 4;
-        else if (endX > chosen.rect.right) startX = chosen.rect.right + 4;
-        else startY = endY < chosen.y ? chosen.y - 4 : chosen.rect.bottom + 4;
+        var startX = Math.max(textBounds.left + 4, Math.min(textBounds.right - 4, endX));
+        var startY = Math.max(textBounds.top + 4, Math.min(textBounds.bottom - 4, endY));
+        if (endX < textBounds.left) startX = textBounds.left - 4;
+        else if (endX > textBounds.right) startX = textBounds.right + 4;
+        else startY = endY < textBounds.top ? textBounds.top - 4 : textBounds.bottom + 4;
         var svgX = Math.min(startX, endX) - 16, svgY = Math.min(startY, endY) - 16;
         var width = Math.abs(endX - startX) + 32, height = Math.abs(endY - startY) + 32;
         startX -= svgX; startY -= svgY; endX -= svgX; endY -= svgY;

@@ -118,5 +118,8 @@ test('life-of-bo appears alongside the map as a localized special-page link', as
     assert.match(html, /href="\.\/post\.html\?post=life-of-bo"/);
     assert.match(html, language === 'en' ? /1815 days of Bơ/ : /1815 ngày của Bơ/);
     assert.match(html, /href="\.\/post\.html\?post=dau-chan-cua-bo"/);
+    const special = html.match(/<div class="special-line">([\s\S]*?)<\/div>/)[1];
+    assert.match(special, language === 'vi' ? /^<p>Số đặc biệt:<\/p><ul>/ : /^<p>Special:<\/p><ul>/);
+    assert.equal((special.match(/<li>/g) || []).length, 2);
   }
 });

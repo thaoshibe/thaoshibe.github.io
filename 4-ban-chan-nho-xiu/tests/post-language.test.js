@@ -177,6 +177,21 @@ test('bucket items render from their JSON data file', async () => {
   assert.equal(bucket.attributes['data-view'], 'images');
 });
 
+test('clearing Vietnamese item notes does not restore the English notes on reload', async () => {
+  const bucket = {
+    attributes: { 'data-src': './story/bo_bucket.json' },
+    getAttribute(name) { return this.attributes[name]; },
+    setAttribute(name, value) { this.attributes[name] = value; }
+  };
+  const data = { items: [{
+    n: 1, done: true, text: 'English description', textVi: 'Nội dung',
+    note: 'English note', noteVi: '', scribble: 'English scribble', scribbleVi: '', photos: []
+  }] };
+  await loadPost({ title: 'Bucket', layout: 'board' }, '', false, [], [bucket], { './story/bo_bucket.json': data }, 'vi');
+  assert.match(bucket.innerHTML, /Nội dung/);
+  assert.doesNotMatch(bucket.innerHTML, /English note|English scribble|class="bucket-scribble"|class="bucket-note"/);
+});
+
 test('html-format posts load their .html body directly', async () => {
   const result = await loadPost({ title: 'Story', format: 'html' });
   assert.deepEqual(result.requests, ['./posts.json', './posts/story.html']);
@@ -231,7 +246,7 @@ test('daily calendar replaces its date tagline with a localized linked AI credit
     assert.equal(result.elements['post-title'].textContent, language === 'en'
       ? '1815 days of Bơ' : '1815 ngày của Bơ');
     assert.equal(result.elements['post-subtitle'].textContent, language === 'en'
-      ? 'through my eyes' : 'qua góc nhìn của tôi');
+      ? 'through my eyes' : 'trong mắt chị Thảo');
     assert.equal(result.elements['post-subtitle'].hidden, false);
     const children = result.elements['post-meta'].children;
     assert.equal(children[0].textContent, 'Author');

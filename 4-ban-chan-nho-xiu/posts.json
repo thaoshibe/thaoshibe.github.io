@@ -105,13 +105,13 @@
     },
     {
       "slug": "life-of-bo",
-      "special": { "en": "1815 days of Bơ", "vi": "1815 ngày của Bơ" },
+      "special": { "en": "1815 days of Bơ", "vi": "1815 ngày của Bơ (chị Thảo sẽ hoàn thành khi chị Thảo hết lười, huhu)" },
       "layout": "calendar",
       "pets": ["bo"],
       "status": "live",
       "title": "1815 ngày của Bơ",
       "titleEn": "1815 days of Bơ",
-      "subtitle": "qua góc nhìn của tôi",
+      "subtitle": "trong mắt chị Thảo",
       "subtitleEn": "through my eyes",
       "credit": { "text": "Post written with help of", "textVi": "Bài viết được hoàn thành với sự hỗ trợ của", "link": "Multimodal Personal AI agent", "linkVi": "Multimodal Personal AI Agent", "url": "https://thaoshibe.github.io/multimodal-personal-agent/" }
     },

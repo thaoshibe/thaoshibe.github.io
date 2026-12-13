@@ -27,6 +27,10 @@
       "textVi": "Bơ? mình tên là Bơ??"
     },
     {
+      "date": "2021-07-04",
+      "textVi": "oằn là loằn"
+    },
+    {
       "date": "2021-07-07",
       "textVi": "chị Thảo làm gì đấy??"
     },
@@ -61,6 +65,10 @@
     {
       "date": "2021-08-01",
       "textVi": "cũng chưa thích con mèo này lắm"
+    },
+    {
+      "date": "2021-08-04",
+      "textVi": "hai người hai chiến tuyến"
     },
     {
       "date": "2021-08-06",
@@ -131,6 +139,10 @@
       "textVi": "t muốn chơi với chị Thảo, không phải mii"
     },
     {
+      "date": "2021-10-17",
+      "textVi": "giường thổ cẩm"
+    },
+    {
       "date": "2021-10-24",
       "textVi": "sao con mèo suốt ngày copy em vậy chị Thảoooo aaaa"
     },
@@ -141,6 +153,10 @@
     {
       "date": "2021-10-30",
       "textVi": "sao chị Thảo suốt ngày chụp ảnh thế, không hiểuuu"
+    },
+    {
+      "date": "2021-11-03",
+      "textVi": "hớn ha hớn hở"
     },
     {
       "date": "2021-11-06",
@@ -165,6 +181,10 @@
     {
       "date": "2021-11-25",
       "textVi": "bắt đầu biết chơi kéo co"
+    },
+    {
+      "date": "2021-11-29",
+      "textVi": "giữa đại lộ đông tây"
     },
     {
       "date": "2021-12-02",
@@ -247,16 +267,16 @@
       "textVi": "sao bà vẫn chưa về cho mình ăn giò nhỉ"
     },
     {
+      "date": "2022-02-06",
+      "textVi": "cháu ruột\nngủ với bà"
+    },
+    {
       "date": "2022-02-12",
       "textVi": "đôi bạn thân"
     },
     {
       "date": "2022-02-13",
       "textVi": "mùa đông rùi đắp chăn ngủ là nhất"
-    },
-    {
-      "date": "2022-02-15",
-      "textVi": "kéo co"
     },
     {
       "date": "2022-02-18",
@@ -269,6 +289,10 @@
     {
       "date": "2022-02-23",
       "textVi": "suốt ngày bóng bánh"
+    },
+    {
+      "date": "2022-02-25",
+      "textVi": "quá là cưng"
     },
     {
       "date": "2022-02-28",
@@ -357,6 +381,10 @@
     {
       "date": "2022-05-02",
       "textVi": "bà và anh ở đây mãi được không??"
+    },
+    {
+      "date": "2022-05-03",
+      "textVi": "nghĩ về cuộc đời\nđi đâu về đâu"
     },
     {
       "date": "2022-05-05",
@@ -479,6 +507,10 @@
       "textVi": "lúc nào cũng chỉ muốn được ra ngoài bãi cỏ chơi"
     },
     {
+      "date": "2022-08-30",
+      "textVi": "nơi Bơ hay nằm chờ chị đi học về"
+    },
+    {
       "date": "2022-08-31",
       "textVi": "chị Thảo đi thrift\nmua được cái đệm donut nè..."
     },
@@ -489,6 +521,10 @@
     {
       "date": "2022-09-03",
       "textVi": "vẫn xài cái đệm donut"
+    },
+    {
+      "date": "2022-09-04",
+      "textVi": "chị Thảo toàn ăn lẻ thui"
     },
     {
       "date": "2022-09-06",
@@ -511,12 +547,12 @@
       "textVi": "lần đầu có đệm riêng\nsuốt ngày nằm đệm"
     },
     {
-      "date": "2022-09-28",
-      "textVi": "lại selfie gì nữa"
+      "date": "2022-09-26",
+      "textVi": "bãi cỏ sau nhà\nđẹp thật ý"
     },
     {
-      "date": "2022-09-29",
-      "textVi": "chị Thảo ăn gì đấyy"
+      "date": "2022-09-28",
+      "textVi": "lại selfie gì nữa"
     },
     {
       "date": "2022-10-05",
@@ -549,6 +585,26 @@
     {
       "date": "2022-10-31",
       "textVi": "lá vàng rơi nhiều quáa"
+    },
+    {
+      "date": "2022-11-03",
+      "textVi": "chị Thảo mua cho đệm mới!!"
+    },
+    {
+      "date": "2022-11-05",
+      "textVi": "Mắm nằm tranh đệm của emm"
+    },
+    {
+      "date": "2022-11-12",
+      "textVi": "lần đầu thấy tuyết\nwtf sao lạ thế ạ"
+    },
+    {
+      "date": "2022-11-24",
+      "textVi": "bath day"
+    },
+    {
+      "date": "2022-11-26",
+      "textVi": "sao đi ị\nchị Thảo cũng selfie thế?"
     },
     {
       "date": "2022-12-02",
@@ -1713,6 +1769,20 @@
       "thumb": "./life-of-bo/thumbs/2021-11-27.webp"
     },
     {
+      "date": "2021-11-29",
+      "src": "./life-of-bo/photos/2021-11-29.webp",
+      "thumb": "./life-of-bo/thumbs/2021-11-29.webp",
+      "w": 540,
+      "h": 720
+    },
+    {
+      "date": "2021-11-30",
+      "src": "./life-of-bo/photos/2021-11-30.webp",
+      "thumb": "./life-of-bo/thumbs/2021-11-30.webp",
+      "w": 540,
+      "h": 720
+    },
+    {
       "date": "2021-12-01",
       "src": "./life-of-bo/photos/2021-12-01.webp",
       "w": 540,
@@ -2084,6 +2154,13 @@
       "thumb": "./life-of-bo/thumbs/2022-02-03.webp"
     },
     {
+      "date": "2022-02-06",
+      "src": "./life-of-bo/photos/2022-02-06.webp",
+      "thumb": "./life-of-bo/thumbs/2022-02-06.webp",
+      "w": 720,
+      "h": 521
+    },
+    {
       "date": "2022-02-09",
       "src": "./life-of-bo/photos/2022-02-09.webp",
       "w": 405,
@@ -2225,6 +2302,13 @@
         "lat": 20.99,
         "lng": 105.94
       }
+    },
+    {
+      "date": "2022-02-27",
+      "src": "./life-of-bo/photos/2022-02-27.webp",
+      "thumb": "./life-of-bo/thumbs/2022-02-27.webp",
+      "w": 676,
+      "h": 380
     },
     {
       "date": "2022-02-28",
@@ -3369,6 +3453,13 @@
       "thumb": "./life-of-bo/thumbs/2022-08-02.webp"
     },
     {
+      "date": "2022-08-04",
+      "src": "./life-of-bo/photos/2022-08-04.webp",
+      "thumb": "./life-of-bo/thumbs/2022-08-04.webp",
+      "w": 405,
+      "h": 720
+    },
+    {
       "date": "2022-08-05",
       "src": "./life-of-bo/photos/2022-08-05.webp",
       "w": 540,
@@ -3416,6 +3507,13 @@
       }
     },
     {
+      "date": "2022-08-12",
+      "src": "./life-of-bo/photos/2022-08-12.webp",
+      "thumb": "./life-of-bo/thumbs/2022-08-12.webp",
+      "w": 405,
+      "h": 720
+    },
+    {
       "date": "2022-08-13",
       "src": "./life-of-bo/photos/2022-08-13.webp",
       "w": 405,
@@ -3445,6 +3543,13 @@
       }
     },
     {
+      "date": "2022-08-19",
+      "src": "./life-of-bo/photos/2022-08-19.webp",
+      "thumb": "./life-of-bo/thumbs/2022-08-19.webp",
+      "w": 405,
+      "h": 720
+    },
+    {
       "date": "2022-08-20",
       "src": "./life-of-bo/photos/2022-08-20.webp",
       "w": 720,
@@ -3465,6 +3570,13 @@
         "lat": 43.04,
         "lng": -89.4
       }
+    },
+    {
+      "date": "2022-08-22",
+      "src": "./life-of-bo/photos/2022-08-22.webp",
+      "thumb": "./life-of-bo/thumbs/2022-08-22.webp",
+      "w": 405,
+      "h": 720
     },
     {
       "date": "2022-08-26",
@@ -3544,6 +3656,20 @@
       }
     },
     {
+      "date": "2022-09-04",
+      "src": "./life-of-bo/photos/2022-09-04.webp",
+      "thumb": "./life-of-bo/thumbs/2022-09-04.webp",
+      "w": 720,
+      "h": 405
+    },
+    {
+      "date": "2022-09-05",
+      "src": "./life-of-bo/photos/2022-09-05.webp",
+      "thumb": "./life-of-bo/thumbs/2022-09-05.webp",
+      "w": 405,
+      "h": 720
+    },
+    {
       "date": "2022-09-06",
       "src": "./life-of-bo/photos/2022-09-06.webp",
       "w": 405,
@@ -3553,6 +3679,13 @@
         "lat": 43.04,
         "lng": -89.4
       }
+    },
+    {
+      "date": "2022-09-07",
+      "src": "./life-of-bo/photos/2022-09-07.webp",
+      "thumb": "./life-of-bo/thumbs/2022-09-07.webp",
+      "w": 720,
+      "h": 540
     },
     {
       "date": "2022-09-09",
@@ -3641,6 +3774,13 @@
         "lat": 43.04,
         "lng": -89.4
       }
+    },
+    {
+      "date": "2022-09-23",
+      "src": "./life-of-bo/photos/2022-09-23.webp",
+      "thumb": "./life-of-bo/thumbs/2022-09-23.webp",
+      "w": 405,
+      "h": 720
     },
     {
       "date": "2022-09-24",
@@ -3786,6 +3926,13 @@
       }
     },
     {
+      "date": "2022-10-14",
+      "src": "./life-of-bo/photos/2022-10-14.webp",
+      "thumb": "./life-of-bo/thumbs/2022-10-14.webp",
+      "w": 405,
+      "h": 720
+    },
+    {
       "date": "2022-10-15",
       "src": "./life-of-bo/photos/2022-10-15.webp",
       "w": 405,
@@ -3848,6 +3995,13 @@
       }
     },
     {
+      "date": "2022-10-27",
+      "src": "./life-of-bo/photos/2022-10-27.webp",
+      "thumb": "./life-of-bo/thumbs/2022-10-27.webp",
+      "w": 720,
+      "h": 405
+    },
+    {
       "date": "2022-10-29",
       "src": "./life-of-bo/photos/2022-10-29.webp",
       "w": 720,
@@ -3857,6 +4011,13 @@
         "lat": 43.04,
         "lng": -89.4
       }
+    },
+    {
+      "date": "2022-10-30",
+      "src": "./life-of-bo/photos/2022-10-30.webp",
+      "thumb": "./life-of-bo/thumbs/2022-10-30.webp",
+      "w": 720,
+      "h": 405
     },
     {
       "date": "2022-10-31",
@@ -3890,6 +4051,27 @@
         "lat": 43.04,
         "lng": -89.4
       }
+    },
+    {
+      "date": "2022-11-06",
+      "src": "./life-of-bo/photos/2022-11-06.webp",
+      "thumb": "./life-of-bo/thumbs/2022-11-06.webp",
+      "w": 405,
+      "h": 720
+    },
+    {
+      "date": "2022-11-08",
+      "src": "./life-of-bo/photos/2022-11-08.webp",
+      "thumb": "./life-of-bo/thumbs/2022-11-08.webp",
+      "w": 405,
+      "h": 720
+    },
+    {
+      "date": "2022-11-09",
+      "src": "./life-of-bo/photos/2022-11-09.webp",
+      "thumb": "./life-of-bo/thumbs/2022-11-09.webp",
+      "w": 720,
+      "h": 480
     },
     {
       "date": "2022-11-11",
@@ -3980,6 +4162,13 @@
       }
     },
     {
+      "date": "2022-11-19",
+      "src": "./life-of-bo/photos/2022-11-19.webp",
+      "thumb": "./life-of-bo/thumbs/2022-11-19.webp",
+      "w": 720,
+      "h": 405
+    },
+    {
       "date": "2022-11-21",
       "src": "./life-of-bo/photos/2022-11-21.webp",
       "w": 720,
@@ -3989,6 +4178,13 @@
         "lat": 43.04,
         "lng": -89.4
       }
+    },
+    {
+      "date": "2022-11-23",
+      "src": "./life-of-bo/photos/2022-11-23.webp",
+      "thumb": "./life-of-bo/thumbs/2022-11-23.webp",
+      "w": 405,
+      "h": 720
     },
     {
       "date": "2022-11-24",
@@ -4033,6 +4229,20 @@
         "lat": 43.04,
         "lng": -89.4
       }
+    },
+    {
+      "date": "2022-11-28",
+      "src": "./life-of-bo/photos/2022-11-28.webp",
+      "thumb": "./life-of-bo/thumbs/2022-11-28.webp",
+      "w": 668,
+      "h": 668
+    },
+    {
+      "date": "2022-11-29",
+      "src": "./life-of-bo/photos/2022-11-29.webp",
+      "thumb": "./life-of-bo/thumbs/2022-11-29.webp",
+      "w": 720,
+      "h": 405
     },
     {
       "date": "2022-12-02",
@@ -4429,6 +4639,13 @@
         "lat": 43.04,
         "lng": -89.4
       }
+    },
+    {
+      "date": "2023-02-12",
+      "src": "./life-of-bo/photos/2023-02-12.webp",
+      "thumb": "./life-of-bo/thumbs/2023-02-12.webp",
+      "w": 405,
+      "h": 720
     },
     {
       "date": "2023-02-13",

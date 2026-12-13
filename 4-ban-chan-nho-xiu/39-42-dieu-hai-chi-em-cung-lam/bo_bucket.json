@@ -5,13 +5,18 @@
       "n": 1,
       "done": true,
       "text": "Teach him tricks",
-      "textVi": "Dạy Bơ làm trò",
+      "textVi": "Dạy Bơ lệnh cơ bản",
       "date": "9/2023",
       "scribble": "Bơ knows: sit, lie down, jump into my hands, chin on my hand, fetch, and tug of war!",
-      "scribbleVi": "Bơ biết ngồi, nằm, nhảy vào vòng tay chị, đặt cằm lên tay chị, nhặt đồ và chơi kéo co!",
+      "scribbleVi": "Bơ biết ngồi, nằm, (nhảy) lên, đặt cằm lên tay chị\nxin ăn, đi vs ở nhà tắm\nchơi fetch, và chơi kéo co.",
       "photos": [
-        { "src": "01b.jpg", "w": 404, "h": 425 }
-      ]
+        {
+          "src": "01b.jpg",
+          "w": 404,
+          "h": 425
+        }
+      ],
+      "noteVi": ""
     },
     {
       "n": 2,
@@ -20,54 +25,109 @@
       "textVi": "Dạy Bơ bắt tay!",
       "date": "9/2021",
       "photos": [
-        { "src": "02b.jpg", "w": 506, "h": 900, "crop": "50% 15%", "lat": 43.067208, "lng": -89.387106 }
+        {
+          "src": "02b.jpg",
+          "w": 506,
+          "h": 900,
+          "crop": "50% 15%",
+          "lat": 43.067208,
+          "lng": -89.387106
+        }
       ]
     },
     {
       "n": 3,
       "done": true,
       "text": "Spend whole day with him",
-      "textVi": "Dành trọn một ngày bên Bơ",
+      "textVi": "Dành cả một ngày bên cạnh Bơ",
       "date": "4/2023",
       "scribble": "This is so ordinary. This is our everyday!",
-      "scribbleVi": "Bình thường quá mà. Ngày nào hai chị em cũng ở bên nhau!",
+      "scribbleVi": "Haha, sau này nhận ra, đây không phải là \"một ngày\"\nmà là \"hàng ngày\"",
       "photos": [
-        { "src": "03b.jpg", "w": 506, "h": 900, "crop": "50% 80%", "lat": 43.071211, "lng": -89.390753, "note": "10/2024" }
-      ]
+        {
+          "src": "03b.jpg",
+          "w": 506,
+          "h": 900,
+          "crop": "50% 80%",
+          "lat": 43.071211,
+          "lng": -89.390753,
+          "note": "10/2024"
+        }
+      ],
+      "noteVi": ""
     },
     {
       "n": 4,
       "done": true,
       "text": "Walk in the rain! ☔",
-      "textVi": "Đi dạo dưới mưa! ☔",
+      "textVi": "Đi bộ dưới mưa! ☔",
       "scribble": "Well, we walked in all weather (and snow is our favorite!)",
-      "scribbleVi": "Hai chị em đi dạo bất kể thời tiết luôn (và thích nhất là tuyết!)",
+      "scribbleVi": "Hai chị em đi dưới mọi thời tiết luôn haha",
       "date": "5/2024",
       "photos": [
-        { "src": "04.jpg", "w": 900, "h": 506, "lat": 43.036886, "lng": -89.399786, "note": "2/2023" },
-        { "src": "04b.jpg", "w": 900, "h": 506, "lat": 43.037025, "lng": -89.401106, "note": "11/2022" },
-        { "src": "04c.jpg", "w": 506, "h": 900, "lat": 43.037108, "lng": -89.400631, "note": "11/2022" }
-      ]
+        {
+          "src": "04.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 43.036886,
+          "lng": -89.399786,
+          "note": "2/2023"
+        },
+        {
+          "src": "04b.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 43.037025,
+          "lng": -89.401106,
+          "note": "11/2022"
+        },
+        {
+          "src": "04c.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.037108,
+          "lng": -89.400631,
+          "note": "11/2022"
+        }
+      ],
+      "noteVi": ""
     },
     {
       "n": 5,
       "done": true,
       "text": "Take Bơ to the US 🇺🇸",
-      "textVi": "Đưa Bơ sang Mỹ 🇺🇸",
+      "textVi": "Đưa Bơ qua Mỹ 🇺🇸",
       "date": "8/2022",
       "photos": [
-        { "src": "05.jpg", "w": 506, "h": 900, "lat": 41.976094, "lng": -87.902244, "note": "5/2025" }
-      ]
+        {
+          "src": "05.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 41.976094,
+          "lng": -87.902244,
+          "note": "5/2025"
+        }
+      ],
+      "scribbleVi": "",
+      "noteVi": ""
     },
     {
       "n": 6,
       "done": true,
       "text": "Run freely in a grass field 🌱",
-      "textVi": "Chạy thật thoải mái trên bãi cỏ 🌱",
+      "textVi": "Chạy thoải mái trên bãi cỏ 🌱",
       "date": "5/2023",
       "photos": [
-        { "src": "06e.jpg", "w": 900, "h": 675, "crop": "55% 85%", "zoom": 1.5 }
-      ]
+        {
+          "src": "06e.jpg",
+          "w": 900,
+          "h": 675,
+          "crop": "55% 85%",
+          "zoom": 1.5
+        }
+      ],
+      "scribbleVi": "Chị Thảo may mắn thuê được nhà có bãi cỏ rất rộng\nVà, Bơ cũng được đi nhiều công viên khác nhau",
+      "noteVi": ""
     },
     {
       "n": 7,
@@ -76,40 +136,133 @@
       "textVi": "Ghé thăm tòa nhà Quốc hội bang ở Madison",
       "date": "9/2023",
       "photos": [
-        { "src": "07.jpg", "w": 506, "h": 900, "lat": 43.074892, "lng": -89.386625, "note": "9/2023" },
-        { "src": "07b.jpg", "w": 506, "h": 900, "lat": 43.074933, "lng": -89.386442, "note": "9/2023" },
-        { "src": "07c.jpg", "w": 506, "h": 900, "lat": 43.074892, "lng": -89.386625, "note": "9/2023" }
+        {
+          "src": "07.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.074892,
+          "lng": -89.386625,
+          "note": "9/2023"
+        },
+        {
+          "src": "07b.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.074933,
+          "lng": -89.386442,
+          "note": "9/2023"
+        },
+        {
+          "src": "07c.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.074892,
+          "lng": -89.386625,
+          "note": "9/2023"
+        }
       ]
     },
     {
       "n": 8,
       "done": true,
       "text": "A bike ride 🚲",
-      "textVi": "Đi xe đạp cùng nhau 🚲",
+      "textVi": "Đi xe đạp 🚲",
       "date": "7/2023",
       "photos": [
-        { "src": "08.jpg", "w": 506, "h": 900, "lat": 43.037067, "lng": -89.400564, "note": "7/2023" },
-        { "src": "08b.jpg", "w": 506, "h": 900, "lat": 43.037067, "lng": -89.400564, "note": "7/2023" },
-        { "src": "08c.jpg", "w": 900, "h": 506, "lat": 43.037025, "lng": -89.400631, "note": "7/2023" }
-      ]
+        {
+          "src": "08.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.037067,
+          "lng": -89.400564,
+          "note": "7/2023"
+        },
+        {
+          "src": "08b.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.037067,
+          "lng": -89.400564,
+          "note": "7/2023"
+        },
+        {
+          "src": "08c.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 43.037025,
+          "lng": -89.400631,
+          "note": "7/2023"
+        }
+      ],
+      "scribbleVi": "",
+      "noteVi": ""
     },
     {
       "n": 9,
       "done": true,
       "text": "Experience snow ❄️",
-      "textVi": "Chơi tuyết ❄️",
+      "textVi": "Thấy tuyết ❄️",
       "scribble": "Wisconsin is the snowland haha! Let it snow!",
-      "scribbleVi": "Wisconsin đúng là xứ sở tuyết, haha! Tuyết cứ rơi đi nào!",
+      "scribbleVi": "Hai chị em ở Madison, WI\nXứ sở tuyết luônn",
       "date": "2/2023",
       "photos": [
-        { "src": "09.jpg", "w": 900, "h": 506, "lat": 43.036886, "lng": -89.399786, "note": "2/2023" },
-        { "src": "09b.jpg", "w": 506, "h": 900, "lat": 43.037044, "lng": -89.401594, "note": "12/2022" },
-        { "src": "09c.jpg", "w": 506, "h": 900, "lat": 43.036886, "lng": -89.399786, "note": "2/2023", "top": true },
-        { "src": "09d.jpg", "w": 900, "h": 506, "lat": 43.037075, "lng": -89.400569, "note": "2/2023" },
-        { "src": "09e.jpg", "w": 506, "h": 900, "lat": 43.037108, "lng": -89.400631, "note": "11/2022" },
-        { "src": "09f.jpg", "w": 675, "h": 900, "note": "1/2025" },
-        { "src": "09g.jpg", "w": 900, "h": 506, "lat": 43.037589, "lng": -89.402233, "note": "2/2023" }
-      ]
+        {
+          "src": "09.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 43.036886,
+          "lng": -89.399786,
+          "note": "2/2023"
+        },
+        {
+          "src": "09b.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.037044,
+          "lng": -89.401594,
+          "note": "12/2022"
+        },
+        {
+          "src": "09c.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.036886,
+          "lng": -89.399786,
+          "note": "2/2023",
+          "top": true
+        },
+        {
+          "src": "09d.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 43.037075,
+          "lng": -89.400569,
+          "note": "2/2023"
+        },
+        {
+          "src": "09e.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.037108,
+          "lng": -89.400631,
+          "note": "11/2022"
+        },
+        {
+          "src": "09f.jpg",
+          "w": 675,
+          "h": 900,
+          "note": "1/2025"
+        },
+        {
+          "src": "09g.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 43.037589,
+          "lng": -89.402233,
+          "note": "2/2023"
+        }
+      ],
+      "noteVi": ""
     },
     {
       "n": 10,
@@ -118,59 +271,149 @@
       "textVi": "Chụp ảnh với mùa thu 🍁",
       "date": "10/2023",
       "photos": [
-        { "src": "10.jpg", "w": 506, "h": 900, "lat": 43.067589, "lng": -89.387175, "note": "10/2023" },
-        { "src": "10b.jpg", "w": 900, "h": 506, "lat": 43.037081, "lng": -89.400147, "note": "10/2022" },
-        { "src": "10c.jpg", "w": 506, "h": 900, "lat": 43.037081, "lng": -89.400147, "note": "10/2022" },
-        { "src": "10d.jpg", "w": 506, "h": 900, "lat": 43.037061, "lng": -89.400053, "note": "10/2022" },
-        { "src": "10e.jpg", "w": 506, "h": 900, "lat": 43.067583, "lng": -89.387217, "note": "10/2023" }
-      ]
+        {
+          "src": "10.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.067589,
+          "lng": -89.387175,
+          "note": "10/2023"
+        },
+        {
+          "src": "10b.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 43.037081,
+          "lng": -89.400147,
+          "note": "10/2022"
+        },
+        {
+          "src": "10c.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.037081,
+          "lng": -89.400147,
+          "note": "10/2022"
+        },
+        {
+          "src": "10d.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.037061,
+          "lng": -89.400053,
+          "note": "10/2022"
+        },
+        {
+          "src": "10e.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.067583,
+          "lng": -89.387217,
+          "note": "10/2023"
+        }
+      ],
+      "scribbleVi": "Và, mỗi thu về,\nBơ lượm được siêu nhiều cành cây",
+      "noteVi": ""
     },
     {
       "n": 11,
       "done": true,
       "text": "Appear in top-tier paper (NeurIPS 2023)",
-      "textVi": "Xuất hiện trong bài báo ở hội nghị hàng đầu (NeurIPS 2023)",
+      "textVi": "Xuất hiện trong bài báo ở hội nghị hàng đầu",
       "date": "12/2023",
       "photos": [
-        { "src": "11.jpg", "w": 900, "h": 506, "lat": 43.037069, "lng": -89.400464, "note": "8/2022" },
-        { "src": "11b.jpg", "w": 506, "h": 900, "lat": 43.071172, "lng": -89.390772, "note": "9/2023", "top": true }
-      ]
+        {
+          "src": "11.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 43.037069,
+          "lng": -89.400464,
+          "note": "8/2022"
+        },
+        {
+          "src": "11b.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.071172,
+          "lng": -89.390772,
+          "note": "9/2023",
+          "top": true
+        }
+      ],
+      "scribbleVi": "",
+      "noteVi": ""
     },
     {
       "n": 12,
       "done": true,
       "text": "A car ride 🚗",
-      "textVi": "Đi ô tô cùng nhau 🚗",
+      "textVi": "Đi du lịch đường dài bằng ôtô 🚗",
       "date": "8/2024",
       "scribble": "Bơ doesn't like car rides anyway, meh",
-      "scribbleVi": "Mà Bơ có thích đi ô tô đâu, chán lắm",
+      "scribbleVi": "Nhưng Bơ không thích đi ô tô,\nSay xe lắmmm",
       "photos": [
-        { "src": "12.jpg", "w": 900, "h": 506, "lat": 44.641256, "lng": -123.064739, "note": "6/2024" }
-      ]
+        {
+          "src": "12.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 44.641256,
+          "lng": -123.064739,
+          "note": "6/2024"
+        }
+      ],
+      "noteVi": ""
     },
     {
       "n": 13,
       "done": true,
       "text": "Have a picnic in a park",
-      "textVi": "Đi dã ngoại ở công viên",
+      "textVi": "Đi chơi ở công viên",
       "date": "",
       "scribble": "James Madison Park is the first park that I visited! More to come, people!",
-      "scribbleVi": "James Madison là công viên đầu tiên Bơ ghé thăm! Còn nhiều công viên nữa đang chờ nha mọi người!",
+      "scribbleVi": "James Madison là công viên đầu tiên Bơ ghé thăm!\nVà sau đó, còn rất nhiều công viên nữa ở Californiaaa",
       "photos": [
-        { "src": "13.jpg", "w": 900, "h": 506, "lat": 43.067289, "lng": -89.386939, "note": "8/2023" },
-        { "src": "13b.jpg", "w": 675, "h": 900 },
-        { "src": "13c.jpg", "w": 900, "h": 506, "lat": 38.977133, "lng": -119.951778, "note": "7/2024" }
-      ]
+        {
+          "src": "13.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 43.067289,
+          "lng": -89.386939,
+          "note": "8/2023"
+        },
+        {
+          "src": "13b.jpg",
+          "w": 675,
+          "h": 900
+        },
+        {
+          "src": "13c.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 38.977133,
+          "lng": -119.951778,
+          "note": "7/2024"
+        }
+      ],
+      "noteVi": ""
     },
     {
       "n": 14,
       "done": true,
       "text": "Travel to another state",
-      "textVi": "Du lịch sang bang khác",
+      "textVi": "Đi du lịch qua tiểu bang khác",
       "date": "5/2024",
       "photos": [
-        { "src": "14b.jpg", "w": 900, "h": 506, "lat": 38.275339, "lng": -109.372244, "note": "12/2025" }
-      ]
+        {
+          "src": "14b.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 38.275339,
+          "lng": -109.372244,
+          "note": "12/2025"
+        }
+      ],
+      "scribbleVi": "",
+      "noteVi": ""
     },
     {
       "n": 15,
@@ -179,19 +422,45 @@
       "textVi": "Đi biển 🌊",
       "date": "7/2024",
       "photos": [
-        { "src": "15.jpg", "w": 506, "h": 900, "lat": 20.992644, "lng": 105.947119, "note": "3/2022", "top": true },
-        { "src": "15b.jpg", "w": 506, "h": 900, "lat": 20.991694, "lng": 105.949328, "note": "3/2022" }
-      ]
+        {
+          "src": "15.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 20.992644,
+          "lng": 105.947119,
+          "note": "3/2022",
+          "top": true
+        },
+        {
+          "src": "15b.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 20.991694,
+          "lng": 105.949328,
+          "note": "3/2022"
+        }
+      ],
+      "scribbleVi": "Biển hồ nhân tạo\nvẫn được tính là biển mà đúng không ạ!!",
+      "noteVi": ""
     },
     {
       "n": 16,
       "done": true,
       "text": "Go on a hiking",
-      "textVi": "Đi bộ đường dài",
+      "textVi": "Đi leo núi",
       "date": "5/2024",
       "photos": [
-        { "src": "16.jpg", "w": 506, "h": 900, "lat": 39.798639, "lng": -105.776214, "note": "5/2024" }
-      ]
+        {
+          "src": "16.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 39.798639,
+          "lng": -105.776214,
+          "note": "5/2024"
+        }
+      ],
+      "scribbleVi": "Meh, Bơ thích bãi cỏ hơn",
+      "noteVi": ""
     },
     {
       "n": 17,
@@ -200,46 +469,102 @@
       "textVi": "Đón sinh nhật với bánh kem dành cho chó 🎂",
       "date": "5/2026",
       "photos": [
-        { "src": "17.jpg", "w": 506, "h": 900, "lat": 37.249111, "lng": -121.855328 }
+        {
+          "src": "17.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 37.249111,
+          "lng": -121.855328
+        }
       ]
     },
     {
       "n": 18,
       "done": true,
       "text": "Have photoshoot in nature",
-      "textVi": "Chụp ảnh giữa thiên nhiên",
+      "textVi": "Chụp ảnh với thiên nhiên",
       "date": "5/2024",
       "scribble": "Spring in the US is super pretty, people!",
       "scribbleVi": "Mùa xuân ở Mỹ đẹp lắm nha mọi người!",
       "photos": [
-        { "src": "18.jpg", "w": 900, "h": 506, "lat": 43.037467, "lng": -89.401633, "note": "4/2023" },
-        { "src": "18b.jpg", "w": 675, "h": 900, "note": "2/2022" },
-        { "src": "18c.jpg", "w": 506, "h": 900, "lat": 43.071661, "lng": -89.386075, "note": "8/2023" },
-        { "src": "18d.jpg", "w": 506, "h": 900, "lat": 43.036975, "lng": -89.401278, "note": "5/2023", "top": true },
-        { "src": "18e.jpg", "w": 506, "h": 900, "lat": 43.037064, "lng": -89.400572, "note": "5/2023" }
-      ]
+        {
+          "src": "18.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 43.037467,
+          "lng": -89.401633,
+          "note": "4/2023"
+        },
+        {
+          "src": "18b.jpg",
+          "w": 675,
+          "h": 900,
+          "note": "2/2022"
+        },
+        {
+          "src": "18c.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.071661,
+          "lng": -89.386075,
+          "note": "8/2023"
+        },
+        {
+          "src": "18d.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.036975,
+          "lng": -89.401278,
+          "note": "5/2023",
+          "top": true
+        },
+        {
+          "src": "18e.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.037064,
+          "lng": -89.400572,
+          "note": "5/2023"
+        }
+      ],
+      "noteVi": ""
     },
     {
       "n": 19,
       "done": true,
       "text": "Try McDonald chicken nugget",
-      "textVi": "Ăn thử gà viên McDonald's",
+      "textVi": "Ăn thử gà McDonald's",
       "date": "6/2021",
       "scribble": "Meh, Bo prefer boiled chicken",
-      "scribbleVi": "Thôi, Bơ thích gà luộc hơn",
+      "scribbleVi": "Thích ức gà luộc hơn nha!",
       "photos": [
-        { "src": "19.jpg", "w": 675, "h": 900, "note": "8/2021" }
-      ]
+        {
+          "src": "19.jpg",
+          "w": 675,
+          "h": 900,
+          "note": "8/2021"
+        }
+      ],
+      "noteVi": ""
     },
     {
       "n": 20,
       "done": true,
       "text": "Starbucks Puppuccino 🥛 → but i eat a lot of yogurt though :D",
-      "textVi": "Thử Puppuccino ở Starbucks 🥛 → mà Bơ ăn nhiều sữa chua lắm rồi :D",
+      "textVi": "Thử Puppuccino ở Starbucks 🥛 → Bơ thích ăn sữa chua hơn :D",
       "date": "7/2022",
       "photos": [
-        { "src": "20.jpg", "w": 506, "h": 900, "lat": 43.071206, "lng": -89.390761, "note": "5/2024" }
-      ]
+        {
+          "src": "20.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.071206,
+          "lng": -89.390761,
+          "note": "5/2024"
+        }
+      ],
+      "scribbleVi": "",
+      "noteVi": ""
     },
     {
       "n": 21,
@@ -250,7 +575,14 @@
       "scribble": "We went to Lake Tahoeee",
       "scribbleVi": "Hai chị em đã đi hồ Tahoeee",
       "photos": [
-        { "src": "21b.jpg", "w": 900, "h": 506, "lat": 38.977133, "lng": -119.951778, "note": "7/2024" }
+        {
+          "src": "21b.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 38.977133,
+          "lng": -119.951778,
+          "note": "7/2024"
+        }
       ]
     },
     {
@@ -260,46 +592,103 @@
       "textVi": "Truyền cảm hứng cho nghiên cứu của chị Thảo!",
       "date": "6/2025",
       "photos": [
-        { "src": "22.jpg", "w": 900, "h": 506, "lat": 37.331108, "lng": -121.893442 }
+        {
+          "src": "22.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 37.331108,
+          "lng": -121.893442
+        }
       ]
     },
     {
       "n": 23,
       "done": true,
       "text": "Get a pet-portrait painted or printing (NeurIPS paper)",
-      "textVi": "Có tranh chân dung của Bơ (bài báo NeurIPS)",
+      "textVi": "Tạo tranh chân dung cho Bơ và được in ở đâu đó",
       "date": "2/2025",
       "photos": [
-        { "src": "23b.jpg", "w": 900, "h": 900, "note": "NeurIPS 2023" },
-        { "src": "23c.jpg", "w": 900, "h": 900, "note": "CVPR 2024" },
-        { "src": "23d.jpg", "w": 900, "h": 900, "note": "NeurIPS 2024" },
-        { "src": "23e.jpg", "w": 900, "h": 900, "note": "CVPR 2025" },
-        { "src": "23f.jpg", "w": 900, "h": 900, "note": "ICCV 2025" },
-        { "src": "23g.jpg", "w": 900, "h": 900, "note": "CVPR 2026" },
-        { "src": "23h.jpg", "w": 900, "h": 900, "note": "2026" }
-      ]
+        {
+          "src": "23b.jpg",
+          "w": 900,
+          "h": 900,
+          "note": "NeurIPS 2023"
+        },
+        {
+          "src": "23c.jpg",
+          "w": 900,
+          "h": 900,
+          "note": "CVPR 2024"
+        },
+        {
+          "src": "23d.jpg",
+          "w": 900,
+          "h": 900,
+          "note": "NeurIPS 2024"
+        },
+        {
+          "src": "23e.jpg",
+          "w": 900,
+          "h": 900,
+          "note": "CVPR 2025"
+        },
+        {
+          "src": "23f.jpg",
+          "w": 900,
+          "h": 900,
+          "note": "ICCV 2025"
+        },
+        {
+          "src": "23g.jpg",
+          "w": 900,
+          "h": 900,
+          "note": "CVPR 2026"
+        },
+        {
+          "src": "23h.jpg",
+          "w": 900,
+          "h": 900,
+          "note": "2026"
+        }
+      ],
+      "scribbleVi": "",
+      "noteVi": ""
     },
     {
       "n": 24,
       "done": true,
       "text": "Stay in a dog-friendly hotel/ airbnb!",
-      "textVi": "Ở khách sạn/Airbnb cho phép mang theo chó!",
+      "textVi": "Ở khách sạn/Airbnb thân thiện với chó/ mèo",
       "date": "5/2024",
       "photos": [
-        { "src": "24.jpg", "w": 506, "h": 900, "lat": 41.135336, "lng": -100.75675, "note": "5/2024" }
-      ]
+        {
+          "src": "24.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 41.135336,
+          "lng": -100.75675,
+          "note": "5/2024"
+        }
+      ],
+      "scribbleVi": "Ở nhà vẫn hơn,\nthiệc đấy mọi người ạ!",
+      "noteVi": ""
     },
     {
       "n": 25,
       "done": true,
       "text": "Go to top-tier conference!",
-      "textVi": "Tham dự hội nghị khoa học hàng đầu!",
+      "textVi": "Tham dự hội nghị khoa học với chị Thảo",
       "date": "6/2025",
       "scribble": "Meh, boring already. Appeared in too many conferences alreadyyy",
-      "scribbleVi": "Chán rồi nha. Bơ xuất hiện ở nhiều hội nghị quá rồiii",
+      "scribbleVi": "Chán rồi nha.\nBơ xuất hiện ở nhiều hội nghị quá rồiii\nChallenge này không vui nữa rùi, haha",
       "photos": [
-        { "src": "25.jpg", "w": 506, "h": 900 }
-      ]
+        {
+          "src": "25.jpg",
+          "w": 506,
+          "h": 900
+        }
+      ],
+      "noteVi": ""
     },
     {
       "n": 26,
@@ -308,8 +697,20 @@
       "textVi": "Tập bơi (haha, trong bồn tắm nhà mình hả?)",
       "date": "9/2023",
       "photos": [
-        { "src": "26.jpg", "w": 506, "h": 900, "lat": 43.037064, "lng": -89.400717, "note": "11/2022" },
-        { "src": "26b.jpg", "w": 675, "h": 900, "note": "8/2022" }
+        {
+          "src": "26.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.037064,
+          "lng": -89.400717,
+          "note": "11/2022"
+        },
+        {
+          "src": "26b.jpg",
+          "w": 675,
+          "h": 900,
+          "note": "8/2022"
+        }
       ]
     },
     {
@@ -319,7 +720,13 @@
       "textVi": "Làm tranh dấu chân",
       "date": "12/2022",
       "photos": [
-        { "src": "27.jpg", "w": 506, "h": 900, "lat": 43.037106, "lng": -89.400422 }
+        {
+          "src": "27.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.037106,
+          "lng": -89.400422
+        }
       ]
     },
     {
@@ -329,53 +736,115 @@
       "textVi": "Ghé trạm cứu hộ động vật, tặng đồ chơi hoặc thức ăn",
       "date": "5/2026",
       "photos": [
-        { "src": "28c.jpg", "w": 506, "h": 900, "lat": 37.2941, "lng": -121.850544, "note": "5/2026" }
+        {
+          "src": "28c.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 37.2941,
+          "lng": -121.850544,
+          "note": "5/2026"
+        }
       ]
     },
     {
       "n": 29,
       "done": true,
       "text": "Have a BBQ and make dog-friendly food!",
-      "textVi": "Làm tiệc BBQ với món ăn dành cho chó!",
+      "textVi": "Làm BBQ và Bơ được tham gia",
       "date": "5/2023",
       "photos": [
-        { "src": "29.jpg", "w": 614, "h": 900 }
-      ]
+        {
+          "src": "29.jpg",
+          "w": 614,
+          "h": 900
+        }
+      ],
+      "scribbleVi": "",
+      "noteVi": ""
     },
     {
       "n": 30,
       "done": true,
       "text": "Win Glaucoma",
-      "textVi": "Chiến thắng bệnh tăng nhãn áp",
+      "textVi": "Chiến thắng glaucoma",
       "date": "3/2024",
       "scribble": "Yes, we did win!! Very proud of you little boy!",
-      "scribbleVi": "Đúng rồi, mình đã chiến thắng!! Chị tự hào về em lắm, chàng trai bé nhỏ!",
+      "scribbleVi": "Đúng vậy, Bơ đã chiến thắng glaucoma!!\nChị tự hào về em lắm ý :D",
       "photos": [
-        { "src": "30.jpg", "w": 506, "h": 900, "lat": 43.071275, "lng": -89.390681, "note": "9/2023" },
-        { "src": "30b.jpg", "w": 506, "h": 900, "lat": 43.071194, "lng": -89.390758, "note": "8/2023", "top": true },
-        { "src": "30c.jpg", "w": 506, "h": 900, "lat": 43.071203, "lng": -89.390794, "note": "9/2023" }
-      ]
+        {
+          "src": "30.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.071275,
+          "lng": -89.390681,
+          "note": "9/2023"
+        },
+        {
+          "src": "30b.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.071194,
+          "lng": -89.390758,
+          "note": "8/2023",
+          "top": true
+        },
+        {
+          "src": "30c.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.071203,
+          "lng": -89.390794,
+          "note": "9/2023"
+        }
+      ],
+      "noteVi": ""
     },
     {
       "n": 31,
       "done": true,
       "text": "Visit a pet-friendly shopping mall",
-      "textVi": "Ghé trung tâm thương mại cho phép mang theo thú cưng",
+      "textVi": "Ghé cửa hàng nào đó cho phép mang theo thú cưng",
       "photos": [
-        { "src": "31.jpg", "w": 825, "h": 900 }
-      ]
+        {
+          "src": "31.jpg",
+          "w": 825,
+          "h": 900
+        }
+      ],
+      "scribbleVi": "(thực ra cũng có đi Popeyes nha)",
+      "noteVi": ""
     },
     {
       "n": 32,
       "done": true,
       "text": "Take a holiday-themed photo together",
-      "textVi": "Chụp ảnh cùng nhau vào dịp lễ",
+      "textVi": "Chụp ảnh chủ đề lễ hội nào đó",
       "date": "12/2023",
       "photos": [
-        { "src": "32.jpg", "w": 506, "h": 900, "lat": 43.071217, "lng": -89.390761, "note": "12/2023", "top": true },
-        { "src": "32b.jpg", "w": 675, "h": 900, "note": "2/2022" },
-        { "src": "32c.jpg", "w": 675, "h": 900, "note": "2/2022" }
-      ]
+        {
+          "src": "32.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.071217,
+          "lng": -89.390761,
+          "note": "12/2023",
+          "top": true
+        },
+        {
+          "src": "32b.jpg",
+          "w": 675,
+          "h": 900,
+          "note": "2/2022"
+        },
+        {
+          "src": "32c.jpg",
+          "w": 675,
+          "h": 900,
+          "note": "2/2022"
+        }
+      ],
+      "scribbleVi": "",
+      "noteVi": ""
     },
     {
       "n": 33,
@@ -384,8 +853,14 @@
       "textVi": "Đến cửa hàng thú cưng và để Bơ tự chọn đồ chơi!",
       "date": "",
       "photos": [
-        { "src": "33.jpg", "w": 690, "h": 900 }
-      ]
+        {
+          "src": "33.jpg",
+          "w": 690,
+          "h": 900
+        }
+      ],
+      "scribbleVi": "Haha chị Thảo ăn gian nhé\nCửa hàng thú cưng thì tất nhiên là thân thiện với thú cưng rồi aaaa",
+      "noteVi": ""
     },
     {
       "n": 34,
@@ -396,18 +871,32 @@
       "scribbleVi": "Instagram của Bơ đây: https://www.instagram.com/boandmam/",
       "date": "8/2022",
       "photos": [
-        { "src": "34.jpg", "w": 900, "h": 506, "crop": "28% 50%", "lat": 43.037011, "lng": -89.400444 }
+        {
+          "src": "34.jpg",
+          "w": 900,
+          "h": 900,
+          "note": "Instagram · @boandmam"
+        }
       ]
     },
     {
       "n": 35,
       "done": true,
       "text": "Create a dog-library (431 W Mifflin)",
-      "textVi": "Làm một thư viện cho chó (431 W Mifflin)",
+      "textVi": "Làm hộp trao đổi đồ chơi với các bạn chó khác (431 W Mifflin)",
       "date": "3/2024",
       "photos": [
-        { "src": "35.jpg", "w": 506, "h": 900, "lat": 43.071339, "lng": -89.390942, "note": "3/2024" }
-      ]
+        {
+          "src": "35.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.071339,
+          "lng": -89.390942,
+          "note": "3/2024"
+        }
+      ],
+      "scribbleVi": "",
+      "noteVi": ""
     },
     {
       "n": 36,
@@ -423,10 +912,17 @@
       "textVi": "Ghé UW-Madison! Chụp ảnh với linh vật Badger!",
       "date": "9/2023",
       "scribble": "Meh, found out nothing interesting in university...",
-      "scribbleVi": "Chán ghê, trường đại học chẳng có gì thú vị cả...",
+      "scribbleVi": "Chán, trường đại học chẳng có gì thú vị cả...",
       "photos": [
-        { "src": "37.jpg", "w": 506, "h": 900, "lat": 43.074892, "lng": -89.386625 }
-      ]
+        {
+          "src": "37.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.074892,
+          "lng": -89.386625
+        }
+      ],
+      "noteVi": ""
     },
     {
       "n": 38,
@@ -435,7 +931,14 @@
       "textVi": "Ghé thăm các công ty công nghệ lớn ở Bay Area",
       "date": "7/2024",
       "photos": [
-        { "src": "38.jpg", "w": 900, "h": 506, "lat": 37.352467, "lng": -121.883303, "note": "6/2024" }
+        {
+          "src": "38.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 37.352467,
+          "lng": -121.883303,
+          "note": "6/2024"
+        }
       ]
     },
     {
@@ -444,18 +947,72 @@
       "text": "Sleep on a couch",
       "textVi": "Ngủ trên ghế sofa",
       "scribble": "We never ended up getting a couch... But Bo sleeps wherever he likes in the house, haha.",
-      "scribbleVi": "Cuối cùng nhà mình chẳng mua ghế sofa... Nhưng Bơ thích ngủ ở đâu trong nhà thì cứ ngủ ở đó thôi, haha.",
+      "scribbleVi": "Cuối cùng thì nhà cũng có sofa\nNhưng Bơ chẳng thích\nBơ thích ngủ trên giường và đệm của Bơ cơ",
       "date": "1/2025",
       "photos": [
-        { "src": "39.jpg", "w": 675, "h": 900, "note": "2/2022" },
-        { "src": "39b.jpg", "w": 506, "h": 900, "lat": 20.991989, "lng": 105.943678, "note": "2/2022", "top": true },
-        { "src": "39c.jpg", "w": 506, "h": 900, "lat": 43.071233, "lng": -89.390769, "note": "1/2024" },
-        { "src": "39d.jpg", "w": 900, "h": 506, "lat": 43.037075, "lng": -89.400578, "note": "11/2022" },
-        { "src": "39e.jpg", "w": 900, "h": 675, "note": "12/2021" },
-        { "src": "39f.jpg", "w": 900, "h": 506, "lat": 43.071206, "lng": -89.3908, "note": "12/2023" },
-        { "src": "39g.jpg", "w": 900, "h": 506, "lat": 43.071203, "lng": -89.390803, "note": "12/2023" },
-        { "src": "39h.jpg", "w": 900, "h": 506, "lat": 43.037072, "lng": -89.400567, "note": "12/2022" }
-      ]
+        {
+          "src": "39.jpg",
+          "w": 675,
+          "h": 900,
+          "note": "2/2022"
+        },
+        {
+          "src": "39b.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 20.991989,
+          "lng": 105.943678,
+          "note": "2/2022",
+          "top": true
+        },
+        {
+          "src": "39c.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.071233,
+          "lng": -89.390769,
+          "note": "1/2024"
+        },
+        {
+          "src": "39d.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 43.037075,
+          "lng": -89.400578,
+          "note": "11/2022"
+        },
+        {
+          "src": "39e.jpg",
+          "w": 900,
+          "h": 675,
+          "note": "12/2021"
+        },
+        {
+          "src": "39f.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 43.071206,
+          "lng": -89.3908,
+          "note": "12/2023"
+        },
+        {
+          "src": "39g.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 43.071203,
+          "lng": -89.390803,
+          "note": "12/2023"
+        },
+        {
+          "src": "39h.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 43.037072,
+          "lng": -89.400567,
+          "note": "12/2022"
+        }
+      ],
+      "noteVi": ""
     },
     {
       "n": 40,
@@ -464,26 +1021,81 @@
       "textVi": "Đi du lịch đường dài bằng ô tô",
       "date": "5/2024",
       "scribble": "Not once, not twice, but three times!!",
-      "scribbleVi": "Không phải một, không phải hai, mà là ba lần luôn!!",
+      "scribbleVi": "Không phải một, hay hai\nMà là là ba lần!! Ba lần roadtrip dài (WI <> CA)",
       "photos": [
-        { "src": "40.jpg", "w": 900, "h": 506, "lat": 38.275339, "lng": -109.372244, "note": "12/2025" },
-        { "src": "40b.jpg", "w": 900, "h": 506, "lat": 40.774656, "lng": -113.875867, "note": "9/2024", "top": true },
-        { "src": "40c.jpg", "w": 675, "h": 900 },
-        { "src": "40d.jpg", "w": 675, "h": 900 }
-      ]
+        {
+          "src": "40.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 38.275339,
+          "lng": -109.372244,
+          "note": "12/2025"
+        },
+        {
+          "src": "40b.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 40.774656,
+          "lng": -113.875867,
+          "note": "9/2024",
+          "top": true
+        },
+        {
+          "src": "40c.jpg",
+          "w": 675,
+          "h": 900
+        },
+        {
+          "src": "40d.jpg",
+          "w": 675,
+          "h": 900
+        }
+      ],
+      "noteVi": ""
     },
     {
       "n": 41,
       "done": true,
       "text": "Have a very cozy dog bed",
-      "textVi": "Có một chiếc giường thật ấm áp cho Bơ",
+      "textVi": "Có một chiếc giường thật ấm áp",
       "date": "10/2023",
       "photos": [
-        { "src": "41.jpg", "w": 900, "h": 506, "lat": 43.037033, "lng": -89.400539, "note": "12/2022" },
-        { "src": "41b.jpg", "w": 506, "h": 900, "lat": 43.071197, "lng": -89.390739, "note": "11/2023" },
-        { "src": "41c.jpg", "w": 506, "h": 900, "lat": 43.071194, "lng": -89.390717, "note": "11/2023" },
-        { "src": "41d.jpg", "w": 506, "h": 900, "lat": 43.071242, "lng": -89.390706, "note": "11/2025", "top": true }
-      ]
+        {
+          "src": "41.jpg",
+          "w": 900,
+          "h": 506,
+          "lat": 43.037033,
+          "lng": -89.400539,
+          "note": "12/2022"
+        },
+        {
+          "src": "41b.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.071197,
+          "lng": -89.390739,
+          "note": "11/2023"
+        },
+        {
+          "src": "41c.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.071194,
+          "lng": -89.390717,
+          "note": "11/2023"
+        },
+        {
+          "src": "41d.jpg",
+          "w": 506,
+          "h": 900,
+          "lat": 43.071242,
+          "lng": -89.390706,
+          "note": "11/2025",
+          "top": true
+        }
+      ],
+      "scribbleVi": "",
+      "noteVi": ""
     },
     {
       "n": 42,

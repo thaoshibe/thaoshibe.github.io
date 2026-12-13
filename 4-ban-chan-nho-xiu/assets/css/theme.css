@@ -934,7 +934,7 @@ body.board-page .post-foot { border-top: 0; text-shadow: 0 0 6px #fff, 0 0 12px 
 html[data-theme="dark"] body.board-page .post-foot { text-shadow: 0 0 8px rgba(0,0,0,.8); }
 
 /* A little photo diary, one square for each day together. */
-body.calendar-page .post { max-width: 638px; padding-top: 76px; }
+body.calendar-page .post { max-width: 638px; padding-top: 76px; z-index: 2; }
 .life-calendar { margin: 0 auto; }
 body.calendar-page .toc {
   background: none;
@@ -947,13 +947,14 @@ body.calendar-page .toc {
   padding: 0;
   right: auto;
   width: 170px;
+  z-index: 1;
 }
 @media (min-width: 1161px) {
   body.calendar-page .toc:not([hidden]) { display: block; }
   body.calendar-page .post { margin: 0 auto; width: calc(100% - 440px); }
 }
 .calendar-intro { margin: 12px auto 24px; text-align: center; }
-.calendar-range { color: var(--ink-2); font-size: var(--fs-sm); }
+.calendar-range { color: var(--ink-2); font-family: var(--hand); font-size: var(--fs-base); }
 /* Keep year anchors for the contents sidebar without repeating visible headings. */
 .post-content .calendar-year { clip-path: inset(50%); height: 1px; margin: 0; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
 .post-content .calendar-year, .post-content .calendar-current-month, .calendar-day { scroll-margin-top: 100px; }
@@ -1003,9 +1004,9 @@ body.calendar-page .toc {
 .calendar-note span { display: block; transform: rotate(-4deg); transform-origin: left center; white-space: pre-wrap; }
 .calendar-note-arrow { fill: none; height: 42px; left: -4px; overflow: visible; pointer-events: none; position: absolute; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; top: 0; width: 40px; }
 @media (min-width: 1161px) {
-  .post-content .calendar-note { padding-left: 0; pointer-events: auto; position: absolute; width: 170px; }
-  .calendar-note-editor { left: 0; pointer-events: auto; position: absolute; width: 100%; z-index: 5; }
+  .post-content .calendar-note { padding-left: 0; pointer-events: auto; position: absolute; width: 170px; z-index: 6; }
 }
+.calendar-note-editor { pointer-events: auto; position: relative; width: 100%; z-index: 5; }
 .calendar-notes-tools { font-family: var(--hand); margin: 0 0 24px; }
 .calendar-notes-tools button, .calendar-note-editor button { background: none; border: 0; color: var(--accent); cursor: pointer; font: inherit; padding: 4px 0; text-decoration: underline; }
 .calendar-notes-tools p { color: var(--ink-2); font-size: var(--fs-sm); margin: 8px 0 0; }
@@ -1018,6 +1019,15 @@ body.calendar-page .toc {
 .calendar-note-editor textarea { background: var(--post-fill); border: 1px solid var(--ink-2); border-radius: 4px; box-sizing: border-box; color: var(--ink); font: inherit; min-height: 120px; padding: 8px; resize: vertical; width: 100%; }
 .calendar-note-editor button { margin-right: 12px; }
 .calendar-note-editor [role="status"] { color: var(--ink-2); font-size: var(--fs-sm); margin: 8px 0; }
+.calendar-paste-preview { max-width: 240px; max-height: 240px; object-fit: contain; }
+.bucket-edit-item { background: var(--post-fill); border: 0; color: var(--accent); cursor: pointer; font: inherit; margin-top: 8px; padding: 4px 8px; position: relative; z-index: 6; }
+.bucket-editor-dialog { background: var(--paper); border: 1px solid var(--ink-2); border-radius: 12px; box-sizing: border-box; color: var(--ink); font-family: var(--hand); max-height: 85dvh; max-width: 560px; overflow-y: auto; padding: 24px; width: calc(100% - 32px); }
+.bucket-editor-dialog::backdrop { background: rgba(0,0,0,.6); }
+.bucket-editor-dialog h2 { font-size: var(--fs-lg); margin: 0 0 20px; }
+.bucket-editor-dialog label { display: block; margin-bottom: 16px; }
+.bucket-editor-dialog textarea { background: var(--post-fill); border: 1px solid var(--ink-2); border-radius: 4px; box-sizing: border-box; color: var(--ink); display: block; font: inherit; margin-top: 6px; padding: 8px; resize: vertical; width: 100%; }
+.bucket-editor-dialog button { background: none; border: 0; color: var(--accent); cursor: pointer; font: inherit; margin-right: 16px; padding: 4px 0; text-decoration: underline; }
+.bucket-editor-dialog [role="status"] { font-size: var(--fs-sm); }
 .calendar-weekdays, .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .calendar-weekdays {
   font-family: var(--hand);

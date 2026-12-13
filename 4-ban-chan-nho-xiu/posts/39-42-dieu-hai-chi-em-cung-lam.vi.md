@@ -2,12 +2,13 @@
 
 ---
 
-> Hồi năm 2024, chị đã viết trong một ghi chú:
+> Năm 2024, chị Thảo đặt bút viết:
 >
-> "— đến một lúc nào đó, chị nhận ra rằng chú chó của mình chính là nguồn động lực lớn nhất trong cuộc sống…"
+> "Bất giác một ngày, mình nhận ra, chú chó nhỏ bé này, chính là một trong những động lực sống lớn nhất mà mình có"
 >
-> Bây giờ vẫn vậy. Có lẽ còn hơn cả ngày trước. Chị thương Bơ nhiều lắm. Bơ à, cảm ơn em đã đến bên chị, cùng chị lớn lên, và cho chị thật nhiều lý do để tiếp tục bước về phía trước ❤️
->
-> Và rồi, một ngày nào đó... Mình sẽ gặp lại nhau, em nhé ;)
+> Hiện tại, khi chị Thảo gõ ra những dòng này, chị vẫn cảm thấy như vậy.\
+> Thương cậu Bơ rất nhiều.\
+> Bơ, cảm ơn Bơ đã đến bên chị Thảo, cùng chị đi học, cùng chị trưởng thành, ...\
+> và cho chị thật nhiều lý do để tiếp tục bước về phía trước ❤️
 >
 > — chị Thảo

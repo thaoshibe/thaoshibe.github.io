@@ -11,7 +11,7 @@
       today: 'hiện tại',
       empty: 'album vẫn đang chờ câu chuyện đầu tiên.',
       soon: 'sắp viết',
-      special: 'Đặc biệt:',
+      special: 'Số đặc biệt:',
       failed: 'Không mở được album — hãy thử lại một chút nha.'
     },
     en: {
@@ -132,11 +132,12 @@
 
   function renderPosts(posts, memories) {
     var language = currentLanguage();
-    // "special" posts (Bơ's footprints) skip the stamps and get one handwritten line under them
+    // Special posts are listed together below the stamps.
     var specials = posts.filter(function (post) { return post.special; }).map(function (post) {
-      return '<p class="special-line">' + text[language].special + ' <a href="./post.html?post=' +
-        encodeURIComponent(post.slug) + '">' + escapeHtml(post.special[language] || post.special.en) + '</a></p>';
+      return '<li><a href="./post.html?post=' +
+        encodeURIComponent(post.slug) + '">' + escapeHtml(post.special[language] || post.special.en) + '</a></li>';
     }).join('');
+    if (specials) specials = '<div class="special-line"><p>' + text[language].special + '</p><ul>' + specials + '</ul></div>';
     posts = posts.filter(function (post) { return !post.special; });
     var other = language === 'en' ? 'vi' : 'en';
     if (!posts.length) {

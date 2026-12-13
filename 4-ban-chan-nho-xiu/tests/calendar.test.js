@@ -151,7 +151,11 @@ test('handwritten notes choose clear positions instead of always using the right
     return {
       style: {}, attributes: {}, arrow,
       setAttribute(name, value) { this.attributes[name] = value; },
-      querySelector(selector) { return selector === 'time' ? { getAttribute() { return date; } } : arrow; },
+      querySelector(selector) {
+        if (selector === 'time') return { getAttribute() { return date; } };
+        if (selector === 'span') return { note: this };
+        return arrow;
+      },
       getBoundingClientRect() { return rect(bounds.left + (parseFloat(this.style.left) || 0), bounds.top + (parseFloat(this.style.top) || 0), 170, index ? 44 : 28); }
     };
   });
@@ -173,6 +177,7 @@ test('handwritten notes choose clear positions instead of always using the right
       return { getBoundingClientRect() { return days[selector.match(/"([^"]+)"/)[1]]; }, querySelector() { return null; } };
     },
     querySelectorAll(selector) {
+      if (selector.startsWith('.calendar-day.is-empty')) return [];
       return selector === '.calendar-photo' ? photos : photos.concat({
         classList: { contains() { return false; } },
         getBoundingClientRect() { return rect(850, 275, 150, 40); }
@@ -180,25 +185,43 @@ test('handwritten notes choose clear positions instead of always using the right
     }
   };
   const host = {
-    querySelectorAll() { return [month]; },
+    querySelectorAll(selector) { return selector === '.calendar-month' ? [month] : []; },
     querySelector() { return { getBoundingClientRect() { return rect(1230, 96, 170, 180); } }; }
   };
   const context = {
     window: { innerWidth: 1440 },
     document: {
       querySelector() { return { getBoundingClientRect() { return rect(30, 96, 170, 600); } }; },
-      createRange() { return { selectNodeContents() {}, getBoundingClientRect() { return rect(400, 250, 70, 30); } }; }
+      createRange() {
+        let selected;
+        return {
+          selectNodeContents(node) { selected = node; },
+          getBoundingClientRect() {
+            if (!selected.note) return rect(400, 250, 70, 30);
+            const bounds = selected.note.getBoundingClientRect();
+            const x = selected.note.style.textAlign === 'right' ? bounds.right - 60 : bounds.left;
+            return rect(x, bounds.top, 60, 24);
+          }
+        };
+      }
     }
   };
   vm.runInNewContext(script, context);
   context.window.positionLifeCalendarNotes(host);
   assert.equal(notes[0].attributes['data-position'], 'top');
-  assert.equal(notes[1].attributes['data-position'], 'bottom');
+  assert.equal(notes[1].attributes['data-position'], 'bottom-near');
+  assert.ok(parseFloat(notes[1].style.top) < bounds.height + 20);
   assert.ok(parseFloat(layout.style.minHeight) > bounds.height);
   for (const note of notes) {
     const position = note.getBoundingClientRect();
     assert.ok(position.left >= 212 && position.right <= 1218);
     assert.match(note.arrow.querySelector().d, /^M[\s\S]+Q[\s\S]+L/);
+    const start = note.arrow.querySelector().d.match(/^M([\d.-]+) ([\d.-]+)Q/).slice(1).map(Number);
+    const startX = position.left + parseFloat(note.arrow.style.left) + start[0];
+    const startY = position.top + parseFloat(note.arrow.style.top) + start[1];
+    const textX = note.style.textAlign === 'right' ? position.right - 60 : position.left;
+    assert.ok(startX >= textX - 4.01 && startX <= textX + 64.01);
+    assert.ok(startY >= position.top - 4.01 && startY <= position.top + 28.01);
     const end = note.arrow.querySelector().d.match(/Q([^M]+)/)[1].trim().split(/[ ,]+/).map(Number);
     const target = { x: position.left + parseFloat(note.arrow.style.left) + end[2], y: position.top + parseFloat(note.arrow.style.top) + end[3] };
     const day = days[Object.keys(days)[notes.indexOf(note)]];
@@ -208,6 +231,16 @@ test('handwritten notes choose clear positions instead of always using the right
       assert.ok(position.right <= image.left || position.left >= image.right || position.bottom <= image.top || position.top >= image.bottom);
     }
   }
+  notes[0].calendarPlacement.left = -275;
+  context.window.innerWidth = 1280;
+  context.window.positionLifeCalendarNotes(host);
+  assert.equal(notes[0].style.left, '-275px');
+  assert.ok(notes[0].getBoundingClientRect().left < 200);
+  assert.equal(notes[0].style.textAlign, 'right');
+  const retained = notes.map(note => ({ ...note.style }));
+  context.window.innerWidth = 1161;
+  context.window.positionLifeCalendarNotes(host);
+  assert.deepEqual(notes.map(note => ({ ...note.style })), retained);
   context.window.innerWidth = 390;
   context.window.positionLifeCalendarNotes(host);
   assert.ok(notes.every(note => note.attributes['data-position'] === 'below' && note.style.left === '' && note.style.top === ''));

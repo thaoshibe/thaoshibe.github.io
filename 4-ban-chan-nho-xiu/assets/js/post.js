@@ -363,8 +363,8 @@
 
   function bucketCardHtml(item, folder) {
     var text = escapeHtml(localizedField(item, 'text'));
-    var note = localizedField(item, 'note');
-    var scribble = localizedField(item, 'scribble');
+    var note = uiLanguage() === 'vi' && Object.prototype.hasOwnProperty.call(item, 'noteVi') ? item.noteVi : localizedField(item, 'note');
+    var scribble = uiLanguage() === 'vi' && Object.prototype.hasOwnProperty.call(item, 'scribbleVi') ? item.scribbleVi : localizedField(item, 'scribble');
     var photos = item.photos || [];
     var pile = isBoard && photos.length > 1;
     // In a pile, a photo marked "top": true lies on top (else the widest one); the rest follow in list order.
@@ -417,6 +417,42 @@
             var text = escapeHtml(localizedField(item, 'text'));
             return '<li value="' + item.n + '">' + (item.done ? '<s>' + text + '</s>' : text) + '</li>';
           }).join('') + '</ol>';
+        if (window.setupBucketEditor) {
+          window.setupBucketEditor(bucket, data, uiLanguage(), function (item) {
+            var index = data.items.findIndex(function (entry) { return entry.n === item.n; });
+            data.items[index] = item;
+            var card = bucket.querySelectorAll('.bucket-card')[index];
+            card.querySelector('.bucket-text').textContent = item.textVi;
+            card.querySelectorAll('img').forEach(function (image) { image.alt = item.textVi; });
+            var note = card.querySelector('.bucket-note');
+            var noteText = Object.prototype.hasOwnProperty.call(item, 'noteVi') ? item.noteVi : item.note;
+            var scribbleText = Object.prototype.hasOwnProperty.call(item, 'scribbleVi') ? item.scribbleVi : item.scribble;
+            if (!note && noteText) {
+              note = document.createElement('p');
+              note.className = 'bucket-note';
+              card.appendChild(note);
+            }
+            if (note) {
+              if (noteText) note.innerHTML = noteHtml(noteText);
+              else note.remove();
+            }
+            var scribble = card.querySelector('.bucket-scribble');
+            if (!scribble && scribbleText) {
+              scribble = document.createElement('span');
+              scribble.className = 'bucket-scribble';
+              card.appendChild(scribble);
+            }
+            if (scribble) {
+              if (scribbleText) scribble.innerHTML = noteHtml(scribbleText) +
+                '<svg viewBox="0 0 60 42" aria-hidden="true"><path d="M46 4C44 22 30 32 10 36M10 36l8-7M10 36l10 2"/></svg>';
+              else scribble.remove();
+            }
+            var listItem = bucket.querySelector('.bucket-list').children[index];
+            var editButton = listItem.querySelector('.bucket-edit-item');
+            listItem.innerHTML = item.done ? '<s>' + escapeHtml(item.textVi) + '</s>' : escapeHtml(item.textVi);
+            if (editButton) listItem.appendChild(editButton);
+          });
+        }
       });
     }));
   }

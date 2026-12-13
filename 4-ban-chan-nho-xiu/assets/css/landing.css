@@ -295,7 +295,7 @@ html[data-theme="dark"] .scribble { text-shadow: 0 0 8px rgba(0,0,0,.8); }
 .postcard-row .scribble { bottom: -74px; right: 186px; top: auto; transform: rotate(-3deg); }
 .postcard-row .scribble svg { display: inline-block; margin: 0 0 -14px 4px; vertical-align: middle; }
 
-/* one-line links under the stamps for "special" posts (Bơ's footprints map) */
+/* A handwritten list of special posts below the stamps. */
 .special-line {
   color: var(--ink-2);
   flex-basis: 100%;
@@ -307,6 +307,9 @@ html[data-theme="dark"] .scribble { text-shadow: 0 0 8px rgba(0,0,0,.8); }
   text-shadow: 0 0 8px rgba(255,255,255,.9);
 }
 .special-line a { color: var(--ink); text-underline-offset: 3px; }
+.special-line p { margin: 0 0 8px; }
+.special-line ul { display: inline-block; margin: 0; padding-left: 1.25em; text-align: left; }
+.special-line li + li { margin-top: 8px; }
 html[data-theme="dark"] .special-line { text-shadow: 0 0 8px rgba(0,0,0,.8); }
 
 /* stories still being written: smaller, quieter stamps */
