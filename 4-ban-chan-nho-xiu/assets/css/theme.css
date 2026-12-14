@@ -260,7 +260,7 @@ body.board-page .post-emoji { display: none; }
 .post-content > *:first-child { margin-top: 0; }
 .post-content p { margin: 1.05em 0; }
 .post-content h1, .post-content h2, .post-content h3, .post-content h4 {
-  font-family: var(--sans);
+  font-family: var(--hand);
   color: var(--ink);
   font-weight: 600;
   line-height: 1.25;
@@ -393,6 +393,82 @@ html[data-theme="dark"] .post-content .polaroid-note { color: #ece7de; }
 }
 .post-content p > img { border-radius: 10px; }
 
+.post-content .story-sided {
+  --story-photo-width: 200px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 220px;
+  align-items: start;
+  gap: 32px;
+  margin-left: -252px;
+  width: calc(100% + 504px);
+}
+.story-sided-text { grid-column: 2; grid-row: 1; min-width: 0; }
+.story-sided-left { grid-column: 1; grid-row: 1; }
+.story-sided-right { grid-column: 3; grid-row: 1; }
+.story-sided-photos { container-type: inline-size; display: grid; align-items: start; justify-items: center; gap: 32px; min-width: 0; }
+.post-content .story-sided figure.story-image {
+  float: none;
+  margin: 0;
+  max-width: none;
+  padding: 10px;
+  width: max-content;
+}
+.post-content .story-sided figure.story-image img {
+  height: auto;
+  max-height: none;
+  max-width: none;
+  object-fit: contain;
+  width: var(--story-photo-width);
+}
+.post-content figure.story-image.story-image-centered {
+  float: none;
+  margin: 2.15em auto;
+  max-width: 100%;
+  padding: 10px;
+  width: min(440px, 100%);
+}
+.post-content figure.story-image-centered img {
+  height: auto;
+  max-height: none;
+  max-width: 100%;
+  width: 100%;
+}
+.story-sided-text > p:first-child { margin-top: 0; }
+.reading-page:has(.story-sided) .toc { width: min(260px, calc(50vw - 633px)); }
+.reading-page:has(.story-sided) .toc,
+.reading-page.travel-page .toc {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  box-shadow: none;
+}
+@media (max-width: 1599px) {
+  .reading-page:has(.story-sided) .toc { display: none; }
+}
+@media (max-width: 1439px) {
+  .post-content .story-sided {
+    --story-photo-width: 140px;
+    grid-template-columns: 160px minmax(0, 1fr) 160px;
+    margin-left: -180px;
+    width: calc(100% + 360px);
+    gap: 20px;
+  }
+}
+@media (max-width: 1099px) {
+  .post-content .story-sided { display: flex; flex-direction: column; margin-left: 0; width: 100%; }
+  .story-sided-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .post-content .story-sided figure.story-image img {
+    width: min(200px, calc(50cqw - 36px));
+  }
+}
+@media (max-width: 640px) {
+  .story-sided-photos { grid-template-columns: 1fr; }
+  .post-content .story-sided figure.story-image img {
+    width: min(200px, calc(100cqw - 20px));
+  }
+}
+
 /* callouts (Notion callouts became blockquotes) */
 .post-content blockquote {
   background: var(--photo-frame);
@@ -434,20 +510,24 @@ html[data-theme="dark"] .post-content .polaroid-note { color: #ece7de; }
 
 /* Day/Night control borrowed from life-of-thao. */
 .theme-toggle { visibility: hidden; position: absolute; }
-.theme-switch {
+.site-controls {
   position: fixed;
   z-index: 80;
   top: 16px;
+  left: 18px;
   right: 18px;
-  max-width: calc(100% - 36px);
+  align-items: flex-start;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
   color: var(--ink-4);
   font-family: var(--sans);
   font-size: var(--fs-xs);
-  text-align: right;
 }
-.language-switch { display: inline-block; white-space: nowrap; }
+.theme-switch { text-align: left; white-space: nowrap; }
+.language-switch { display: inline-block; text-align: right; white-space: nowrap; }
 .theme-switch-label { margin-right: 3px; }
-.theme-switch button {
+.site-controls button {
   padding: 0;
   border: 0;
   color: var(--ink-4);
@@ -457,8 +537,8 @@ html[data-theme="dark"] .post-content .polaroid-note { color: #ece7de; }
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.theme-switch button:hover { color: var(--ink); }
-.theme-switch button[aria-pressed="true"] { color: var(--ink); font-weight: 600; text-decoration: none; cursor: default; }
+.site-controls button:hover { color: var(--ink); }
+.site-controls button[aria-pressed="true"] { color: var(--ink); font-weight: 600; text-decoration: none; cursor: default; }
 
 html[data-theme="dark"] .post-content th,
 html[data-theme="dark"] .post-content code { background: rgba(255,255,255,.07); }
@@ -506,7 +586,8 @@ html[data-theme="dark"] .post-content code { background: rgba(255,255,255,.07); 
   }
   .post-content .story-gallery { gap: 20px; }
   .feat-title { font-size: var(--fs-lg); }
-  .theme-switch { top: 12px; right: 12px; }
+  .site-controls { top: 12px; left: 12px; right: 12px; }
+  .site-controls .theme-switch-label { display: block; margin: 0 0 2px; }
 }
 
 /* ── Tạm biệt Bơ: medical-record boxes and small text styles ── */

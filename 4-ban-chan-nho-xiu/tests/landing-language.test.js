@@ -65,15 +65,14 @@ test('missing titles fall back to the other language', async () => {
   assert.match(html, /lang="vi"><a class="card-link" href="\.\/post\.html\?post=story">Vietnamese/);
 });
 
-test('unpublished stories stay non-clickable', async () => {
+test('unpublished stories form a localized, non-clickable draft list', async () => {
   const html = (await loadLanding([{
     slug: 'story', status: 'soon', title: 'Vietnamese',
     translations: { en: { title: 'English' } }
   }], {}, 'en'))['post-list'].innerHTML;
-  assert.match(html, /post-row soon/);
-  assert.match(html, /coming soon/);
-  assert.match(html, /English/);
-  assert.doesNotMatch(html, /<a |Vietnamese|sắp viết/);
+  assert.match(html, /<strong>Drafts:<\/strong>/);
+  assert.match(html, /<ul><li lang="en">English<\/li><\/ul>/);
+  assert.doesNotMatch(html, /<a |class="stamp"|Vietnamese|sắp viết/);
 });
 
 test('separate translations use language URLs and escape text', async () => {
@@ -110,16 +109,56 @@ test('top-row stories are ordered by date, oldest first, pinned drafts included'
   assert.ok(deck < html.indexOf('Later story'));
 });
 
-test('life-of-bo appears alongside the map as a localized special-page link', async () => {
+test('the map and farewell are supplements while the photo calendar is a clickable draft', async () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../posts.json'), 'utf8'));
   for (const language of ['vi', 'en']) {
     const result = await loadLanding(manifest.posts, manifest.site, language);
     const html = result['post-list'].innerHTML;
     assert.match(html, /href="\.\/post\.html\?post=life-of-bo"/);
-    assert.match(html, language === 'en' ? /1815 days of Bơ/ : /1815 ngày của Bơ/);
+    assert.match(html, language === 'en' ? /1815 days of Bơ 📸/ : /1815 ngày của Bơ 📸/);
+    assert.match(html, language === 'en' ? /Bơ&#39;s footprints map 🌍/ : /Bản đồ dấu chân của Bơ 🌍/);
+    assert.doesNotMatch(html, /chị Thảo sẽ hoàn thành/);
     assert.match(html, /href="\.\/post\.html\?post=dau-chan-cua-bo"/);
     const special = html.match(/<div class="special-line">([\s\S]*?)<\/div>/)[1];
-    assert.match(special, language === 'vi' ? /^<p>Số đặc biệt:<\/p><ul>/ : /^<p>Special:<\/p><ul>/);
+    assert.match(special, language === 'vi' ? /^<p><strong>Phụ san:<\/strong><\/p><ul>/ : /^<p><strong>Supplement:<\/strong><\/p><ul>/);
     assert.equal((special.match(/<li>/g) || []).length, 2);
+    assert.match(special, language === 'en'
+      ? /href="\.\/post\.html\?post=tam-biet-bo">Goodbye, Bơ 🧡<\/a>/
+      : /href="\.\/post\.html\?post=tam-biet-bo">Tạm biệt Bơ \(Viết lại nỗi đau chia xa\) 🧡<\/a>/);
+    assert.doesNotMatch(special, /1815/);
+    const drafts = html.match(/<div class="soon-deck">([\s\S]*?)<\/div>/)[1];
+    assert.match(drafts, language === 'en' ? /1815 days of Bơ 📸/ : /1815 ngày của Bơ 📸/);
+    assert.match(drafts, /<a href="\.\/post\.html\?post=life-of-bo">/);
+    assert.doesNotMatch(drafts, /tam-biet-bo/);
+    assert.doesNotMatch(html, /cho-den-khi-minh-gap-lai|Cho đến khi mình gặp lại|Until we meet again/);
   }
+});
+
+test('clickable drafts escape titles and use the selected translation URL', async () => {
+  const html = (await loadLanding([{
+    slug: 'draft', status: 'soon', draftLink: true, title: '<Bản nháp>',
+    translations: { en: { title: '<Draft>' } }
+  }], {}, 'en'))['post-list'].innerHTML;
+  assert.match(html, /<li lang="en"><a href="http:\/\/127\.0\.0\.1:8000\/post\.html\?post=draft&amp;lang=en">&lt;Draft&gt;<\/a><\/li>/);
+  assert.doesNotMatch(html, /class="stamp"|<Draft>|Bản nháp/);
+});
+
+test('Bơ’s lessons no longer appear as an upcoming post card', async () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../posts.json'), 'utf8'));
+  for (const language of ['vi', 'en']) {
+    const result = await loadLanding(manifest.posts, manifest.site, language);
+    assert.doesNotMatch(result['post-list'].innerHTML, /Bơ dạy chị Thảo|What my dog taught me|bo-day-chi-thao/);
+    assert.match(result['post-list'].innerHTML, /class="soon-deck"/);
+  }
+});
+
+test('draft lists follow the special links with matching heading markup', async () => {
+  const html = (await loadLanding([
+    { slug: 'map', status: 'live', special: { vi: 'Bản đồ', en: 'Map' } },
+    { slug: 'draft', status: 'soon', title: '<Bản nháp>' }
+  ]))['post-list'].innerHTML;
+  assert.match(html, /<strong>Phụ san:<\/strong>/);
+  assert.match(html, /<\/ul><\/div><div class="soon-deck"><p><strong>Bản thảo:<\/strong><\/p><ul>/);
+  assert.match(html, /<li lang="vi">&lt;Bản nháp&gt;<\/li>/);
+  assert.doesNotMatch(html, /<img |class="stamp"|post=draft/);
 });

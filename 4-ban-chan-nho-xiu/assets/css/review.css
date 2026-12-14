@@ -1,0 +1,104 @@
+body.board-page.review-page .post,
+body.board-page.review-page:has(.bucket) .post { margin: 0 auto; max-width: 1000px; }
+body.review-page .post-title { font-size: clamp(30px, 3.2vw, 42px); }
+body.review-page .post-content { font-family: var(--hand); }
+body.review-page .post-section { margin: 32px 0; padding-top: 0; }
+body.review-page .post-section:first-child { margin-top: 12px; text-align: center; }
+body.review-page .post-content h2 { font-family: var(--hand); font-size: var(--fs-xl); font-weight: 400; margin: 0 0 24px; text-align: center; }
+body.review-page .post-content h3 { font-family: var(--hand); font-weight: 400; text-align: center; }
+.post-content .review-bucket { container-type: inline-size; margin: 28px 0 48px; }
+body.board-page .review-bucket .bucket-switch { margin: 10px 0 36px; }
+body.board-page .review-bucket .bucket-grid {
+  align-items: start;
+  gap: 56px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.review-entry {
+  align-items: center;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+  min-width: 0;
+}
+body.board-page .review-entry .bucket-card { grid-column: 2; grid-row: 1; min-width: 234px; width: max-content; }
+body.board-page .review-entry:nth-child(3n+2) .bucket-card::before { background: rgba(178,206,222,.78); transform: translateX(-50%) rotate(2deg); }
+body.board-page .review-entry:nth-child(3n) .bucket-card::before { background: rgba(178,214,168,.78); transform: translateX(-50%) rotate(-1deg); }
+body.board-page .review-entry .bucket-photos { align-items: center; flex-wrap: nowrap; gap: 8px; min-height: calc(var(--photo-h) + 20px); }
+body.board-page .review-bucket[data-section="toys"] .bucket-card { min-width: 0; width: min(480px, 52cqi); }
+body.board-page .review-bucket[data-section="toys"] .review-entry .bucket-photos { display: block; min-height: 0; }
+body.board-page .review-bucket[data-section="toys"] .polaroid { width: 100%; }
+body.board-page .review-bucket[data-section="toys"] .review-entry .polaroid img {
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  width: 100%;
+}
+body.board-page .review-entry .bucket-caption { margin-block: 0; }
+body.board-page .review-entry .bucket-card .bucket-text { text-decoration: none; }
+.review-rating {
+  background: linear-gradient(176deg, transparent 12%, #ffe66d 12%, #ffe66d 88%, transparent 88%);
+  border-radius: 2px;
+  color: #2b2724;
+  padding: 0 .18em;
+  white-space: nowrap;
+}
+.review-date { color: var(--ink-3); display: block; font-family: var(--hand); font-size: var(--fs-sm); margin-top: 4px; }
+.review-side-note {
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 0;
+  max-width: 280px;
+  overflow-wrap: anywhere;
+  text-align: left;
+  text-shadow: 0 0 6px #fff, 0 0 12px rgba(255,255,255,.9);
+}
+.review-note-left { grid-column: 1; grid-row: 1; justify-self: end; text-align: right; }
+.review-note-right { grid-column: 3; grid-row: 1; justify-self: start; }
+.post-content .review-side-note p { margin: 0 0 .5em; }
+.post-content .review-continuation { margin: 40px auto 24px; text-align: center; }
+.review-side-note svg { display: block; fill: none; height: 34px; margin-top: 8px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; width: 48px; }
+.review-note-left svg { margin-left: auto; transform: scaleX(-1); }
+html[data-theme="dark"] .review-side-note { text-shadow: 0 0 8px rgba(0,0,0,.8); }
+.review-editor-tools { font-family: var(--hand); margin: 8px auto 20px; text-align: center; }
+.review-editor-tools button { background: none; border: 0; color: var(--accent); cursor: pointer; font: inherit; padding: 0; text-decoration: underline; }
+.review-editor-tools p { font-size: var(--fs-sm); margin: 6px 0 0; }
+.review-editor-dialog { margin: auto; max-width: min(900px, calc(100vw - 32px)); }
+.review-editor-dialog .review-markdown { font-family: monospace; min-height: 50vh; }
+.review-photo-editor { border: 1px solid var(--border-2); margin: 16px 0; padding: 12px; }
+.review-photo-editor img { display: block; height: 180px; margin: 8px auto; object-fit: cover; width: 180px; }
+.review-photo-editor input[type="range"] { width: 100%; }
+.review-photo-editor input[type="radio"] { margin-right: 8px; }
+@media (min-width: 1161px) {
+  body.board-page.review-page .toc {
+    background: none;
+    backdrop-filter: none;
+    border: 0;
+    box-shadow: none;
+    display: block;
+    font-family: var(--hand);
+    padding: 0;
+    width: 170px;
+    -webkit-backdrop-filter: none;
+  }
+  body.board-page.review-page .post { width: calc(100% - 440px); }
+  /* Leave room for Mắm's fixed caption below the contents rail. */
+  body.review-page:has(.pet-mam) .toc-scroll { max-height: max(60px, calc(100dvh - 540px)); }
+}
+@container (max-width: 800px) {
+  .review-entry { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  body.board-page .review-entry .bucket-card { grid-column: 1; grid-row: 1; }
+  .review-side-note { justify-self: center; max-width: 320px; text-align: left; }
+  .review-note-left { grid-column: 1; grid-row: 2; }
+  .review-note-right { grid-column: 1; grid-row: 3; }
+  .review-side-note svg { display: none; }
+  body.board-page .review-bucket[data-section="toys"] .bucket-card { width: min(100%, 480px); }
+}
+@container (max-width: 620px) {
+  body.board-page .review-bucket .bucket-grid { --photo-h: clamp(100px, calc((100cqi - 36px) / 2), 170px); }
+  body.board-page .review-entry .bucket-photos { display: grid; grid-template-columns: repeat(2, var(--photo-h)); }
+  body.board-page .review-entry .bucket-photos:has(.polaroid:only-child) { grid-template-columns: var(--photo-h); }
+  body.board-page .review-entry .polaroid:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; }
+}

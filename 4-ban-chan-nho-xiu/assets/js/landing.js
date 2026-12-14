@@ -10,16 +10,16 @@
       loading: 'đang tải…',
       today: 'hiện tại',
       empty: 'album vẫn đang chờ câu chuyện đầu tiên.',
-      soon: 'sắp viết',
-      special: 'Số đặc biệt:',
+      drafts: 'Bản thảo:',
+      special: 'Phụ san:',
       failed: 'Không mở được album — hãy thử lại một chút nha.'
     },
     en: {
       loading: 'loading…',
       today: 'today',
       empty: 'The album is waiting for its first story.',
-      soon: 'coming soon',
-      special: 'Special:',
+      drafts: 'Drafts:',
+      special: 'Supplement:',
       failed: 'The album could not load — please try again.'
     }
   };
@@ -133,12 +133,14 @@
   function renderPosts(posts, memories) {
     var language = currentLanguage();
     // Special posts are listed together below the stamps.
-    var specials = posts.filter(function (post) { return post.special; }).map(function (post) {
+    var specials = posts.filter(function (post) { return post.special && post.status === 'live'; }).map(function (post) {
+      var note = language === 'vi' ? post.special.noteVi : post.special.noteEn;
       return '<li><a href="./post.html?post=' +
-        encodeURIComponent(post.slug) + '">' + escapeHtml(post.special[language] || post.special.en) + '</a></li>';
+        encodeURIComponent(post.slug) + '">' + escapeHtml(post.special[language] || post.special.en) +
+        (note ? '<br>' + escapeHtml(note) : '') + '</a></li>';
     }).join('');
-    if (specials) specials = '<div class="special-line"><p>' + text[language].special + '</p><ul>' + specials + '</ul></div>';
-    posts = posts.filter(function (post) { return !post.special; });
+    if (specials) specials = '<div class="special-line"><p><strong>' + text[language].special + '</strong></p><ul>' + specials + '</ul></div>';
+    posts = posts.filter(function (post) { return !post.special || post.status !== 'live'; });
     var other = language === 'en' ? 'vi' : 'en';
     if (!posts.length) {
       list.innerHTML = '<p class="post-status">' + text[language].empty + '</p>';
@@ -160,6 +162,17 @@
       // Open the chosen language's version when it exists, else the original.
       var readLanguage = language === original || translations[language] ? language : original;
       var titleHtml = escapeHtml(titleIn[titleLanguage] || '');
+      if (soon && !post.pinned) {
+        var draftLabel = post.special && (post.special[language] || post.special.en);
+        if (draftLabel) {
+          titleHtml = escapeHtml(draftLabel);
+          titleLanguage = post.special[language] ? language : 'en';
+        }
+        if (post.draftLink && titleHtml) {
+          titleHtml = '<a href="' + escapeHtml(postUrl(post, readLanguage)) + '">' + titleHtml + '</a>';
+        }
+        return '<li lang="' + titleLanguage + '">' + titleHtml + '</li>';
+      }
       if (!soon && titleHtml) {
         titleHtml = '<a class="card-link" href="' + escapeHtml(postUrl(post, readLanguage)) + '">' + titleHtml + '</a>';
       }
@@ -224,9 +237,11 @@
       .sort(byDate)
       .map(function (index) { return rows[index]; });
     var upcoming = rows.filter(function (row, index) { return isSoon(posts[index]); });
-    list.innerHTML = published.join('') + specials + (upcoming.length ?
-      '<div class="soon-deck"><div class="soon-deck-label">' + text[language].soon + '</div>' +
-      upcoming.join('') + '</div>' : '');
+    var drafts = upcoming.length ?
+      '<div class="soon-deck"><p><strong>' + text[language].drafts + '</strong></p><ul>' +
+      upcoming.join('') + '</ul></div>' : '';
+    list.innerHTML = published.join('') + (specials || drafts ?
+      '<div class="post-extras">' + specials + drafts + '</div>' : '');
   }
 
   var loaded;

@@ -40,6 +40,35 @@
     <section class="post-list" id="post-list" aria-label="Những câu chuyện về Bơ / Stories about Bơ">
       <p class="post-status">đang tải… / loading…</p>
     </section>
+    <section class="guestbook" aria-labelledby="guestbook-title">
+      <h2 id="guestbook-title"><label for="guestbook-message">
+        <span class="pet-lang" lang="vi">Để lại một lời nhắn 💌</span>
+        <span class="pet-lang" lang="en">Leave a little note 💌</span>
+      </label></h2>
+      <ul class="guestbook-attachments" id="guestbook-attachments" hidden></ul>
+      <form id="guestbook-form" data-script-url="https://script.google.com/macros/s/AKfycbxQkzsvnObqGhFrSdBr_h4nXyR40Wa3WZ4MGp-DeG9TWG5MVcpZi_qrRGaXEF2_72cR/exec" action="https://docs.google.com/forms/d/e/1FAIpQLSf-ocSf9tWeFR6Nwt-lW3OF4dDEm6IfySqKOOLrCsuRDjwhTQ/formResponse" method="post" target="_blank" rel="noopener">
+        <button id="guestbook-attach" type="button" title="Tối đa 3 ảnh" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 13 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l9-9a2 2 0 0 1 7 7l-9 9"/></svg>
+          <span class="pet-lang" lang="vi">Đính kèm ảnh</span>
+          <span class="pet-lang" lang="en">Attach photos</span>
+        </button>
+        <input id="guestbook-files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        <textarea id="guestbook-message" name="entry.36416623" rows="1" required aria-describedby="guestbook-privacy"></textarea>
+        <input type="hidden" name="fvv" value="1">
+        <input type="hidden" name="pageHistory" value="0">
+        <button type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg>
+          <span class="pet-lang" lang="vi">Gửi lời nhắn</span>
+          <span class="pet-lang" lang="en">Send message</span>
+        </button>
+      </form>
+      <p class="guestbook-privacy" id="guestbook-privacy">
+        <span class="pet-lang" lang="vi">Lời nhắn là ẩn danh và có thể được chia sẻ tại đây.</span>
+        <span class="pet-lang" lang="en">Messages are anonymous and may be shared here.</span>
+      </p>
+      <p class="guestbook-status" id="guestbook-status" role="status" aria-live="polite"></p>
+      <ul class="guestbook-notes" id="guestbook-notes" hidden></ul>
+    </section>
   </main>
 
   <!-- Calendar (cube timeline) temporarily hidden; uncomment to bring it back.
@@ -51,12 +80,27 @@
   <!-- Mắm (left) and Bơ (right) sit on the hills at the page edges (hidden on narrow screens). -->
   <aside class="pet-intros" data-pets="mam bo" aria-label="Bơ và Mắm / Meet Bơ and Mắm"></aside>
 
-  <p class="pet-together">
-    <span class="pet-lang" lang="vi">🥑 Bơ và Mắm đi học cùng chị Thảo @thaoshibe (🇺🇸 08/08/22)</span>
-    <span class="pet-lang" lang="en">🥑 Bơ and Mắm came along when Thảo @thaoshibe went to study (🇺🇸 08/08/22)</span>
-  </p>
+  <aside class="mam-coffee">
+    <p>
+      <a href="https://buymeacoffee.com/thaoshibe" target="_blank" rel="noopener">
+        <span class="pet-lang" lang="vi">Mời chị Thảo<br>một ly cà phê ☕</span>
+        <span class="pet-lang" lang="en">Buy chị Thảo<br>a coffee ☕</span>
+        <img src="./assets/img/bmc-qr.png" width="700" height="700" alt="QR: Buy Me a Coffee">
+      </a>
+      <svg viewBox="0 0 60 42" aria-hidden="true"><path d="M56 8C38 6 32 30 6 28M6 28l9-5M6 28l8 6"/></svg>
+    </p>
+  </aside>
+
+  <aside class="bo-lessons">
+    <p>
+      <span class="pet-lang" lang="vi">Bơ dạy chị Thảo<br>kiên trì,<br>sống có kỷ luật,<br>và<br>biết trân quý phút giây hiện tại</span>
+      <span class="pet-lang" lang="en">Bơ taught Thảo<br>perseverance,<br>discipline,<br>and to cherish the present moment</span>
+      <svg viewBox="0 0 60 42" aria-hidden="true"><path d="M4 8C22 6 28 30 54 28M54 28l-9-5M54 28l-8 6"/></svg>
+    </p>
+  </aside>
 
   <footer class="foot" id="footer"></footer>
   <script src="./assets/js/landing.js"></script>
+  <script src="./assets/js/guestbook.js"></script>
 </body>
 </html>

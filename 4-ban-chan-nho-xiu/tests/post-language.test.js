@@ -46,6 +46,7 @@ async function loadPost(meta, query = '', missingFile = false, buckets = [], dat
     document,
     location,
     URL, URLSearchParams,
+    requestAnimationFrame(callback) { callback(); },
     window: {
       addEventListener(name, listener) { events[name] = listener; },
       renderLifeCalendar(host, data, language) { host.rendered = { data, language }; },
@@ -192,10 +193,142 @@ test('clearing Vietnamese item notes does not restore the English notes on reloa
   assert.doesNotMatch(bucket.innerHTML, /English note|English scribble|class="bucket-scribble"|class="bucket-note"/);
 });
 
+test('mixed review displays all product photos together with highlighted inline ratings', async () => {
+  const bucket = {
+    attributes: { 'data-src': './review-lon-xon-ve-viec-nuoi-cho-meo/products.json', 'data-section': 'beds' },
+    isConnected: false,
+    addEventListener() {},
+    getAttribute(name) { return this.attributes[name]; },
+    setAttribute(name, value) { this.attributes[name] = value; }
+  };
+  const data = { folder: './review-lon-xon-ve-viec-nuoi-cho-meo/', items: [
+    { n: 1, section: 'beds', done: true, textVi: 'Đệm của Bơ', date: 'Ngày ảnh', scribbleVi: '5/10', noteVi: 'Êm và ấm',
+      photos: [{ src: 'one.webp', w: 100, h: 200, crop: '50% 50%' }, { src: 'two.webp', w: 200, h: 100 }] },
+    { n: 2, section: 'toys', done: true, textVi: 'Không thuộc mục này', photos: [] }
+  ] };
+  await loadPost({ title: 'Review' }, '', false, [], [bucket], { './review-lon-xon-ve-viec-nuoi-cho-meo/products.json': data }, 'en');
+  assert.match(bucket.innerHTML, /Đệm của Bơ/);
+  assert.match(bucket.innerHTML, /class="review-entry"><div class="bucket-card"/);
+  assert.doesNotMatch(bucket.innerHTML, /review-frame/);
+  assert.doesNotMatch(bucket.innerHTML, /is-pile|pile-0/);
+  assert.match(bucket.innerHTML, /one.webp/);
+  assert.match(bucket.innerHTML, /two.webp/);
+  assert.match(bucket.innerHTML, /object-position:50% 50%/);
+  assert.match(bucket.innerHTML, /class="bucket-text">Đệm của Bơ<\/span>: <mark class="review-rating">5\/10<\/mark><\/div>/);
+  assert.match(bucket.innerHTML, /<\/div><div class="review-side-note review-note-left"><p>Êm và ấm<\/p>/);
+  assert.match(bucket.innerHTML, /class="review-date">Ngày ảnh/);
+  assert.doesNotMatch(bucket.innerHTML, /data-bucket-view="list"/);
+  assert.doesNotMatch(bucket.innerHTML, /Không thuộc mục này|<s>/);
+});
+
+test('review notes split across both sides at sentence boundaries without changing wording', async () => {
+  const bucket = {
+    attributes: { 'data-src': './review-lon-xon-ve-viec-nuoi-cho-meo/products.json', 'data-section': 'beds' },
+    getAttribute(name) { return this.attributes[name]; },
+    setAttribute(name, value) { this.attributes[name] = value; }
+  };
+  const photo = { src: 'bed.webp', w: 200, h: 200 };
+  const note = 'Êm và ấm. Dễ giặt! Trừ 0.5 điểm.\nhttps://example.test/a';
+  const data = { items: [
+    { n: 1, section: 'beds', textVi: 'Compact', photos: [photo], noteVi: 'Short note' },
+    { n: 2, section: 'beds', textVi: 'Many photos', photos: [photo, photo, photo] },
+    { n: 3, section: 'beds', textVi: 'Long review', photos: [photo], noteVi: note }
+  ] };
+  await loadPost({ title: 'Review' }, '', false, [], [bucket], { './review-lon-xon-ve-viec-nuoi-cho-meo/products.json': data });
+  assert.doesNotMatch(bucket.innerHTML, /review-wide|class="review-rating"/);
+  assert.equal((bucket.innerHTML.match(/class="bucket-card"/g) || []).length, 3);
+  assert.doesNotMatch(bucket.innerHTML, /is-pile/);
+  assert.equal((bucket.innerHTML.match(/<img /g) || []).length, 5);
+  assert.match(bucket.innerHTML, /class="review-side-note review-note-left"><p>Êm và ấm\.<\/p><p>Dễ giặt!<\/p><p>Trừ 0\.5 điểm\.<\/p>/);
+  assert.match(bucket.innerHTML, /class="review-side-note review-note-right"><p><a href="https:\/\/example.test\/a"/);
+  assert.match(bucket.innerHTML, /href="https:\/\/example.test\/a"/);
+  assert.equal(data.items[2].noteVi, note);
+});
+
+test('review notes keep intentional line breaks together on the same side', async () => {
+  const src = './review-lon-xon-ve-viec-nuoi-cho-meo/products.json';
+  const bucket = {
+    attributes: { 'data-src': src, 'data-section': 'beds' },
+    getAttribute(name) { return this.attributes[name]; },
+    setAttribute(name, value) { this.attributes[name] = value; }
+  };
+  const note = 'Ấm áp\ncó vành đệm\n\n10/10\nnhưng trừ 0.5 điểm vì khó giặt.\ndùng lâu bông không còn phồng như trước.';
+  await loadPost({ title: 'Review' }, '', false, [], [bucket], {
+    [src]: { items: [{ n: 1, section: 'beds', textVi: 'Đệm', noteVi: note, photos: [] }] }
+  });
+  assert.match(bucket.innerHTML, /review-note-left"><p>Ấm áp<br>có vành đệm<\/p>/);
+  assert.match(bucket.innerHTML, /review-note-right"><p>10\/10<br>nhưng trừ 0\.5 điểm vì khó giặt\.<br>dùng lâu bông không còn phồng như trước\.<\/p>/);
+});
+
+test('only review toy photos reserve their full original proportions', async () => {
+  const src = './review-lon-xon-ve-viec-nuoi-cho-meo/products.json';
+  for (const section of ['beds', 'toys']) {
+    const bucket = {
+      attributes: { 'data-src': src, 'data-section': section },
+      getAttribute(name) { return this.attributes[name]; },
+      setAttribute(name, value) { this.attributes[name] = value; }
+    };
+    await loadPost({ title: 'Review' }, '', false, [], [bucket], {
+      [src]: { items: [{ n: 1, section, textVi: section, photos: [{ src: 'photo.webp', w: 1200, h: 675 }] }] }
+    });
+    assert.match(bucket.innerHTML, /<img /);
+    if (section === 'toys') assert.match(bucket.innerHTML, /aspect-ratio:auto 1200\/675/);
+    else assert.doesNotMatch(bucket.innerHTML, /aspect-ratio:/);
+  }
+});
+
 test('html-format posts load their .html body directly', async () => {
   const result = await loadPost({ title: 'Story', format: 'html' });
   assert.deepEqual(result.requests, ['./posts.json', './posts/story.html']);
   assert.equal(result.elements['post-content'].innerHTML, 'Loaded ./posts/story.html');
+});
+
+test('published farewell keeps the dated notes and their photos, not the medical record', () => {
+  const body = fs.readFileSync(path.join(__dirname, '../posts/tam-biet-bo.html'), 'utf8');
+  const [earlier, july] = body.split('<h2>Thứ Bảy, ngày 25 tháng 7 năm 2026</h2>');
+  const [beforeJuly, afterSunday] = earlier.split('<h2>Thứ Hai, ngày 13 tháng 7 năm 2026</h2>');
+  const [beforeJune24, june24] = beforeJuly.split('<h2>Thứ Tư, ngày 24 tháng 6 năm 2026</h2>');
+  const [sunday, june6] = beforeJune24.split('<h2>Thứ Bảy, ngày 6 tháng 6 năm 2026</h2>');
+  const [july13, july21] = afterSunday.split('<h2>Thứ Ba, ngày 21 tháng 7 năm 2026</h2>');
+  assert.match(body, /^<h2>Chủ Nhật, ngày 24 tháng 5 năm 2026<\/h2>/);
+  assert.equal((body.match(/<h2>/g) || []).length, 6);
+  assert.equal((sunday.match(/<img /g) || []).length, 9);
+  assert.match(sunday, /Ôm em bé Bơ!<\/p>/);
+  const left = sunday.match(/class="story-sided-photos story-sided-left">([\s\S]*?)<\/div>/)[1];
+  const right = sunday.match(/class="story-sided-photos story-sided-right">([\s\S]*?)<\/div>/)[1];
+  assert.deepEqual(Array.from(left.matchAll(/<img src="[^"]*image%20(\d+)\.png"/g), match => Number(match[1])), [2, 3, 4, 5, 6]);
+  assert.deepEqual(Array.from(right.matchAll(/<img src="[^"]*image%20(\d+)\.png"/g), match => Number(match[1])), [7, 8, 9, 10]);
+  assert.match(left, /<figcaption>5:35 sáng lúc chị ngủ dậy\.<\/figcaption>/);
+  assert.match(right, /<figcaption>Bơ à, em đi khoảng lúc 9:45 nhé!<\/figcaption>/);
+  assert.match(june24, /Một tháng sau khi Bơ ngừng lại ở thế giới này/);
+  assert.match(june24, /href="https:\/\/www\.rosstaylor\.com\/thehardestday"/);
+  assert.match(june6, /Today, in the middle of the conference, a big wave of grief hit chị Thảo 🥺/);
+  assert.match(june6, /I will pick his ashes up\.\.\./);
+  assert.match(june6, /Chị Thảo got this! We got this ✨"/);
+  assert.match(june6, /<figure class="story-image-centered">[\s\S]*src="\.\/tam-biet-bo\/sunset-rainbow\.jpg"[\s\S]*<figcaption>06\/06\/2026 - sunset rainbow<\/figcaption>[\s\S]*<\/figure>/);
+  assert.doesNotMatch(june24, /sunset-rainbow/);
+  assert.ok(fs.existsSync(path.join(__dirname, '../tam-biet-bo/sunset-rainbow.jpg')));
+  assert.doesNotMatch(july13, /Một tháng sau|rosstaylor/);
+  assert.match(july13, /Gần hai tháng kể từ ngày cậu Bơ rời xa chị Thảo/);
+  assert.match(july13, /giống như mất một đứa con\.<\/p>\s*$/);
+  assert.match(july21, /Love and Time \/ The Island of Feelings/);
+  assert.match(july21, /href="https:\/\/philipchircop\.wordpress\.com\/2022\/08\/24\/time-and-love\/"/);
+  assert.match(july21, /<blockquote lang="vi">[\s\S]*Ngày xửa ngày xưa[\s\S]*Tình yêu quý giá như thế nào[\s\S]*href="https:\/\/ngoisao\.vnexpress\.net\/mot-phut-doc-chi-co-thoi-gian-moi-hieu-duoc-tinh-yeu-3905903\.html"[\s\S]*<\/blockquote>/);
+  assert.doesNotMatch(july21, /Advertisement/);
+  assert.match(july21, /Disenfranchised grief/);
+  assert.match(july21, /Hnay, ngày 21 tháng 7<br>/);
+  assert.match(july21, /Breathing, yet not living\./);
+  assert.match(july21, /I love you 💛<\/p>\s*$/);
+  assert.match(july, /12h trưa, trong cái nắng dịu/);
+  assert.match(july, /<p>San Jose, 25 tháng 7 năm 2026<\/p>/);
+  assert.match(july, /You taught me to live, Bơ\.<br>\nYou gave me the purpose\./);
+  assert.match(july, /I love you\.<\/p>/);
+  assert.equal((july.match(/<img /g) || []).length, 1);
+  assert.match(july, /src="\.\/tam-biet-bo\/san-jose-2026-07-25\.png"/);
+  assert.match(july, /<figure class="story-image-centered">/);
+  assert.match(july, /<figcaption lang="en">I will defenelty try to work hard, live well, Bo\.<br>\nSo I can tell you more adventures I have made, more achievement I have conquer, when we finally meet again\.<\/figcaption>/);
+  assert.ok(fs.existsSync(path.join(__dirname, '../tam-biet-bo/san-jose-2026-07-25.png')));
+  assert.doesNotMatch(body, /class="record"|MedVet|ambrahealth|Giấy ra viện/);
 });
 
 test('post headers use available title translations even when the body has no separate translation', async () => {

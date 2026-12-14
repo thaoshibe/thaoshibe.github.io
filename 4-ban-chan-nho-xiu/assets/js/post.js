@@ -93,6 +93,8 @@
     // "layout": "map" (Bơ's footprints) is a board whose map fills the whole screen
     isBoard = meta.layout === 'board' || meta.layout === 'map' || meta.layout === 'calendar';
     if (isBoard && document.body) document.body.classList.add('board-page');
+    if (slug === 'bo-di-my' && document.body) document.body.classList.add('travel-page');
+    if (slug === 'review-lon-xon-ve-viec-nuoi-cho-meo' && document.body) document.body.classList.add('review-page');
     if (meta.layout === 'map' && document.body) document.body.classList.add('map-page');
     if (meta.layout === 'calendar' && document.body) document.body.classList.add('calendar-page');
     if (window.showPetIntros) window.showPetIntros(meta.pets);
@@ -223,6 +225,10 @@
     var copy = caption.cloneNode(true);
     var date = copy.querySelector('.bucket-date');
     if (date) date.remove();
+    if (card.closest('.review-bucket')) {
+      var number = copy.querySelector('.bucket-num');
+      if (number) number.remove();
+    }
     return copy.textContent.replace(/\s+/g, ' ').trim();
   }
 
@@ -260,7 +266,7 @@
       heading.id = heading.id || (isItem ? 'item-' + (++itemCount) : slugify(text, used));
       var item = document.createElement('li');
       item.className = isItem ? 'lvl-item' : heading.tagName === 'H3' ? 'lvl-3' : 'lvl-2';
-      if (isItem && !heading.classList.contains('is-todo')) item.classList.add('is-done');
+      if (isItem && !heading.closest('.review-bucket') && !heading.classList.contains('is-todo')) item.classList.add('is-done');
       var link = document.createElement('a');
       link.href = '#' + heading.id;
       link.textContent = text;
@@ -361,12 +367,13 @@
     });
   }
 
-  function bucketCardHtml(item, folder) {
-    var text = escapeHtml(localizedField(item, 'text'));
-    var note = uiLanguage() === 'vi' && Object.prototype.hasOwnProperty.call(item, 'noteVi') ? item.noteVi : localizedField(item, 'note');
-    var scribble = uiLanguage() === 'vi' && Object.prototype.hasOwnProperty.call(item, 'scribbleVi') ? item.scribbleVi : localizedField(item, 'scribble');
+  function bucketCardHtml(item, folder, review) {
+    var boardPhotos = isBoard || review;
+    var text = escapeHtml(review ? item.textVi : localizedField(item, 'text'));
+    var note = (review || uiLanguage() === 'vi') && Object.prototype.hasOwnProperty.call(item, 'noteVi') ? item.noteVi : localizedField(item, 'note');
+    var scribble = (review || uiLanguage() === 'vi') && Object.prototype.hasOwnProperty.call(item, 'scribbleVi') ? item.scribbleVi : localizedField(item, 'scribble');
     var photos = item.photos || [];
-    var pile = isBoard && photos.length > 1;
+    var pile = !review && boardPhotos && photos.length > 1;
     // In a pile, a photo marked "top": true lies on top (else the widest one); the rest follow in list order.
     var top = 0;
     photos.forEach(function (photo, i) {
@@ -378,6 +385,7 @@
           var src = escapeHtml(folder + photo.src);
           // "zoom" enlarges the photo inside its square, centered on "crop".
           var styles = [];
+          if (review && item.section === 'toys') styles.push('aspect-ratio:auto ' + Number(photo.w) + '/' + Number(photo.h));
           if (photo.crop) styles.push('object-position:' + escapeHtml(photo.crop));
           if (photo.zoom) styles.push('transform:scale(' + Number(photo.zoom) + ');transform-origin:' + escapeHtml(photo.crop || 'center'));
           var crop = styles.length ? ' style="' + styles.join(';') + '"' : '';
@@ -387,11 +395,41 @@
             '<span class="polaroid-note">' + escapeHtml(photo.note || item.date) + '</span></div>';
         }).join('') + '</div>'
       : '<div class="bucket-photo"><span class="bucket-empty">' + labels[uiLanguage()].notYet + '</span></div>';
+    if (review) {
+      var noteText = String(note || '');
+      var sentences = /\n[ \t]*\n/.test(noteText)
+        ? noteText.split(/\n[ \t]*\n+/).filter(Boolean)
+        : noteText.replace(/([.!?])[ \t]+(?=\S)/g, '$1\n').split(/\n+/).filter(Boolean);
+      var split = sentences.length;
+      var totalLength = sentences.join('').length;
+      var leftLength = 0;
+      var bestBalance = Infinity;
+      sentences.slice(0, -1).forEach(function (sentence, index) {
+        leftLength += sentence.length;
+        var balance = Math.abs(totalLength - 2 * leftLength);
+        if (balance < bestBalance) {
+          bestBalance = balance;
+          split = index + 1;
+        }
+      });
+      var notes = [sentences.slice(0, split), sentences.slice(split)].map(function (lines, index) {
+        if (!lines.length) return '';
+        return '<div class="review-side-note review-note-' + (index ? 'right' : 'left') + '">' +
+          lines.map(function (line) { return '<p>' + noteHtml(line).replace(/\n/g, '<br>') + '</p>'; }).join('') +
+          '<svg viewBox="0 0 60 42" aria-hidden="true"><path d="M46 4C44 22 30 32 10 36M10 36l8-7M10 36l10 2"/></svg></div>';
+      }).join('');
+      return '<div class="review-entry"><div class="bucket-card">' + media +
+        '<div class="bucket-caption"><span class="bucket-text">' + text + '</span>' +
+        (scribble ? ': <mark class="review-rating">' + noteHtml(scribble) + '</mark>' : '') + '</div>' +
+        (item.date ? '<span class="review-date">' + escapeHtml(item.date) + '</span>' : '') +
+        '</div>' + notes + '</div>';
+    }
     return '<div class="bucket-card' + (item.done ? '' : ' is-todo') + '">' + media +
       '<div class="bucket-caption"><span class="bucket-num">' + item.n + '.</span> <span class="bucket-text">' + text + '</span></div>' +
+      (review && item.date ? '<span class="review-date">' + escapeHtml(item.date) + '</span>' : '') +
       (note ? '<p class="bucket-note">' + noteHtml(note) + '</p>' : '') +
       // a handwritten aside outside the card with an arrow onto it (landing-page style); a plain note elsewhere
-      (scribble ? (isBoard
+      (scribble ? (boardPhotos
         ? '<span class="bucket-scribble">' + noteHtml(scribble) +
           '<svg viewBox="0 0 60 42" aria-hidden="true"><path d="M46 4C44 22 30 32 10 36M10 36l8-7M10 36l10 2"/></svg></span>'
         : '<p class="bucket-note">' + noteHtml(scribble) + '</p>') : '') + '</div>';
@@ -401,27 +439,50 @@
     var buckets = Array.prototype.slice.call(content.querySelectorAll('.bucket[data-src]'));
     return Promise.all(buckets.map(function (bucket) {
       var src = bucket.getAttribute('data-src');
+      var review = src === './review-lon-xon-ve-viec-nuoi-cho-meo/products.json';
       return fetch(src + cacheBust).then(function (response) {
         if (!response.ok) throw new Error('bucket not found');
         return response.json();
       }).then(function (data) {
         var folder = data.folder || '';
+        if (review) data.items = (data.items || []).filter(function (item) {
+          return item.section === bucket.getAttribute('data-section');
+        });
         var items = data.items || [];
         bucket.setAttribute('data-view', bucket.getAttribute('data-view') || 'images');
         bucket.innerHTML =
           '<div class="bucket-switch" role="group" aria-label="' + labels[uiLanguage()].views + '">' +
           '<button type="button" data-bucket-view="images" aria-pressed="true">' + labels[uiLanguage()].photos + '</button>' +
-          '<button type="button" data-bucket-view="list" aria-pressed="false">' + labels[uiLanguage()].list + '</button></div>' +
-          '<div class="bucket-grid">' + items.map(function (item) { return bucketCardHtml(item, folder); }).join('') + '</div>' +
+          (review ? '' : '<button type="button" data-bucket-view="list" aria-pressed="false">' + labels[uiLanguage()].list + '</button>') + '</div>' +
+          '<div class="bucket-grid">' + items.map(function (item) { return bucketCardHtml(item, folder, review); }).join('') + '</div>' +
           '<ol class="bucket-list">' + items.map(function (item) {
-            var text = escapeHtml(localizedField(item, 'text'));
-            return '<li value="' + item.n + '">' + (item.done ? '<s>' + text + '</s>' : text) + '</li>';
+            var text = escapeHtml(review ? item.textVi : localizedField(item, 'text'));
+            return '<li value="' + item.n + '">' + (item.done && !review ? '<s>' + text + '</s>' : text) + '</li>';
           }).join('') + '</ol>';
-        if (window.setupBucketEditor) {
-          window.setupBucketEditor(bucket, data, uiLanguage(), function (item) {
+        var updateItem = function (item) {
             var index = data.items.findIndex(function (entry) { return entry.n === item.n; });
+            if (index < 0) return;
             data.items[index] = item;
             var card = bucket.querySelectorAll('.bucket-card')[index];
+            if (review) {
+              var button = card.querySelector('.bucket-edit-item');
+              var wrapper = document.createElement('div');
+              wrapper.innerHTML = bucketCardHtml(item, folder, true);
+              var replacement = wrapper.querySelector('.bucket-card');
+              card.parentElement.querySelectorAll('.review-side-note').forEach(function (note) { note.remove(); });
+              wrapper.querySelectorAll('.review-side-note').forEach(function (note) { card.parentElement.appendChild(note); });
+              if (card.id) {
+                var tocLink = document.querySelector('.toc-list a[href="#' + card.id + '"]');
+                if (tocLink) tocLink.textContent = item.textVi;
+              }
+              if (button) replacement.appendChild(button);
+              card.replaceChildren.apply(card, Array.from(replacement.childNodes));
+              var reviewListItem = bucket.querySelector('.bucket-list').children[index];
+              var reviewListButton = reviewListItem.querySelector('.bucket-edit-item');
+              reviewListItem.textContent = item.textVi;
+              if (reviewListButton) reviewListItem.appendChild(reviewListButton);
+              return;
+            }
             card.querySelector('.bucket-text').textContent = item.textVi;
             card.querySelectorAll('img').forEach(function (image) { image.alt = item.textVi; });
             var note = card.querySelector('.bucket-note');
@@ -451,7 +512,11 @@
             var editButton = listItem.querySelector('.bucket-edit-item');
             listItem.innerHTML = item.done ? '<s>' + escapeHtml(item.textVi) + '</s>' : escapeHtml(item.textVi);
             if (editButton) listItem.appendChild(editButton);
-          });
+          };
+        if (review) {
+          if (window.setupReviewCardEditor) window.setupReviewCardEditor(bucket, data, updateItem);
+        } else if (window.setupBucketEditor) {
+          window.setupBucketEditor(bucket, data, uiLanguage(), updateItem);
         }
       });
     }));
@@ -680,7 +745,8 @@
       var image = pile ? pile.querySelector('.pile-0 img') : event.target.closest(LIGHTBOX_IMAGES);
       if (!image) return;
       event.preventDefault();
-      var images = Array.from((pile || content).querySelectorAll(pile ? 'img' : LIGHTBOX_IMAGES));
+      var group = pile || image.closest('.review-entry .bucket-photos');
+      var images = Array.from((group || content).querySelectorAll(group ? 'img' : LIGHTBOX_IMAGES));
       var items = images.map(function (img) {
         var calendarPhoto = img.closest('.calendar-photo');
         return {
@@ -753,7 +819,8 @@
     }).then(function () {
       setupBucketViews();
       setupLightbox();
-      if (!isBoard || (document.body && document.body.classList.contains('calendar-page'))) buildToc();
+      if (slug === 'review-lon-xon-ve-viec-nuoi-cho-meo' && window.setupReviewArticleEditor) window.setupReviewArticleEditor(content);
+      if (!isBoard || slug === 'review-lon-xon-ve-viec-nuoi-cho-meo' || (document.body && document.body.classList.contains('calendar-page'))) buildToc();
       if (document.body && document.body.classList.contains('calendar-page') && document.fonts) {
         return document.fonts.ready.then(scrollToHash);
       }

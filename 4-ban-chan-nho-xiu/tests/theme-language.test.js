@@ -39,8 +39,9 @@ function loadControls(language) {
     CustomEvent: function () {}
   });
   ready.forEach(callback => callback());
-  const group = toggle.replacement;
-  const languages = group.children.find(child => child.className === 'language-switch');
+  const controls = toggle.replacement;
+  const group = controls.children.find(child => child.className === 'theme-switch');
+  const languages = controls.children.find(child => child.className === 'language-switch');
   return {
     group, languages,
     themeLabel: group.children[0],

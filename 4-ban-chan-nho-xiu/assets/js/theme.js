@@ -39,6 +39,8 @@
     mam: {
       side: 'left',
       name: 'Mắm',
+      lifeVi: '2021 - nay',
+      lifeEn: '2021 - present',
       label: 'sinh 16/04/21, về nhà ở Việt Nam 20/07/21',
       dates: ['🐈🎂 16/04/21', '🏠🇻🇳 20/07/21'],
       arrow: 'M10 4C14 20 26 30 44 36M44 36l-9 2M44 36l-4-8',
@@ -47,6 +49,8 @@
     bo: {
       side: 'right',
       name: 'Bơ',
+      lifeVi: '2021–2026',
+      lifeEn: '2021–2026',
       label: 'không rõ ngày sinh, về nhà ở Việt Nam 05/06/21, lên cầu vồng 24/05/26',
       dates: ['🐕🎂 ?', '🏡🇻🇳 05/06/21', '🌈 24/05/26'],
       arrow: 'M50 4C46 20 34 30 16 36M16 36l9 2M16 36l4-8',
@@ -59,6 +63,8 @@
       var pet = pets[key];
       return '<figure class="pet-intro pet-' + pet.side + ' pet-' + key + '">' +
         '<figcaption class="pet-note"><span class="pet-name">' + pet.name + '</span>' +
+        '<span class="pet-dates"><span class="pet-lang" lang="vi">' + pet.lifeVi + '</span>' +
+        '<span class="pet-lang" lang="en">' + pet.lifeEn + '</span></span>' +
         '<span class="pet-dates" aria-label="' + pet.label + '">' +
         pet.dates.map(function (date) { return '<span>' + date + '</span>'; }).join('') + '</span>' +
         '<svg viewBox="0 0 60 42" aria-hidden="true"><path d="' + pet.arrow + '"/></svg></figcaption>' +
@@ -87,6 +93,8 @@
     var toggle = document.getElementById('theme-toggle');
     if (!toggle) return;
 
+    var controls = document.createElement('div');
+    controls.className = 'site-controls';
     var group = document.createElement('div');
     group.className = 'theme-switch';
     group.setAttribute('role', 'group');
@@ -116,7 +124,6 @@
     languageGroup.className = 'language-switch';
     languageGroup.setAttribute('role', 'group');
     languageGroup.setAttribute('aria-label', 'Language');
-    languageGroup.appendChild(document.createTextNode(' · '));
     var languageLabel = document.createElement('span');
     languageLabel.className = 'theme-switch-label';
     languageLabel.textContent = '🌐 Language:';
@@ -139,7 +146,8 @@
       languageGroup.appendChild(button);
       return button;
     });
-    group.appendChild(languageGroup);
+    controls.appendChild(group);
+    controls.appendChild(languageGroup);
 
     function update() {
       var current = document.documentElement.dataset.mode;
@@ -158,7 +166,7 @@
       });
     }
 
-    toggle.replaceWith(group);
+    toggle.replaceWith(controls);
     update();
   });
 }());

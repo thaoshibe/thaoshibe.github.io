@@ -58,16 +58,15 @@
       }
     },
     {
-      "slug": "chao-bo",
-      "status": "soon",
-      "title": "chào Bơ",
-      "titleEn": "Adopting my first pet"
-    },
-    {
-      "slug": "bo-day-chi-thao",
-      "status": "soon",
-      "title": "Bơ dạy chị Thảo",
-      "titleEn": "What my dog taught me"
+      "slug": "review-lon-xon-ve-viec-nuoi-cho-meo",
+      "layout": "board",
+      "pets": ["mam", "bo"],
+      "status": "live",
+      "cover": "./review-lon-xon-ve-viec-nuoi-cho-meo/cover.webp",
+      "date": "2026-12-13",
+      "dateLabel": "Dec 2026",
+      "title": "Review lộn xộn về việc nuôi chó mèo",
+      "titleEn": "A rambling review of raising dogs and cats"
     },
     {
       "slug": "39-42-dieu-hai-chi-em-cung-lam",
@@ -89,7 +88,7 @@
     },
     {
       "slug": "dau-chan-cua-bo",
-      "special": { "en": "Bơ's footprints map ✨", "vi": "Bản đồ dấu chân của Bơ ✨" },
+      "special": { "en": "Bơ's footprints map 🌍", "vi": "Bản đồ dấu chân của Bơ 🌍" },
       "layout": "map",
       "pets": ["bo"],
       "status": "live",
@@ -105,10 +104,11 @@
     },
     {
       "slug": "life-of-bo",
-      "special": { "en": "1815 days of Bơ", "vi": "1815 ngày của Bơ (chị Thảo sẽ hoàn thành khi chị Thảo hết lười, huhu)" },
+      "special": { "en": "1815 days of Bơ 📸", "vi": "1815 ngày của Bơ 📸" },
       "layout": "calendar",
       "pets": ["bo"],
-      "status": "live",
+      "status": "soon",
+      "draftLink": true,
       "title": "1815 ngày của Bơ",
       "titleEn": "1815 days of Bơ",
       "subtitle": "trong mắt chị Thảo",
@@ -118,25 +118,24 @@
     {
       "slug": "thay-nang-qua-tim",
       "status": "soon",
-      "title": "Chăm sóc chó bị mù",
-      "titleEn": "Caring for a blind dog"
+      "title": "Chăm sóc chó bị mù, mèo bị suyễn, v.v.",
+      "titleEn": "Caring for a blind dog, an asthmatic cat, etc."
     },
     {
       "slug": "tam-biet-bo",
-      "status": "soon",
+      "status": "live",
+      "special": {
+        "en": "Goodbye, Bơ 🧡",
+        "vi": "Tạm biệt Bơ (Viết lại nỗi đau chia xa) 🧡"
+      },
       "format": "html",
       "cover": "./tam-biet-bo/image 5.png",
-      "emoji": "🕊️",
-      "title": "Tạm biệt Bơ",
-      "titleEn": "Goodbye, Bơ",
+      "title": "Tạm biệt Bơ 🧡",
+      "titleEn": "Goodbye, Bơ 🧡",
+      "subtitle": "viết lại nỗi đau chia xa.",
+      "subtitleEn": "writing through the pain of goodbye.",
       "date": "2026-05-24",
-      "dateLabel": "20–24 tháng 5, 2026"
-    },
-    {
-      "slug": "cho-den-khi-minh-gap-lai",
-      "status": "soon",
-      "title": "Cho đến khi mình gặp lại",
-      "titleEn": "Until we meet again"
+      "dateLabel": "Chủ Nhật, ngày 24 tháng 5 năm 2026"
     }
   ]
 }
