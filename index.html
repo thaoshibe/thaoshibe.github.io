@@ -116,6 +116,10 @@
     .publication-table {
       transition: opacity 0.3s ease;
     }
+    .publication-table[data-selected="false"],
+    .publication-section[data-selected="false"] {
+      display: none;
+    }
 
     /* Random Section Flex Layout */
     .random-flex {
@@ -136,14 +140,37 @@
       margin: 0 auto 2px auto;
     }
 
+    .side-projects {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      margin: 12px 0 8px;
+    }
+    .side-featured { flex: 0 0 auto; }
+    .side-featured img {
+      height: 155px;
+      width: auto;
+      box-sizing: border-box;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    .side-list {
+      flex: 1;
+      margin: 0;
+      padding-left: 20px;
+      text-align: left;
+    }
+    .side-list li { margin: 0; }
+    .side-list ul { margin: 0; padding-left: 20px; }
+    .side-list-full { margin: 2px 0 4px; }
+    .side-muted { color: #777; font-size: 0.85em; }
+    @media (max-width: 760px) {
+      .side-projects { flex-direction: column; align-items: stretch; }
+    }
+
     /* Conference Images Hover Effect */
     .conference-img {
       cursor: pointer;
-      transition: transform 0.2s, opacity 0.2s;
-    }
-    .conference-img:hover {
-      transform: scale(1.05);
-      opacity: 0.8;
     }
     .conference-strip {
       display: grid;
@@ -151,6 +178,33 @@
       gap: 4px;
       width: 100%;
       align-items: center;
+    }
+    .conf-polaroid {
+      position: relative;
+      margin: 0;
+      padding: 4px 4px 0;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      min-width: 0;
+    }
+    .conf-polaroid::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 50%;
+      width: 34%;
+      height: 6px;
+      transform: translateX(-50%);
+      background: rgba(250, 232, 170, .85);
+    }
+    .conf-polaroid figcaption {
+      font-family: "Chalkboard SE", "Comic Sans MS", cursive;
+      font-size: 11px;
+      line-height: 20px;
+      text-align: center;
+      white-space: nowrap;
+      color: #222;
     }
     .conference-strip .conference-img {
       display: block;
@@ -287,7 +341,7 @@
           <tr>
             <td>
               <a href="./images/thao-android.jpg">
-                <img src="./images/thao-android.jpg" alt="Thao at Googleplex" width="270px" />
+                <img src="./images/home/thao-android.webp" alt="Thao at Googleplex" width="270" height="360" fetchpriority="high" />
                 <!-- <br> -->
                 <!-- <text style="font-size:60%;color:#A9A9A9">Photo taken at Googleplex @ Summer 2024 ╮ (. ❛ ᴗ ❛.) ╭</text><br> -->
               </a>&nbsp;
@@ -340,7 +394,7 @@
           <br> <b>Research interests</b>: <span class="research-keyword">Multimodal Personal AI Agents</span>, <span class="research-keyword">Visual Memory</span>.
         </p>
         <a href="https://drive.google.com/file/d/1wYseVcYIx7ZLlLpPjd0-G7D6DCrtBayK/view?usp=sharing">
-          <img src="./images/Picture1.jpg" alt="Thao Nguyen's research vision for personal AI agents and visual memory" width="100%" />
+          <img src="./images/home/research-vision.webp" alt="Thao Nguyen's research vision for personal AI agents and visual memory" width="1800" height="480" style="width: 100%; height: auto;" decoding="async" />
         </a>
         <div style="text-align: right; font-size: 90%;">
           For the full story behind this figure, see my [<a href="https://drive.google.com/file/d/1wYseVcYIx7ZLlLpPjd0-G7D6DCrtBayK/view?usp=sharing">prelim slides</a>] or [<a href="https://drive.google.com/file/d/1wDAsvYz2MhBrNHMHs29A73byCXDKH1YC/view?usp=sharing">short comic</a>] :)
@@ -370,7 +424,7 @@
           <tr>
             <td>
               <a href="https://thaoshibe.github.io/multimodal-personal-agent/">
-                <img src="./images/pix2mem-agent.png" alt="Pix2Mem-Agent connects related photos, then returns to the same photo with a richer contextualized caption" width="170" height="170" />
+                <img src="./images/home/pix2mem-agent.webp" alt="Pix2Mem-Agent: zoom into one photo for a plain caption, then connect it to related photos for a much better insight" width="170" height="170" loading="lazy" decoding="async" />
               </a>&nbsp;
             </td>
             <td align="left;vertical-align: middle;">
@@ -390,7 +444,7 @@
           <tr>
             <td>
               <a href="https://thaoshibe.github.io/multimodal-personal-agent/">
-                <img src="./images/camroll-agent.png" alt="CamRoll-Agent finds and enlarges the user's conference photos, counting five distinct events during their PhD" width="170" height="170" />
+                <img src="./images/home/camroll-agent.webp" alt="CamRoll-Agent: a user asks a question, then the agent reasons over lots of personal photos and text to find the answer" width="170" height="170" loading="lazy" decoding="async" />
               </a>&nbsp;
             </td>
             <td align="left;vertical-align: middle;">
@@ -410,7 +464,7 @@
           <tr>
             <td>
               <a href="https://thaoshibe.github.io/camroll/">
-                <img src="./images/camroll.png" alt="CamRoll teaser" width="170px" />
+                <img src="./images/home/camroll.webp" alt="CamRoll teaser" width="170" height="170" loading="lazy" decoding="async" />
               </a>&nbsp;
             </td>
             <td align="left;vertical-align: middle;">
@@ -430,7 +484,7 @@
           <tr>
             <td>
               <a href="https://viettmab.github.io/visualmem-page/">
-                <img src="./images/visualmem.png" alt="VisualMem teaser" width="170px" />
+                <img src="./images/home/visualmem.webp" alt="VisualMem teaser" width="170" height="170" loading="lazy" decoding="async" />
               </a>&nbsp;
             </td>
             <td align="left;vertical-align: middle;">
@@ -450,7 +504,7 @@
           <tr>
             <td>
               <a href="https://sichengmo.github.io/GroupDiff/">
-                <img src="https://sichengmo.github.io/GroupDiff/assets/teaser.jpg" alt="relsim teaser" width="180px" />
+                <img src="https://sichengmo.github.io/GroupDiff/assets/teaser.jpg" alt="relsim teaser" width="180px" loading="lazy" decoding="async" />
               </a>&nbsp;
             </td>
             <td align="left;vertical-align: middle;">
@@ -469,7 +523,7 @@
           <tr>
             <td>
               <a href="https://thaoshibe.github.io/relsim/">
-                <img src="https://raw.githubusercontent.com/thaoshibe/thaoshibe.github.io/main/images/relsim.gif" alt="relsim teaser" width="170px" />
+                <img src="./images/home/relsim.webp" alt="relsim teaser" width="170" height="170" loading="lazy" decoding="async" />
               </a>&nbsp;
             </td>
             <td align="left;vertical-align: middle;">
@@ -490,7 +544,7 @@
           <tr>
             <td>
               <a href="https://sichengmo.github.io/XFusion/">
-                <img src="./images/xfusion-teaser.gif" alt="X-Fusion teaser" width="170px" />
+                <img src="./images/home/xfusion-teaser.webp" alt="X-Fusion teaser" width="170" height="170" loading="lazy" decoding="async" />
               </a>&nbsp;
             </td>
             <td align="left;vertical-align: middle;">
@@ -511,7 +565,7 @@
           <tr>
             <td>
               <a href="https://thaoshibe.github.io/YoChameleon/">
-                <img src="./YoChameleon/your-chameleon-teaser.gif" alt="Yo'Chameleon teaser" width="170px" />
+                <img src="./images/home/yochameleon.webp" alt="Yo'Chameleon teaser" width="170" height="170" loading="lazy" decoding="async" />
               </a>&nbsp;
             </td>
             <td align="left;vertical-align: middle;">
@@ -532,7 +586,7 @@
           <tr>
             <td>
               <a href="https://thaoshibe.github.io/YoLLaVA/">
-                <img src="./YoLLaVA/yollava-2.gif" alt="Yo'LLaVA teaser" width="170px" />
+                <img src="./images/home/yollava.webp" alt="Yo'LLaVA teaser" width="170" height="170" loading="lazy" decoding="async" />
               </a>&nbsp;
             </td>
             <td align="left;vertical-align: middle;">
@@ -552,7 +606,7 @@
           <tr>
             <td>
               <a href="https://thaoshibe.github.io/edit-one-for-all/">
-                <img src="./images/edit-one-for-all.gif" alt="Edit One for All teaser" width="170px"/>
+                <img src="./images/home/edit-one-for-all.webp" alt="Edit One for All teaser" width="170" height="170" loading="lazy" decoding="async" />
               </a>&nbsp;
             </td>
             <td align="left;vertical-align: middle;">
@@ -572,7 +626,7 @@
           <tr>
             <td>
               <a href="https://thaoshibe.github.io/visii">
-                <img src="images/visii.gif" alt="VISII teaser" width="170px"/>
+                <img src="./images/home/visii.webp" alt="VISII teaser" width="170" height="170" loading="lazy" decoding="async" />
               </a>&nbsp;
             </td>
             <td align="left;vertical-align: middle;">
@@ -592,7 +646,7 @@
           <tr>
             <td>
               <a href="https://thaoshibe.github.io/CPM">
-                <img src="images/CPM/result.gif" alt="CPM teaser" width="170px"/>
+                <img src="./images/home/cpm.webp" alt="CPM teaser" width="170" height="170" loading="lazy" decoding="async" />
               </a>&nbsp;
             </td>
             <td align="left; vertical-align: middle;">
@@ -613,7 +667,7 @@
           <tr>
             <td>
               <a href="https://drive.google.com/file/d/1fUYeSewtMufd2GLLLKKvK7EXcU6jSk78/view?usp=sharing">
-                <img src="./images/icqe2025.png" alt="ICQE poster" width="180px" />
+                <img src="./images/home/icqe2025.webp" alt="ICQE poster" width="180" height="180" loading="lazy" decoding="async" />
               </a>&nbsp;
             </td>
             <td align="left;vertical-align: middle;">
@@ -628,49 +682,46 @@
           </tr>
         </table>
 
-        <!-- Random Section -->
-        <h2>Outreach & Side Project(s)</h2>
+        <!-- Blogs & Side Projects Section -->
+        <h2>Blogs &amp; Side Project(s)</h2>
               <!-- <p style="font-size:80%;color:#A9A9A9">
                 ｡𖦹°‧ I'm taking a PhD Minor in Educational Psychology and was lucky enough to learn a lot about stereotypes and STEM from <a href="https://edpsych.education.wisc.edu/fac-staff/starr-christy/">Prof. Christy Starr</a> (thank you!!).<br>
                 This inspired me to create <a href="https://viet-wics.github.io/"><img src="https://viet-wics.github.io/assets/img/favicon.ico" height="20"> viet-wisc: a collection of Vietnamese women working in Computer Science (PhD)</a>. If you're 🇻🇳🙋‍♀️, you might find it inspiring~ 🌱<br>
               </p> -->
-        <div style="text-align:left;">When I make no progress on my research 🐢, I create and maintain these websites:</div>
-        <br>
-        <div class="random-flex">
-          <div class="random-item" style="flex: 0 0 auto;">
-            <a href="./4-ban-chan-nho-xiu/">
-              <img src="./images/four-little-paws.png" alt="4-ban-chan-nho-xiu" height="130px" />
-               4 bàn chân nhỏ xíu<br> (four-tiny-paws)
-            </a>
+
+          <div class="random-flex side-featured">
+            <div class="random-item" style="flex: 0 0 auto;">
+              <a href="https://thaoshibe.github.io/multimodal-personal-agent/">
+                <img src="./images/home/multimodal-personal-agent.webp" alt="Multimodal Personal AI Agents blog teaser" width="248" height="155" loading="lazy" decoding="async" />
+                A research blog on personal AI agents
+              </a>
+            </div>
+            <div class="random-item" style="flex: 0 0 auto;">
+              <a href="./4-ban-chan-nho-xiu/">
+                <img src="./images/home/four-little-paws.webp" alt="4-ban-chan-nho-xiu" width="194" height="155" loading="lazy" decoding="async" />
+                A blog about me &amp; my pets
+              </a>
+            </div>
+            <div class="random-item" style="flex: 0 0 auto;">
+              <a href="https://viet-wics.github.io/">
+                <img src="./images/home/viet-wics.webp" alt="viet-wics" width="134" height="155" loading="lazy" decoding="async" />
+                Vietnamese women in CS
+              </a>
+            </div>
           </div>
-          <div class="random-item" style="flex: 0 0 auto;">
-            <a href="https://viet-wics.github.io/">
-              <img src="https://avatars.githubusercontent.com/u/166851392?v=4" alt="viet-wics" height="95px" />
-              vietnamese women 🇻🇳<br> in cs (viet-wics)<br>
-            </a>
-          </div>
-          <div class="random-item" style="flex: 0 0 auto;">
-            <a href="https://thaoshibe.github.io/chugiai-zh-en-vi/">
-              <img src="./images/chugiai-tieng-trung.png" alt="chugiai-tieng-trung" height="90px" />
-               chinese text annotation tool <br> (chugiai-zh-en-vi)
-            </a>
-          </div>
-          <div class="random-item" style="flex: 0 0 auto;">
-            <img src="./images/year-in-pixels.png" alt="year-in-pixels" height="85px" />
-            my life, in pixels [soon]<br> (year-in-pixels)
-          </div>
-        </div>
-        <br>
-                  <div class="random-item gh-badges" style="text-align: left; flex: 0 0 auto; font-size: 90%;">
-            <span style="font-size: 100%;">and these GitHub's awesome lists:</span>
-            <ul style="margin: 4px 0 4px 0;">
-              <li><a href="https://github.com/thaoshibe/awesome-makeup-transfer">awesome-makeup-transfer</a>; <a href="https://github.com/thaoshibe/awesome-personalized-lmms">awesome-personalized-lmms</a></li>
-              <li><a href="https://github.com/thaoshibe/cs-conference-posters">cs-conference-posters (pptx)</a>: <span style="color: #777;">the relsim (cvpr'26) poster gone viral ;) [<a href="https://x.com/PaulGavrikov/status/2064016574080823575" target="_blank">1</a>, <a href="https://x.com/thaoshibe/status/2063481226242277621" target="_blank">2</a>, <a href="https://x.com/JieWang_ZJUI/status/2063770663983395319" target="_blank">3</a>], and some silly memes (X, Xiaohongshu) ;) [<a href="https://x.com/dantkz/status/2063416988362563774" target="_blank">1</a>, <a href="https://x.com/thaoshibe/status/1804210024388136980" target="_blank">2</a>]</span></li>
-            </ul>
-          </div>
-        <br>
-        <div style="text-align:right; font-size: 90%;">If you're a Vietnamese student wanting to apply for a CS/EE PhD in the US, you might find <a href="https://viet-wics.github.io/vn/bai-viet/">viet-wics's blog posts</a> helpful.<br>Or, if you're curious, I talked about my "expected" unexpected PhD experience in <a href="https://youtu.be/796-tohYROA?si=V6NYIMXHQ0BFHFUZ"><img src="./relsim/images/icon/youtube.png" height="18" style="vertical-align:middle;"> this YouTube video</a>. Good luck 🐢</div>
-        
+        <div style="text-align:left; margin-top:10px;">When I make no progress on my research 🐢, I create and maintain these:</div>
+        <ul class="side-list side-list-full">
+            <li><a href="https://thaoshibe.github.io/chugiai-zh-en-vi/">🈶 [chugiai-zh-en-vi] Help you learn Chinese (inline pinyin, word segmentation, vocab, etc.)</a></li>
+            <li><a href="https://github.com/thaoshibe/cs-conference-posters">🪧 [cs-conference-posters] CVPR/NeurIPS poster templates (pptx)</a>
+              <span class="side-muted">&mdash; the relsim (cvpr'26) poster gone viral ;) [<a href="https://x.com/PaulGavrikov/status/2064016574080823575" target="_blank">1</a>, <a href="https://x.com/thaoshibe/status/2063481226242277621" target="_blank">2</a>, <a href="https://x.com/JieWang_ZJUI/status/2063770663983395319" target="_blank">3</a>], and some silly memes ;) [<a href="https://x.com/dantkz/status/2063416988362563774" target="_blank">1</a>, <a href="https://x.com/thaoshibe/status/1804210024388136980" target="_blank">2</a>]</span></li>
+            <li>🇻🇳 Vietnamese content (tiếng Việt):
+              <ul>
+                <li><a href="https://viet-wics.github.io/vn/bai-viet/">📝 [viet-wics/bai-viet] Các bài viết/ bài dịch về chủ đề nghiên cứu khoa học và học Tiến sĩ</a></li>
+                <li><a href="https://youtu.be/796-tohYROA?si=V6NYIMXHQ0BFHFUZ"><img src="./images/home/youtube.webp" alt="" width="18" height="18" loading="lazy" decoding="async" style="vertical-align:middle;"> [Research Talk] V8 - Nguyễn Thị Phương Thảo - Đại học Wisconsin-Madison, Hoa Kỳ - Mutimodal Models</a></li>
+              </ul>
+            </li>
+        </ul>
+
         <!-- Misc Section -->
         <h2>Misc</h2>
         <center>
@@ -679,7 +730,7 @@
               <td>
                 <a href="https://www.instagram.com/boandmam/">
                   <!-- <img src="images/bo.png" alt="Bo the Shiba" height="170px" /> -->
-                   <img src="images/mam.jpg" alt="Mam the Cat" height="170px">
+                   <img src="./images/home/mam.webp" alt="Mam the Cat" width="127" height="170" loading="lazy" decoding="async">
                 </a>&nbsp;
               </td>
               <td align="center">
@@ -703,18 +754,18 @@
                   </p>
                 </div>
                 <div class="conference-strip">
-                  <img src="./images/neurips2023.jpg" alt="neurips2023" class="conference-img" onclick="openLightbox(this)" />
-                  <img src="./images/cvpr2024.jpg" alt="cvpr2024" class="conference-img" onclick="openLightbox(this)" />
-                  <img src="./images/neurips2024.jpg" alt="neurips2024" class="conference-img" onclick="openLightbox(this)" />
-                  <img src="./images/cvpr2025.jpg" alt="cvpr2025" class="conference-img" onclick="openLightbox(this)" />
-                  <img src="./images/iccv2025.jpg" alt="iccv2025" class="conference-img" onclick="openLightbox(this)" />
-                  <img src="./images/cvpr2026.jpg" alt="cvpr2026" class="conference-img" onclick="openLightbox(this)" />
-                  <img src="./images/camroll.jpg" alt="camroll 2026" class="conference-img" loading="lazy" decoding="async" onclick="openLightbox(this)" />
+                  <figure class="conf-polaroid"><img src="./images/home/conference-neurips2023.webp" data-full="./images/neurips2023.jpg" alt="neurips2023" width="240" height="240" class="conference-img" loading="lazy" decoding="async" onclick="openLightbox(this)" /><figcaption>NeurIPS 2023</figcaption></figure>
+                  <figure class="conf-polaroid"><img src="./images/home/conference-cvpr2024.webp" data-full="./images/cvpr2024.jpg" alt="cvpr2024" width="240" height="240" class="conference-img" loading="lazy" decoding="async" onclick="openLightbox(this)" /><figcaption>CVPR 2024</figcaption></figure>
+                  <figure class="conf-polaroid"><img src="./images/home/conference-neurips2024.webp" data-full="./images/neurips2024.jpg" alt="neurips2024" width="240" height="240" class="conference-img" loading="lazy" decoding="async" onclick="openLightbox(this)" /><figcaption>NeurIPS 2024</figcaption></figure>
+                  <figure class="conf-polaroid"><img src="./images/home/conference-cvpr2025.webp" data-full="./images/cvpr2025.jpg" alt="cvpr2025" width="240" height="240" class="conference-img" loading="lazy" decoding="async" onclick="openLightbox(this)" /><figcaption>CVPR 2025</figcaption></figure>
+                  <figure class="conf-polaroid"><img src="./images/home/conference-iccv2025.webp" data-full="./images/iccv2025.jpg" alt="iccv2025" width="240" height="240" class="conference-img" loading="lazy" decoding="async" onclick="openLightbox(this)" /><figcaption>ICCV 2025</figcaption></figure>
+                  <figure class="conf-polaroid"><img src="./images/home/conference-cvpr2026.webp" data-full="./images/cvpr2026.jpg" alt="cvpr2026" width="240" height="240" class="conference-img" loading="lazy" decoding="async" onclick="openLightbox(this)" /><figcaption>CVPR 2026</figcaption></figure>
+                  <figure class="conf-polaroid"><img src="./images/home/conference-camroll.webp" data-full="./images/camroll.jpg" alt="camroll 2026" width="240" height="240" class="conference-img" loading="lazy" decoding="async" onclick="openLightbox(this)" /><figcaption>arXiv 2026</figcaption></figure>
                 </div>
               </td>
               <td>
                 <a href="https://www.instagram.com/boandmam/">
-                  <img src="images/bo.png" alt="Bo the Shiba" height="170px" />
+                  <img src="./images/home/bo.webp" alt="Bo the Shiba" width="138" height="170" loading="lazy" decoding="async" />
                 </a>&nbsp;
               </td>
             </tr>
@@ -725,7 +776,7 @@
         <center>
           <div id="notice" style="display:none; color:#dedede; font-size:.5em;">
             <p>
-              <a href='https://clustrmaps.com/site/1bkaa' title='Visit tracker'><img src='//clustrmaps.com/map_v2.png?cl=ffffff&w=500&t=tt&d=nTGCqf1kad8VJEPv0HzXZ2jA4ndyaXkd0D-iVtm_yoM'/></a>
+              <a href='https://clustrmaps.com/site/1bkaa' title='Visit tracker'><img loading="lazy" decoding="async" src='//clustrmaps.com/map_v2.png?cl=ffffff&w=500&t=tt&d=nTGCqf1kad8VJEPv0HzXZ2jA4ndyaXkd0D-iVtm_yoM'/></a>
             </p>
           </div>
         </center>
@@ -734,7 +785,7 @@
         <div id="footer">
           <div id="footer-text"> 
             You've reached the end. This website is modified from <a href="https://github.com/wsshin/jemdoc_mathjax" target="_blank">jemdoc+MathJax</a> (<a href="index.jemdoc">source</a>).
-            Last Updated: <time datetime="2026-10-08">8th Oct 2026</time>.
+            Last Updated: <time datetime="2026-12-13">13th Dec 2026</time>.
           </div>
         </div>
 
@@ -814,7 +865,7 @@
     function updateLightboxImage() {
       const selectedImage = lightboxImages[currentLightboxIndex];
       const lightboxImg = document.getElementById('lightbox-img');
-      lightboxImg.src = selectedImage.src;
+      lightboxImg.src = selectedImage.dataset.full || selectedImage.src;
       lightboxImg.alt = selectedImage.alt;
     }
 
