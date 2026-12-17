@@ -16,10 +16,10 @@
   <meta name="twitter:creator" content="@thaoshibe" />
   <meta name="twitter:title" content="Thao Nguyen — Personal AI Agents &amp; Visual Memory" />
   <meta name="twitter:description" content="Computer Sciences PhD candidate at UW-Madison researching personal AI agents, personal visual memory, and long-horizon multimodal reasoning." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="jemdoc.css" type="text/css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" />
+  <script src="home-theme.js"></script>
   <link rel="icon" type="image/png" href="./images/wish-tree.png" />
   <title>Thao Nguyen (Shibe)</title>
 
@@ -86,6 +86,65 @@
 
 
   <style>
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0;
+      margin: 0 0 14px;
+    }
+    .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 36px;
+      font-size: 26px;
+    }
+    .contact-links a:hover {
+      border-bottom: none;
+      opacity: 0.75;
+    }
+    .contact-links a:focus-visible {
+      outline: 2px solid var(--link-color);
+      outline-offset: 3px;
+    }
+
+    #toptitle {
+      position: relative;
+    }
+    #toptitle h1 {
+      padding-right: 110px;
+    }
+    #theme-toggle {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: auto;
+      height: 36px;
+      padding: 4px 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-color);
+      font: inherit;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    #theme-toggle:hover {
+      color: var(--link-color);
+    }
+    #theme-toggle:focus-visible {
+      outline: 2px solid var(--link-color);
+      outline-offset: 3px;
+    }
+    :root:not([data-theme="dark"]) #theme-label-light,
+    :root[data-theme="dark"] #theme-label-dark {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
     /* Profile Photo Hover Effect */
     #profile_photo {
       max-width: 300px;
@@ -95,26 +154,10 @@
       content: url('images/thao-badger.jpeg');
     }
 
-    /* Publication Toggle Buttons */
-    .pub-toggle {
-      cursor: pointer;
-      color: #999;
-      text-decoration: none;
-      font-size: 0.9em;
-      padding: 0 5px;
-      transition: color 0.2s;
-    }
-    .pub-toggle:hover {
-      color: #555;
-    }
-    .pub-toggle.active {
-      color: #0000CD;
-      font-weight: 600;
-    }
-
     /* Publication Tables */
-    .publication-table {
-      transition: opacity 0.3s ease;
+    .publication-table td:first-child img {
+      width: 140px;
+      height: auto;
     }
     .publication-table[data-selected="false"],
     .publication-section[data-selected="false"] {
@@ -163,7 +206,7 @@
     .side-list li { margin: 0; }
     .side-list ul { margin: 0; padding-left: 20px; }
     .side-list-full { margin: 2px 0 4px; }
-    .side-muted { color: #777; font-size: 0.85em; }
+    .side-muted { color: var(--muted-color); font-size: 0.85em; }
     @media (max-width: 760px) {
       .side-projects { flex-direction: column; align-items: stretch; }
     }
@@ -183,8 +226,8 @@
       position: relative;
       margin: 0;
       padding: 4px 4px 0;
-      background: #fff;
-      border: 1px solid #ddd;
+      background: var(--content-bg);
+      border: 1px solid var(--photo-border);
       border-radius: 3px;
       min-width: 0;
     }
@@ -204,7 +247,7 @@
       line-height: 20px;
       text-align: center;
       white-space: nowrap;
-      color: #222;
+      color: var(--text-color);
     }
     .conference-strip .conference-img {
       display: block;
@@ -294,7 +337,7 @@
     .research-vision-container {
       max-width: 95%;
       margin: 0 auto;
-      color: #000;
+      color: var(--text-color);
       font-size: 90%;
       text-align: center;
       transition: text-align 0.3s ease;
@@ -335,6 +378,7 @@
         <!-- Header -->
         <div id="toptitle">
           <h1>Thao Nguyen (Shibe)</h1>
+          <button type="button" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false" hidden><span id="theme-label-light">Light</span> / <span id="theme-label-dark">Dark</span></button>
         </div>
         <!-- Profile Section -->
         <table class="imgtable">
@@ -348,11 +392,8 @@
             </td>
             <td style="text-align: left;">
               <p>
-                I'm a CS PhD candidate advised by <a href="https://pages.cs.wisc.edu/~yongjaelee/">Prof. Yong Jae Lee</a>, and fortunate to have support from senior students: <a href="https://utkarshojha.github.io/"><strike>Dr.</strike> Prof. Utkarsh Ojha</a>, <a href="https://yuheng-li.github.io/">Dr. Yuheng Li</a>, <a href="https://hliu.cc/">Dr. Haotian Liu</a>, and <a href="https://pages.cs.wisc.edu/~mucai/">Dr. Mu Cai</a>.
-                Prior to UW-Madison, I was an AI Resident and then Research Engineer at VinAI Research (now <a href="https://www.qualcomm.com/research/artificial-intelligence">Qualcomm AI Research</a>), working with <a href="https://gshoai.github.io/">Prof. Minh Hoai Nguyen</a> and <a href="https://scholar.google.com/citations?hl=en&user=FYZ5ODQAAAAJ&view_op=list_works&sortby=pubdate">Dr. Anh Tran</a>.
-                <br>
-                I'm also lucky enough to have maintained a long-term collaboration with Adobe Research: <a href="https://krsingh.cs.ucdavis.edu/">Dr. Krishna Kumar Singh</a>, <a href="https://research.adobe.com/person/eli-shechtman/">Dr. Eli Shechtman</a>, <a href="https://yilinwang.org/">Dr. Yilin Wang</a>, and many other inspiring folks there.
-                <br>
+                I'm a CS PhD candidate advised by <a href="https://pages.cs.wisc.edu/~yongjaelee/">Prof. Yong Jae Lee</a>.<br>
+                I'm broadly interested in Personal AGI, especially enabling AI agents to mine, organize, and reason over visual knowledge.
                 <!-- <br> -->
                 <!-- Before that, I was an <a href="https://www.qualcomm.com/research/artificial-intelligence/ai-residency-program">AI Research Resident</a> @ VinAI Research (now Qualcomm AI Residency), where I had the privilege of working closely with <a href="https://scholar.google.com/citations?hl=en&user=FYZ5ODQAAAAJ&view_op=list_works&sortby=pubdate">Dr. Anh Tran</a>, <a href="https://gshoai.github.io/">Prof. Minh Hoai Nguyen</a>, <a href="https://ducthanhnguyen.weebly.com">Dr. Duc Thanh Nguyen</a>. -->
                 <!-- , and many amazing folks there.<br> -->
@@ -363,42 +404,28 @@
                 ｡𖦹°‧ I'm taking a PhD Minor in Educational Psychology and was lucky enough to learn a lot about stereotypes and STEM from <a href="https://edpsych.education.wisc.edu/fac-staff/starr-christy/">Prof. Christy Starr</a> (thank you!!).<br>
                 This inspired me to create <a href="https://viet-wics.github.io/"><img src="https://viet-wics.github.io/assets/img/favicon.ico" height="20"> viet-wisc: a collection of Vietnamese women working in Computer Science (PhD)</a>. If you're 🇻🇳🙋‍♀️, you might find it inspiring~ 🌱<br>
               </p> -->
-              <p class="research-vision-container expanded">
-                <span class="research-vision-toggle active">&gt; I'm interested in building <span class="research-keyword">multimodal personal AI agents</span> [<a href="https://drive.google.com/file/d/1wYseVcYIx7ZLlLpPjd0-G7D6DCrtBayK/view?usp=sharing">prelim-slides</a>, <a href="https://drive.google.com/file/d/1wDAsvYz2MhBrNHMHs29A73byCXDKH1YC/view?usp=sharing">comic</a>] &lt;</span><span class="research-vision-details active" id="research-vision-details"><br>Concretely, I study how current models can:
-                  <br>&nbsp;&nbsp;&nbsp;&nbsp;. <span class="research-keyword">perceive</span> and interpret visual inputs in human-like ways (e.g., <a href="https://thaoshibe.github.io/visii/">visii</a>, <a href="https://thaoshibe.github.io/relsim/">relsim</a>);
-                  <br>&nbsp;&nbsp;&nbsp;&nbsp;. <span class="research-keyword">understand</span> users' concepts/ environments/ etc. (e.g., <a href="https://thaoshibe.github.io/YoLLaVA/">yo'llava</a>, <a href="https://thaoshibe.github.io/YoChameleon/">yo'chameleon</a>);
-                  <!-- <br>&nbsp;&nbsp;&nbsp;&nbsp;. perceive the world in the same "unusual" way as humans do [<a href="https://thaoshibe.github.io/relsim/">CVPR'26</a>]; -->
-                  <!-- <br>It must also maintain a (long-term) memory to provide more personalized and context-aware responses [<text style="color:red">tbd</text>]. -->
-                  <br>&nbsp;&nbsp;&nbsp;&nbsp;. and <span class="research-keyword">reason</span> over user's (messy/ sparse) data to extract relevant and useful memories (e.g., <a href="https://thaoshibe.github.io/camroll/">camroll</a>, <a href="https://viettmab.github.io/visualmem-page/">visualmem</a>, <a href="https://thaoshibe.github.io/multimodal-personal-agent/#3-multimodal-personal-ai-agents">camroll-agent</a>, and <a href="https://thaoshibe.github.io/multimodal-personal-agent/#4-multimodal-memory-writer">pix2mem-agent</a>).
-
-                  <br>Today's models are powerful but general-purpose (fig, left); my research steps toward adapting them into personal (and agentic) ones (fig, right) (.❛ ᴗ ❛.).
-                </span>
+              <p>
+                I am grateful to have worked with <a href="https://utkarshojha.github.io/">Prof. Utkarsh Ojha</a>, <a href="https://yuheng-li.github.io/">Dr. Yuheng Li</a>, <a href="https://hliu.cc/">Dr. Haotian Liu</a>, and <a href="https://pages.cs.wisc.edu/~mucai/">Dr. Mu Cai</a>. I'm also fortunate to have maintained a long-term collaboration with Adobe Research, working with <a href="https://krsingh.cs.ucdavis.edu/">Dr. Krishna Kumar Singh</a>, <a href="https://research.adobe.com/person/eli-shechtman/">Dr. Eli Shechtman</a>, <a href="https://yilinwang.org/">Dr. Yilin Wang</a>, and many other inspiring folks.
               </p>
               <p>
-                <center>
-                  <a href="mailto:thao.nguyen@wisc.edu">Email</a> /
-                  <a href="https://github.com/thaoshibe">GitHub</a> /
-                  <a href="https://x.com/thaoshibe">X</a> /
-                  <a href="./images/thao_wechat.jpg">WeChat</a> /
-                  <a href="https://scholar.google.com/citations?hl=en&user=P_6-46UAAAAJ&view_op=list_works&sortby=pubdate">Google Scholar</a> /
-                  <a href="https://drive.google.com/file/d/17STKdJuOWiOpHgdx2WvtKp-w-rIaxK-Y/view?usp=sharing">Resume/CV</a>
-                </center>
+                Prior to my PhD, I was an AI Resident and then a Research Engineer at VinAI Research (now <a href="https://www.qualcomm.com/research/artificial-intelligence">Qualcomm AI Research</a>), working with <a href="https://gshoai.github.io/">Prof. Minh Hoai Nguyen</a> and <a href="https://scholar.google.com/citations?hl=en&user=FYZ5ODQAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Dr. Anh Tran</a>.
               </p>
+              <p style="text-align:center;color:var(--callout-color)">
+                &gt; I'm on the 2027 job market. Feel free to email me, thank you :D
+              </p>
+              <nav class="contact-links" aria-label="Contact and profile links">
+                <a href="mailto:thao.nguyen@wisc.edu" aria-label="Email thao.nguyen@wisc.edu" title="thao.nguyen@wisc.edu"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+                <a href="https://github.com/thaoshibe" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                <a href="https://x.com/thaoshibe" aria-label="X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                <a href="https://www.facebook.com/kimtuthap97/" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/thaoshibe/" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+                <a href="./images/thao_wechat.jpg" aria-label="WeChat" title="WeChat"><i class="fa-brands fa-weixin" aria-hidden="true"></i></a>
+                <a href="https://scholar.google.com/citations?hl=en&amp;user=P_6-46UAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
+                <a href="https://drive.google.com/file/d/17STKdJuOWiOpHgdx2WvtKp-w-rIaxK-Y/view?usp=sharing" aria-label="Resume/CV" title="Resume/CV"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></a>
+              </nav>
             </td>
           </tr>
         </table>
-        <!-- About Me Section -->
-        <h2>About Me</h2>
-        <p>5th year CS PhD candidate &ndash; <a href="https://www.wisc.edu/">University of Wisconsin&ndash;Madison</a>. <span style="color:#EE4B2B"><i>&gt; I'm on 2027 job market. Feel free to ping me aaaa</i></span>
-          <br> <b>Contact</b>: thao.nguyen@wisc.edu | thao.ntp0414@gmail.com
-          <br> <b>Research interests</b>: <span class="research-keyword">Multimodal Personal AI Agents</span>, <span class="research-keyword">Visual Memory</span>.
-        </p>
-        <a href="https://drive.google.com/file/d/1wYseVcYIx7ZLlLpPjd0-G7D6DCrtBayK/view?usp=sharing">
-          <img src="./images/home/research-vision.webp" alt="Thao Nguyen's research vision for personal AI agents and visual memory" width="1800" height="480" style="width: 100%; height: auto;" decoding="async" />
-        </a>
-        <div style="text-align: right; font-size: 90%;">
-          For the full story behind this figure, see my [<a href="https://drive.google.com/file/d/1wYseVcYIx7ZLlLpPjd0-G7D6DCrtBayK/view?usp=sharing">prelim slides</a>] or [<a href="https://drive.google.com/file/d/1wDAsvYz2MhBrNHMHs29A73byCXDKH1YC/view?usp=sharing">short comic</a>] :)
-        </div>
         <!-- Illustration of my research vision (.❛ ᴗ ❛.). -->
         <!-- <p style="font-size:90%" class="research-vision-container">
           <span class="research-vision-toggle" onclick="toggleResearchVision()">"I hope everyone can have their <i>very own personal assistant</i>, very soon.</span><span class="research-vision-details" id="research-vision-details">
@@ -412,13 +439,14 @@
         </p> -->
 
         <!-- Publications Section -->
-        <h2>
-          Selected Publications
-          <span style="font-size: 0.7em; font-weight: normal;">
-            [<a href="javascript:void(0)" class="pub-toggle active" id="toggle-selected">my favorites <span id="count-selected"></span></a> | 
-            <a href="javascript:void(0)" class="pub-toggle" id="toggle-all">still my favorites, but all <span id="count-all"></span></a>]
-          </span>
-        </h2>
+        <h2>Selected Publications</h2>
+        <img src="./images/home/research-vision.webp" alt="Thao Nguyen's research vision for personal AI agents and visual memory" width="1724" height="480" style="width: 100%; height: auto;" decoding="async" />
+        <div style="text-align: right; font-size: 90%;">
+          <i>For the full story of this figure, see my [<a href="https://drive.google.com/file/d/1wYseVcYIx7ZLlLpPjd0-G7D6DCrtBayK/view?usp=sharing">prelim slides</a>] :) For all publications, see my <a href="https://scholar.google.com/citations?hl=en&amp;user=P_6-46UAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a>.</i>
+        </div>
+        <!-- <p>
+          My recent projects have focused on enabling AI agents to understand and reason over users' long-horizon personal data, including building evaluation benchmarks, curating real-world and synthetic data for training, and developing post-training methods to improve their reasoning capabilities.
+        </p> -->
         <!-- Pix2Mem-Agent -->
         <table class="imgtable publication-table" data-selected="true">
           <tr>
@@ -430,10 +458,9 @@
             <td align="left;vertical-align: middle;">
               <p>
                 <a href="https://thaoshibe.github.io/multimodal-personal-agent/"><b>Learning to Write Contextualized Visual Memories for Personal AI Agents</b></a><br>
-                <i style="color:#888"><small>training memory writers to connect photos across time and write contextualized memories</small></i><br>
+                <!-- <i style="color:#888"><small>training memory writers to connect photos across time and write contextualized memories</small></i><br> -->
                 <i><b>Thao Nguyen</b>, Viet Nguyen, Krishna Kumar Singh, Eli Shechtman, Alexei A. Efros, Yong Jae Lee<sup>&para;</sup>, Yuheng Li<sup>&para;</sup></i><br>
-                arXiv preprint, 2026<br>
-                <i><small>(<sup>&para;</sup>: equal advising)</small></i><br>
+                <b>NeurIPS</b>, 2026<br>
                 [<a href="https://thaoshibe.github.io/multimodal-personal-agent/">Project Page</a>, <a href="https://arxiv.org/abs/2612.15489">Paper</a>]
               </p>
             </td>
@@ -450,10 +477,9 @@
             <td align="left;vertical-align: middle;">
               <p>
                 <a href="https://thaoshibe.github.io/multimodal-personal-agent/"><b>Learning to Reason over Long-Horizon Personal Visual Data</b></a><br>
-                <i style="color:#888"><small>training personal agents to know when to read text and when to look at photos</small></i><br>
+                <!-- <i style="color:#888"><small>training personal agents to know when to read text and when to look at photos</small></i><br> -->
                 <i><b>Thao Nguyen</b><sup>*</sup>, Viet Nguyen<sup>*</sup>, Krishna Kumar Singh, Eli Shechtman, Alexei A. Efros, Yong Jae Lee<sup>&para;</sup>, Yuheng Li<sup>&para;</sup></i><br>
-                arXiv preprint, 2026<br>
-                <i><small>(<sup>*</sup>: equal contribution; <sup>&para;</sup>: equal advising)</small></i><br>
+                <b>NeurIPS</b>, 2026<br>
                 [<a href="https://thaoshibe.github.io/multimodal-personal-agent/">Project Page</a>, <a href="https://arxiv.org/abs/2612.15482">Paper</a>]
               </p>
             </td>
@@ -470,17 +496,16 @@
             <td align="left;vertical-align: middle;">
               <p>
                 <a href="https://thaoshibe.github.io/camroll/"><b>Personal AI Agent for Camera Roll VQA</b></a><br>
-                <i style="color:#888"><small>a conversational AI agent with hierarchical memory and tools for reasoning over years of personal photos.</small></i><br>
+                <!-- <i style="color:#888"><small>a conversational AI agent with hierarchical memory and tools for reasoning over years of personal photos.</small></i><br> -->
                 <i><b>Thao Nguyen</b>, Krishna Kumar Singh, Donghyun Kim, Yong Jae Lee<sup>&dagger;</sup>, Yuheng Li<sup>&dagger;</sup></i><br>
-                arXiv preprint, 2026<br>
-                <i><small>(<sup>&dagger;</sup>: equal advising)</small></i><br>
+                <b>ICLR</b>, 2027<br>
                 [<a href="https://thaoshibe.github.io/camroll/">ProjectPage</a>, <a href="https://thaoshibe.github.io/camroll/page/demo.html">Demo</a>, <a href="https://github.com/thaoshibe/camroll">Code</a>, <a href="https://arxiv.org/abs/2606.05275">Paper</a>]
               </p>
             </td>
           </tr>
         </table>
         <!-- VisualMem -->
-        <table class="imgtable publication-table" data-selected="false">
+        <table class="imgtable publication-table" data-selected="true">
           <tr>
             <td>
               <a href="https://viettmab.github.io/visualmem-page/">
@@ -490,10 +515,9 @@
             <td align="left;vertical-align: middle;">
               <p>
                 <a href="https://viettmab.github.io/visualmem-page/"><b>VisualMem: Personal Visual Memory from Explicit and Implicit Evidence</b></a><br>
-                <i style="color:#888"><small>building personal visual memory from explicit and implicit evidence in users' photos.</small></i><br>
+                <!-- <i style="color:#888"><small>building personal visual memory from explicit and implicit evidence in users' photos.</small></i><br> -->
                 <i>Viet Nguyen, <b>Thao Nguyen</b>, Vishal M. Patel<sup>&dagger;</sup>, Yuheng Li<sup>&dagger;</sup></i><br>
-                arXiv preprint, 2026<br>
-                <i><small>(<sup>&dagger;</sup>: equal advising)</small></i><br>
+                <b>NeurIPS</b>, 2026<br>
                 [<a href="https://viettmab.github.io/visualmem-page/">ProjectPage</a>, <a href="https://github.com/viettmab/visualmem">Code</a>, <a href="https://arxiv.org/abs/2605.28806">Paper</a>]
               </p>
             </td>
@@ -510,9 +534,9 @@
             <td align="left;vertical-align: middle;">
               <p>
                 <a href="https://sichengmo.github.io/GroupDiff/"><b>Group Diffusion: Enhancing Image Generation by Unlocking Cross-Sample Collaboration</b></a><br>
-                <i style="color:#888"><small>enabling diffusion samples to collaborate through cross-sample attention.</small></i><br>
+                <!-- <i style="color:#888"><small>enabling diffusion samples to collaborate through cross-sample attention.</small></i><br> -->
                 <i>Sicheng Mo,<b>Thao Nguyen</b>, Richard Zhang, Nicholas Kolkin, Siddharth Srinivasan Iyer, Eli Shechtman, Krishna Kumar Singh, Yong Jae Lee, Bolei Zhou, Yuheng Li</i><br>
-                Conference on Computer Vision and Pattern Recognition (<b>CVPR</b>), 2026<br>
+                <b>CVPR</b>, 2026<br>
                 [<a href="https://sichengmo.github.io/GroupDiff/">ProjectPage</a>, <a href="https://github.com/adobe-research/GroupDiff">Code</a>, <a href="https://arxiv.org/abs/2512.10954">Paper</a>]
               </p>
             </td>
@@ -529,11 +553,10 @@
             <td align="left;vertical-align: middle;">
               <p>
                 <a href="https://thaoshibe.github.io/relsim/"><b>Relational Visual Similarity</b></a><br>
-                <i style="color:#888"><small>measuring similarity through relations, not just appearance.</small></i><br>
+                <!-- <i style="color:#888"><small>measuring similarity through relations, not just appearance.</small></i><br> -->
                 <i><b>Thao Nguyen</b>, Sicheng Mo, Krishna Kumar Singh, Yilin Wang, Jing Shi, Nicholas Kolkin, Eli Shechtman, Yong Jae Lee<sup>&dagger;</sup>, Yuheng Li<sup>&dagger;</sup></i><br>
-                Conference on Computer Vision and Pattern Recognition (<b>CVPR</b>), 2026<br>
-                <i style="color:#ee2400"><small><a href="https://x.com/thaoshibe/status/2062396189115617368" target="_blank" style="color:#ee2400">Best Paper Award @ 🏆 CVPR 2026 Workshop: "CogVL: Cognitive Foundations for Multimodal Models"</a></small></i><br>
-                <i><small>(<sup>&dagger;</sup>: equal advising)</small></i><br>
+                <b>CVPR</b>, 2026<br>
+                <i style="color:var(--award-color)"><small><a href="https://x.com/thaoshibe/status/2062396189115617368" target="_blank" style="color:var(--award-color)">Best Paper Award @ 🏆 CVPR 2026 Workshop: "CogVL: Cognitive Foundations for Multimodal Models"</a></small></i><br>
                 [<a href="https://thaoshibe.github.io/relsim/">ProjectPage</a>, <a href="https://thaoshibe.github.io/cs-conference-posters/#cvpr-2026">Poster</a>, <a href="https://github.com/thaoshibe/relsim">Code</a>, <a href="https://arxiv.org/abs/2512.07833">Paper</a>]
               </p>
             </td>
@@ -550,10 +573,10 @@
             <td align="left;vertical-align: middle;">
               <p>
                 <a href="https://sichengmo.github.io/XFusion/"><b>X-Fusion: Introducing New Modality to Frozen Large Language Models</b></a><br>
-                <i style="color:#888"><small>adding visual understanding and generation to a frozen LLM.</small></i><br>
+                <!-- <i style="color:#888"><small>adding visual understanding and generation to a frozen LLM.</small></i><br> -->
                 <i>Sicheng Mo, <b>Thao Nguyen</b>, Xun Huang, Siddharth Srinivasan Iyer, Yijun Li, Yuchen Liu, Abhishek Tandon, Eli Shechtman, Krishna Kumar Singh, Yong Jae Lee, Bolei Zhou, Yuheng Li</i><br>
-                International Conference on Computer Vision (<b>ICCV</b>), 2025<br>
-                <i style="color:#ee2400"><small>Best Paper Award @ 🏆 CVPR 2025 Workshop: "Transformers for Vision (T4V)"</small></i><br>
+                <b>ICCV</b>, 2025<br>
+                <i style="color:var(--award-color)"><small>Best Paper Award @ 🏆 CVPR 2025 Workshop: "Transformers for Vision (T4V)"</small></i><br>
                 [<a href="https://sichengmo.github.io/XFusion/">ProjectPage</a>, <a href="./relsim/404.html">Code</a>, <a href="https://arxiv.org/abs/2504.20996">Paper</a>]
               </p>
             </td>
@@ -571,10 +594,10 @@
             <td align="left;vertical-align: middle;">
               <p>
                 <a href="https://thaoshibe.github.io/YoChameleon/"><b>Yo'Chameleon: Personalized Vision and Language Generation</b></a><br>
-                <i style="color:#888"><small>personalizing an MLLM to understand and generate a user-specific concept.</small></i><br>
+                <!-- <i style="color:#888"><small>personalizing an MLLM to understand and generate a user-specific concept.</small></i><br> -->
                 <i><b>Thao Nguyen</b>, Krishna Kumar Singh, Jing Shi, Trung Bui, Yong Jae Lee<sup>&dagger;</sup>, Yuheng Li<sup>&dagger;</sup></i><br>
-                Conference on Computer Vision and Pattern Recognition (<b>CVPR</b>), 2025<br>
-                <i><small>(<sup>&dagger;</sup>: equal advising; also presented at CVPR 2025 Workshop: "What is Next in Multimodal Foundation Models?")</small></i><br>
+                <b>CVPR</b>, 2025<br>
+                <i><small>(also presented at CVPR 2025 Workshop: "What is Next in Multimodal Foundation Models?")</small></i><br>
                 [<a href="https://thaoshibe.github.io/YoChameleon/">ProjectPage</a>, <a href="https://thaoshibe.github.io/cs-conference-posters/#cvpr-2025">Poster</a>, <a href="https://thaoshibe.github.io/YoChameleon/">Code</a>, <a href="https://arxiv.org/abs/2504.20998">Paper</a>]
               </p>
             </td>
@@ -592,9 +615,9 @@
             <td align="left;vertical-align: middle;">
               <p>
                 <a href="https://thaoshibe.github.io/YoLLaVA/"><b>Yo'LLaVA: Your Personalized Language and Vision Assistant</b></a><br>
-                <i style="color:#888"><small>teaching a VLM to converse about a user-specific subject from a few images.</small></i><br>
+                <!-- <i style="color:#888"><small>teaching a VLM to converse about a user-specific subject from a few images.</small></i><br> -->
                 <i><b>Thao Nguyen</b>, Haotian Liu, Yuheng Li, Mu Cai, Utkarsh Ojha, Yong Jae Lee</i><br>
-                Neural Information Processing Systems (<b>NeurIPS</b>), 2024<br>
+                <b>NeurIPS</b>, 2024<br>
                 [<a href="https://thaoshibe.github.io/YoLLaVA/">ProjectPage</a>, <a href="https://neurips.cc/media/PosterPDFs/NeurIPS%202024/93737.png?t=1729115312.34047">Poster</a>, <a href="https://github.com/WisconsinAIVision/YoLLaVA">Code</a>, <a href="https://arxiv.org/abs/2406.09400">Paper</a>]
               </p>
             </td>
@@ -612,9 +635,9 @@
             <td align="left;vertical-align: middle;">
               <p>
                 <a href="https://thaoshibe.github.io/edit-one-for-all"><b>Edit One for All: Interactive Batch Image Editing</b></a><br>
-                <i style="color:#888"><small>make one edit on a single image, then propagate it across a whole batch interactively.</small></i><br>
+                <!-- <i style="color:#888"><small>make one edit on a single image, then propagate it across a whole batch interactively.</small></i><br> -->
                 <i><b>Thao Nguyen</b>, Utkarsh Ojha, Yuheng Li, Haotian Liu, Yong Jae Lee</i><br>
-                Conference on Computer Vision and Pattern Recognition (<b>CVPR</b>), 2024<br>
+                <b>CVPR</b>, 2024<br>
                 [<a href="https://thaoshibe.github.io/edit-one-for-all">ProjectPage</a>, <a href="https://drive.google.com/file/d/13Yg0-5fv_u1y11Q1ZjbblmqQAHIi4ve9/view">Poster</a>, <a href="https://github.com/thaoshibe/edit-one-for-all">Code</a>, <a href="https://arxiv.org/abs/2401.10219">Paper</a>]
               </p>
             </td>
@@ -632,9 +655,9 @@
             <td align="left;vertical-align: middle;">
               <p>
                 <a href="https://thaoshibe.github.io/visii"><b>Visual Instruction Inversion: Image Editing via Visual Prompting</b></a><br>
-                <i style="color:#888"><small>editing an image from a visual before-and-after example, instead of a text instruction.</small></i><br>
+                <!-- <i style="color:#888"><small>editing an image from a visual before-and-after example, instead of a text instruction.</small></i><br> -->
                 <i><b>Thao Nguyen</b>, Yuheng Li, Utkarsh Ojha, Yong Jae Lee</i><br>
-                Neural Information Processing Systems (<b>NeurIPS</b>), 2023<br>
+                <b>NeurIPS</b>, 2023<br>
                 [<a href="https://thaoshibe.github.io/visii">ProjectPage</a>, <a href="https://neurips.cc/media/PosterPDFs/NeurIPS%202023/70612.png?t=1702527232.3909361">Poster</a>, <a href="https://github.com/thaoshibe/visii">Code</a>, <a href="https://arxiv.org/abs/2307.14331">Paper</a>]
               </p>
             </td>
@@ -652,9 +675,9 @@
             <td align="left; vertical-align: middle;">
               <p>
                 <a href="https://thaoshibe.github.io/CPM"><b>Lipstick ain't enough: Beyond Color Matching for In-the-Wild Makeup Transfer</b></a><br>
-                <i style="color:#888"><small>in-the-wild makeup transfer that captures patterns and textures, not just color.</small></i><br>
+                <!-- <i style="color:#888"><small>in-the-wild makeup transfer that captures patterns and textures, not just color.</small></i><br> -->
                 <i><b>Thao Nguyen</b>, Anh Tran, Minh Hoai</i><br>
-                Conference on Computer Vision and Pattern Recognition (<b>CVPR</b>), 2021<br>
+                <b>CVPR</b>, 2021<br>
                 [<a href="https://thaoshibe.github.io/CPM">ProjectPage</a>, <a href="https://github.com/VinAIResearch/CPM">Code</a>, <a href="https://www.youtube.com/watch?v=8JbqCgdc8YU">Video</a>, <a href="https://arxiv.org/abs/2104.01867">Paper</a>]
               </p>
             </td>
@@ -674,13 +697,15 @@
               <p>
                 <a href="https://drive.google.com/file/d/1fUYeSewtMufd2GLLLKKvK7EXcU6jSk78/view?usp=sharing"><b>Are Dining Expectations Culturally Conditioned? An analysis of Asian vs. American Restaurants</b></a> <font style="font-size: 0.8em; color: #dddddd;">(yes, it's not a CS conference :D)</font><br>
                 <i><b>Thao Nguyen</b> (+Yuheng Li)</i><br>
-                International Conference on Quantitative Ethnography (<b>ICQE</b>), 2025<br>
-                <i style="color:#ee2400"><small>Best poster nomination 🏆</small></i> <small>| work done during my PhD minor course with <a href="https://edpsych.education.wisc.edu/fac-staff/williamson-shaffer-david/">Prof. David Williamson Shaffer</a> 😊</small><br>
+                <b>ICQE</b>, 2025<br>
+                <i style="color:var(--award-color)"><small>Best poster nomination 🏆</small></i> <small>| work done during my PhD minor course with <a href="https://edpsych.education.wisc.edu/fac-staff/williamson-shaffer-david/">Prof. David Williamson Shaffer</a> 😊</small><br>
                 [<a href="https://drive.google.com/file/d/1fUYeSewtMufd2GLLLKKvK7EXcU6jSk78/view?usp=sharing">Poster</a>, <a href="https://www.qesoc.org/images/qesoc/ICQE25/ICQE25_Supplement_Proceedings.pdf">Paper</a>]
               </p>
             </td>
           </tr>
         </table>
+
+        <p><i><small>(<sup>*</sup>: equal contribution; <sup>&para;</sup>, <sup>&dagger;</sup>: equal advising)</small></i></p>
 
         <!-- Blogs & Side Projects Section -->
         <h2>Blogs &amp; Side Project(s)</h2>
@@ -722,8 +747,8 @@
             </li>
         </ul>
 
-        <!-- Misc Section -->
-        <h2>Misc</h2>
+        <!-- Meet my pets Section -->
+        <h2>Meet my pets</h2>
         <center>
           <table class="imgtable">
             <tr>
@@ -741,16 +766,16 @@
                 <br>
                 <div id="notice" style="display:none; font-size:.7em;">
                   <p></p>
-                  <p style="color:#B2560D">
+                  <p style="color:var(--pet-color)">
                     ⬅ <b>Bơ the Shiba</b> is a cheese lover, salad hater, &amp; professional balls retriever 🧀.<br>
                     &nbsp&nbsp&nbsp&nbsp&nbspHis research interests lie broadly in the sleeping area 💤, focusing on squeaky toys 🐶.
                   </p>
-                  <p style="text-align:right;color:#555555">
+                  <p style="text-align:right;color:var(--subtle-color)">
                     <b>Mam the Cat</b> is a snooze expert 😴 ➞<br>
                     He's also passionate about texture analysis, as he spends a lot of time scratching everything 😾.&nbsp&nbsp&nbsp&nbsp&nbsp
                   </p>
                   <p style="font-size:120%">
-                    <center>"🥑 Read our journey from Vietnam 🇻🇳 to the US 🇺🇸 <a style="color:#0000CD" href='./posts/Bo-and-journey-to-the-US.html'>here ✈️."</a></center>
+                    <center>"🥑 Read our journey from Vietnam 🇻🇳 to the US 🇺🇸 <a style="color:var(--active-color)" href='./posts/Bo-and-journey-to-the-US.html'>here ✈️."</a></center>
                   </p>
                 </div>
                 <div class="conference-strip">
@@ -784,7 +809,7 @@
         <!-- Footer -->
         <div id="footer">
           <div id="footer-text"> 
-            You've reached the end. This website is modified from <a href="https://github.com/wsshin/jemdoc_mathjax" target="_blank">jemdoc+MathJax</a> (<a href="index.jemdoc">source</a>).
+            You've reached the end.
             Last Updated: <time datetime="2026-12-13">13th Dec 2026</time>.
           </div>
         </div>
@@ -802,61 +827,6 @@
   </div>
 
   <!-- Scripts -->
-  <script>
-    // Publication toggle functionality
-    const toggleSelected = document.getElementById('toggle-selected');
-    const toggleAll = document.getElementById('toggle-all');
-    const publications = document.querySelectorAll('.publication-table');
-    const sections = document.querySelectorAll('.publication-section');
-    const countSelectedSpan = document.getElementById('count-selected');
-    const countAllSpan = document.getElementById('count-all');
-    
-    let currentView = 'selected';
-    
-    // Calculate publication counts
-    const selectedCount = Array.from(publications).filter(pub => 
-      pub.getAttribute('data-selected') === 'true'
-    ).length;
-    const totalCount = publications.length;
-    
-    // Display counts
-    countSelectedSpan.textContent = `(${selectedCount})`;
-    countAllSpan.textContent = `(${totalCount})`;
-    
-    // Function to show selected publications only
-    function showSelected() {
-      publications.forEach(pub => {
-        pub.style.display = pub.getAttribute('data-selected') === 'true' ? 'table' : 'none';
-      });
-      sections.forEach(section => {
-        section.style.display = section.getAttribute('data-selected') === 'true' ? 'block' : 'none';
-      });
-      toggleSelected.classList.add('active');
-      toggleAll.classList.remove('active');
-      currentView = 'selected';
-    }
-    
-    // Function to show all publications
-    function showAll() {
-      publications.forEach(pub => {
-        pub.style.display = 'table';
-      });
-      sections.forEach(section => {
-        section.style.display = 'block';
-      });
-      toggleAll.classList.add('active');
-      toggleSelected.classList.remove('active');
-      currentView = 'all';
-    }
-    
-    // Add event listeners
-    toggleSelected.addEventListener('click', showSelected);
-    toggleAll.addEventListener('click', showAll);
-    
-    // Initialize with selected publications view
-    showSelected();
-  </script>
-
   <script>
     // Lightbox functionality for conference images
     const lightboxImages = Array.from(document.querySelectorAll('.conference-strip .conference-img'));

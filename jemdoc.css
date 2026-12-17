@@ -1,9 +1,49 @@
 /* Default css file for jemdoc. */
 
+:root {
+	--page-bg: #f6f6f6;
+	--content-bg: #fff;
+	--text-color: #222;
+	--heading-color: #527bbd;
+	--link-color: #224b8d;
+	--muted-color: #777;
+	--subtle-color: #555;
+	--heading-border: #aaa;
+	--photo-border: #ddd;
+	--title-border: gray;
+	--footer-color: #c0c0c0;
+	--footer-link: #80a0b0;
+	--active-color: #0000CD;
+	--award-color: #ee2400;
+	--callout-color: #EE4B2B;
+	--pet-color: #B2560D;
+	color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+	--page-bg: #141415;
+	--content-bg: #1c1c1d;
+	--text-color: #e8e8e8;
+	--heading-color: #9dc4ff;
+	--link-color: #9dc4ff;
+	--muted-color: #aaa;
+	--subtle-color: #bbb;
+	--heading-border: #424246;
+	--photo-border: #424246;
+	--title-border: #606065;
+	--footer-color: #aaa;
+	--footer-link: #9dc4ff;
+	--active-color: #9dc4ff;
+	--award-color: #ff8a75;
+	--callout-color: #ff8a75;
+	--pet-color: #e7ae7d;
+	color-scheme: dark;
+}
+
 table#tlayout {
     border: none;
     border-collapse: separate;
-    background: white;
+    background: var(--content-bg);
 }
 
 /*body {
@@ -15,10 +55,11 @@ table#tlayout {
 }*/
 
 body {
-	background: #f6f6f6;
+	background: var(--page-bg);
+	color: var(--text-color);
 	/* font-family: Georgia, serif; */
-	font-family: 'Inter', Helvetica, Arial, 'Helvetica Neue', sans-serif;
-	max-width: 950px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+	max-width: 900px;
 	/*padding-bottom: 10px;*/
 	/*border: 1px solid #ddd;*/
 	/*outline: 1300px solid #fff;*/
@@ -61,7 +102,7 @@ body {
 	padding-left: 1.0em;
 	padding-right: 1.0em;
     border: none;
-    background: white;
+    background: var(--content-bg);
     text-align: left;
     vertical-align: top;
     margin: auto;
@@ -83,7 +124,7 @@ pre, tt {
 }
 
 a, a > tt {
-	color: #224b8d;
+	color: var(--link-color);
 	text-decoration: none;
 }
 
@@ -119,7 +160,7 @@ div.menu-item {
 div#toptitle {
 	padding-bottom: 0.2em;
 	margin-bottom: 1.5em;
-	border-bottom: 3px double gray;
+	border-bottom: 3px double var(--title-border);
 }
 
 /* Reduce space if we begin the page with a title. */
@@ -144,13 +185,13 @@ strong {
 
 
 h1, h2, h3 {
-	color: #527bbd;
+	color: var(--heading-color);
 	margin-top: 0.5em;
 	margin-bottom: 0.3em;
 	padding-bottom: 0.2em;
 	line-height: 1.0;
 	padding-top: 0.3em;
-	border-bottom: 1px solid #aaaaaa;
+	border-bottom: 1px solid var(--heading-border);
 }
 
 h1 {
@@ -185,14 +226,14 @@ pre {
 
 div#footer {
 	font-size: small;
-	border-top: 1px solid #c0c0c0;
+	border-top: 1px solid var(--footer-color);
 	padding-top: 0.1em;
 	margin-top: 4.0em;
-	color: #c0c0c0;
+	color: var(--footer-color);
 }
 
 div#footer a {
-	color: #80a0b0;
+	color: var(--footer-link);
 }
 
 div#footer-text {
