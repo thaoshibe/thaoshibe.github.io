@@ -1311,3 +1311,15 @@ body.board-page .pet-intro { z-index: auto; }
 @media (max-width: 1100px) {
   .pet-intros { display: none; }
 }
+
+/* a row of Instagram slides under a post; each slide has a day and a night image, shown by theme */
+.post-content .post-slides { display: flex; gap: 14px; margin: 36px 0 28px; }
+.post-content .post-slides a { flex: 1; min-width: 0; }
+.post-content .post-slides img { width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 8px 20px rgba(0,0,0,.10); cursor: zoom-in; }
+.post-content .post-slides .slide-night { display: none; }
+html[data-theme="dark"] .post-content .post-slides .slide-day { display: none; }
+html[data-theme="dark"] .post-content .post-slides .slide-night { display: block; }
+html[data-theme="dark"] .post-content .post-slides img { box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 22px rgba(0,0,0,.45); }
+@media (max-width: 640px) { .post-content .post-slides { flex-wrap: wrap; } .post-content .post-slides a { flex: 0 0 calc(50% - 7px); } }
+/* the board layout hides plain <hr>; these breakers frame the slide row */
+body.board-page .post-content hr.slides-break { display: block; width: min(820px, 100%); margin: 40px auto; border: none; border-top: 2px dashed currentColor; opacity: .45; }
