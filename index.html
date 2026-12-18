@@ -115,15 +115,27 @@
       position: relative;
     }
     #toptitle h1 {
-      padding-right: 110px;
+      padding-right: 230px;
     }
-    #theme-toggle {
+    .header-actions {
       position: absolute;
       right: 0;
       top: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    #theme-toggle[hidden] {
+      display: none;
+    }
+    .header-actions a,
+    #theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      box-sizing: border-box;
       width: auto;
       height: 36px;
-      padding: 4px 8px;
+      padding: 4px 2px;
       border: none;
       background: transparent;
       color: var(--text-color);
@@ -132,9 +144,11 @@
       line-height: 1;
       cursor: pointer;
     }
+    .header-actions a:hover,
     #theme-toggle:hover {
       color: var(--link-color);
     }
+    .header-actions a:focus-visible,
     #theme-toggle:focus-visible {
       outline: 2px solid var(--link-color);
       outline-offset: 3px;
@@ -378,14 +392,18 @@
         <!-- Header -->
         <div id="toptitle">
           <h1>Thao Nguyen (Shibe)</h1>
-          <button type="button" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false" hidden><span id="theme-label-light">Light</span> / <span id="theme-label-dark">Dark</span></button>
+          <div class="header-actions">
+            <a href="#blogs">Blogs</a>
+            <a href="https://drive.google.com/file/d/17STKdJuOWiOpHgdx2WvtKp-w-rIaxK-Y/view?usp=sharing">Resume</a>
+            <button type="button" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false" hidden><span id="theme-label-light">Light</span>&nbsp;/&nbsp;<span id="theme-label-dark">Dark</span></button>
+          </div>
         </div>
         <!-- Profile Section -->
         <table class="imgtable">
           <tr>
             <td>
               <a href="./images/thao-android.jpg">
-                <img src="./images/home/thao-android.webp" alt="Thao at Googleplex" width="270" height="360" fetchpriority="high" />
+                <img src="./images/home/thao-android.webp" alt="Thao at Googleplex" width="255" height="340" fetchpriority="high" />
                 <!-- <br> -->
                 <!-- <text style="font-size:60%;color:#A9A9A9">Photo taken at Googleplex @ Summer 2024 ╮ (. ❛ ᴗ ❛.) ╭</text><br> -->
               </a>&nbsp;
@@ -408,7 +426,7 @@
                 I am grateful to have worked with <a href="https://utkarshojha.github.io/">Prof. Utkarsh Ojha</a>, <a href="https://yuheng-li.github.io/">Dr. Yuheng Li</a>, <a href="https://hliu.cc/">Dr. Haotian Liu</a>, and <a href="https://pages.cs.wisc.edu/~mucai/">Dr. Mu Cai</a>. I'm also fortunate to have maintained a long-term collaboration with Adobe Research, working with <a href="https://krsingh.cs.ucdavis.edu/">Dr. Krishna Kumar Singh</a>, <a href="https://research.adobe.com/person/eli-shechtman/">Dr. Eli Shechtman</a>, <a href="https://yilinwang.org/">Dr. Yilin Wang</a>, and many other inspiring folks.
               </p>
               <p>
-                Prior to my PhD, I was an AI Resident and then a Research Engineer at VinAI Research (now <a href="https://www.qualcomm.com/research/artificial-intelligence">Qualcomm AI Research</a>), working with <a href="https://gshoai.github.io/">Prof. Minh Hoai Nguyen</a> and <a href="https://scholar.google.com/citations?hl=en&user=FYZ5ODQAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Dr. Anh Tran</a>.
+                Prior to my PhD, I was an AI Resident and then a Research Engineer at VinAI Research (now <a href="https://www.qualcomm.com/research/artificial-intelligence">Qualcomm AI Research</a>), working with <a href="https://gshoai.github.io/">Prof. Minh Hoai Nguyen</a> and <a href="https://scholar.google.com/citations?hl=en&user=FYZ5ODQAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Dr. Anh Tran</a>. I earned my bachelor's degree in Applied Mathematics (Talented Program) at Hanoi University of Science and Technology.
               </p>
               <p style="text-align:center;color:var(--callout-color)">
                 &gt; I'm on the 2027 job market. Feel free to email me, thank you :D
@@ -460,7 +478,7 @@
                 <a href="https://thaoshibe.github.io/multimodal-personal-agent/"><b>Learning to Write Contextualized Visual Memories for Personal AI Agents</b></a><br>
                 <!-- <i style="color:#888"><small>training memory writers to connect photos across time and write contextualized memories</small></i><br> -->
                 <i><b>Thao Nguyen</b>, Viet Nguyen, Krishna Kumar Singh, Eli Shechtman, Alexei A. Efros, Yong Jae Lee<sup>&para;</sup>, Yuheng Li<sup>&para;</sup></i><br>
-                <b>NeurIPS</b>, 2026<br>
+                <b>arXiv preprint</b>, 2026<br>
                 [<a href="https://thaoshibe.github.io/multimodal-personal-agent/">Project Page</a>, <a href="https://arxiv.org/abs/2612.15489">Paper</a>]
               </p>
             </td>
@@ -479,7 +497,7 @@
                 <a href="https://thaoshibe.github.io/multimodal-personal-agent/"><b>Learning to Reason over Long-Horizon Personal Visual Data</b></a><br>
                 <!-- <i style="color:#888"><small>training personal agents to know when to read text and when to look at photos</small></i><br> -->
                 <i><b>Thao Nguyen</b><sup>*</sup>, Viet Nguyen<sup>*</sup>, Krishna Kumar Singh, Eli Shechtman, Alexei A. Efros, Yong Jae Lee<sup>&para;</sup>, Yuheng Li<sup>&para;</sup></i><br>
-                <b>NeurIPS</b>, 2026<br>
+                <b>arXiv preprint</b>, 2026<br>
                 [<a href="https://thaoshibe.github.io/multimodal-personal-agent/">Project Page</a>, <a href="https://arxiv.org/abs/2612.15482">Paper</a>]
               </p>
             </td>
@@ -707,8 +725,8 @@
 
         <p><i><small>(<sup>*</sup>: equal contribution; <sup>&para;</sup>, <sup>&dagger;</sup>: equal advising)</small></i></p>
 
-        <!-- Blogs & Side Projects Section -->
-        <h2>Blogs &amp; Side Project(s)</h2>
+        <!-- Blogs Section -->
+        <h2 id="blogs">Blogs</h2>
               <!-- <p style="font-size:80%;color:#A9A9A9">
                 ｡𖦹°‧ I'm taking a PhD Minor in Educational Psychology and was lucky enough to learn a lot about stereotypes and STEM from <a href="https://edpsych.education.wisc.edu/fac-staff/starr-christy/">Prof. Christy Starr</a> (thank you!!).<br>
                 This inspired me to create <a href="https://viet-wics.github.io/"><img src="https://viet-wics.github.io/assets/img/favicon.ico" height="20"> viet-wisc: a collection of Vietnamese women working in Computer Science (PhD)</a>. If you're 🇻🇳🙋‍♀️, you might find it inspiring~ 🌱<br>
@@ -718,7 +736,7 @@
             <div class="random-item" style="flex: 0 0 auto;">
               <a href="https://thaoshibe.github.io/multimodal-personal-agent/">
                 <img src="./images/home/multimodal-personal-agent.webp" alt="Multimodal Personal AI Agents blog teaser" width="248" height="155" loading="lazy" decoding="async" />
-                A research blog on personal AI agents
+                A blog on Multimodal Personal AI Agents
               </a>
             </div>
             <div class="random-item" style="flex: 0 0 auto;">
@@ -726,23 +744,25 @@
                 <img src="./images/home/four-little-paws.webp" alt="4-ban-chan-nho-xiu" width="194" height="155" loading="lazy" decoding="async" />
                 A blog about me &amp; my pets
               </a>
-            </div>
-            <div class="random-item" style="flex: 0 0 auto;">
-              <a href="https://viet-wics.github.io/">
-                <img src="./images/home/viet-wics.webp" alt="viet-wics" width="134" height="155" loading="lazy" decoding="async" />
-                Vietnamese women in CS
-              </a>
+              <br><small>(with help from my own research)</small>
             </div>
           </div>
-        <div style="text-align:left; margin-top:10px;">When I make no progress on my research 🐢, I create and maintain these:</div>
+        <!-- Side Projects Section -->
+        <h2>Side Project(s)</h2>
+        <!-- <div style="text-align:left; margin-top:10px;">When I make no progress on my research 🐢, I create and maintain these:</div> -->
         <ul class="side-list side-list-full">
-            <li><a href="https://thaoshibe.github.io/chugiai-zh-en-vi/">🈶 [chugiai-zh-en-vi] Help you learn Chinese (inline pinyin, word segmentation, vocab, etc.)</a></li>
-            <li><a href="https://github.com/thaoshibe/cs-conference-posters">🪧 [cs-conference-posters] CVPR/NeurIPS poster templates (pptx)</a>
-              <span class="side-muted">&mdash; the relsim (cvpr'26) poster gone viral ;) [<a href="https://x.com/PaulGavrikov/status/2064016574080823575" target="_blank">1</a>, <a href="https://x.com/thaoshibe/status/2063481226242277621" target="_blank">2</a>, <a href="https://x.com/JieWang_ZJUI/status/2063770663983395319" target="_blank">3</a>], and some silly memes ;) [<a href="https://x.com/dantkz/status/2063416988362563774" target="_blank">1</a>, <a href="https://x.com/thaoshibe/status/1804210024388136980" target="_blank">2</a>]</span></li>
+            <li>Useful tools:
+              <ul>
+                <li>[<a href="https://viet-wics.github.io/">viet-wics</a>] Vietnamese Women in Computer Science</li>
+                <li>[<a href="https://thaoshibe.github.io/chugiai-zh-en-vi/">chugiai-zh-en-vi</a>] Chinese sentence annotator</li>
+                <li>[<a href="https://github.com/thaoshibe/cs-conference-posters">cs-conference-posters</a>] My CVPR/NeurIPS posters (PPTX)
+                  <span class="side-muted">&mdash; my poster went viral ;) [<a href="https://x.com/PaulGavrikov/status/2064016574080823575" target="_blank">1</a>, <a href="https://x.com/thaoshibe/status/2063481226242277621" target="_blank">2</a>, <a href="https://x.com/JieWang_ZJUI/status/2063770663983395319" target="_blank">3</a>]; some cvpr memes [<a href="https://x.com/dantkz/status/2063416988362563774" target="_blank">1</a>, <a href="https://x.com/thaoshibe/status/1804210024388136980" target="_blank">2</a>]</span></li>
+              </ul>
+            </li>
             <li>🇻🇳 Vietnamese content (tiếng Việt):
               <ul>
-                <li><a href="https://viet-wics.github.io/vn/bai-viet/">📝 [viet-wics/bai-viet] Các bài viết/ bài dịch về chủ đề nghiên cứu khoa học và học Tiến sĩ</a></li>
-                <li><a href="https://youtu.be/796-tohYROA?si=V6NYIMXHQ0BFHFUZ"><img src="./images/home/youtube.webp" alt="" width="18" height="18" loading="lazy" decoding="async" style="vertical-align:middle;"> [Research Talk] V8 - Nguyễn Thị Phương Thảo - Đại học Wisconsin-Madison, Hoa Kỳ - Mutimodal Models</a></li>
+                <li>[<a href="https://viet-wics.github.io/vn/bai-viet/">viet-wics/bai-viet</a>] Các bài viết/ bài dịch về chủ đề nghiên cứu khoa học và học Tiến sĩ</li>
+                <li>[<a href="https://youtu.be/796-tohYROA?si=V6NYIMXHQ0BFHFUZ">research talk</a>] V8 - Nguyễn Thị Phương Thảo - Đại học Wisconsin-Madison, Hoa Kỳ - Mutimodal Models</li>
               </ul>
             </li>
         </ul>
@@ -785,7 +805,7 @@
                   <figure class="conf-polaroid"><img src="./images/home/conference-cvpr2025.webp" data-full="./images/cvpr2025.jpg" alt="cvpr2025" width="240" height="240" class="conference-img" loading="lazy" decoding="async" onclick="openLightbox(this)" /><figcaption>CVPR 2025</figcaption></figure>
                   <figure class="conf-polaroid"><img src="./images/home/conference-iccv2025.webp" data-full="./images/iccv2025.jpg" alt="iccv2025" width="240" height="240" class="conference-img" loading="lazy" decoding="async" onclick="openLightbox(this)" /><figcaption>ICCV 2025</figcaption></figure>
                   <figure class="conf-polaroid"><img src="./images/home/conference-cvpr2026.webp" data-full="./images/cvpr2026.jpg" alt="cvpr2026" width="240" height="240" class="conference-img" loading="lazy" decoding="async" onclick="openLightbox(this)" /><figcaption>CVPR 2026</figcaption></figure>
-                  <figure class="conf-polaroid"><img src="./images/home/conference-camroll.webp" data-full="./images/camroll.jpg" alt="camroll 2026" width="240" height="240" class="conference-img" loading="lazy" decoding="async" onclick="openLightbox(this)" /><figcaption>arXiv 2026</figcaption></figure>
+                  <figure class="conf-polaroid"><img src="./images/home/conference-camroll.webp" data-full="./images/camroll.jpg" alt="camroll 2026" width="240" height="240" class="conference-img" loading="lazy" decoding="async" onclick="openLightbox(this)" /><figcaption>ICLR 2027</figcaption></figure>
                 </div>
               </td>
               <td>
