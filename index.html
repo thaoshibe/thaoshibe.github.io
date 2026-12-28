@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" />
   <script src="home-theme.js"></script>
-  <link rel="icon" type="image/png" href="./images/wish-tree.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E" />
   <title>Thao Nguyen (Shibe)</title>
 
   <!-- Structured data for search engines and AI agents. Invisible to visitors. -->
@@ -113,6 +113,40 @@
     .contact-links a:focus-visible {
       outline: 2px solid var(--link-color);
       outline-offset: 3px;
+    }
+
+    .email-copy {
+      position: relative;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .email-copy:focus-visible {
+      outline: 2px solid var(--link-color);
+      outline-offset: 3px;
+    }
+    .email-copy-tooltip {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      padding: 6px 10px;
+      border: 1px solid var(--photo-border);
+      border-radius: 4px;
+      background: var(--content-bg);
+      color: var(--text-color);
+      font-size: 0.85rem;
+      white-space: nowrap;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .email-copy:hover .email-copy-tooltip,
+    .email-copy:focus .email-copy-tooltip {
+      visibility: visible;
     }
 
     #toptitle {
@@ -415,7 +449,7 @@
             <td style="text-align: left;">
               <p>
                 I'm a CS PhD candidate advised by <a href="https://pages.cs.wisc.edu/~yongjaelee/">Prof. Yong Jae Lee</a>.<br>
-                I'm broadly interested in Personal AGI, especially enabling AI agents to mine, organize, and reason over visual knowledge.
+                I'm broadly interested in <a href="https://thaoshibe.github.io/multimodal-personal-agent/">Personal AGI, especially training AI agents to mine, organize, and reason over visual knowledge.</a>
                 <!-- <br> -->
                 <!-- Before that, I was an <a href="https://www.qualcomm.com/research/artificial-intelligence/ai-residency-program">AI Research Resident</a> @ VinAI Research (now Qualcomm AI Residency), where I had the privilege of working closely with <a href="https://scholar.google.com/citations?hl=en&user=FYZ5ODQAAAAJ&view_op=list_works&sortby=pubdate">Dr. Anh Tran</a>, <a href="https://gshoai.github.io/">Prof. Minh Hoai Nguyen</a>, <a href="https://ducthanhnguyen.weebly.com">Dr. Duc Thanh Nguyen</a>. -->
                 <!-- , and many amazing folks there.<br> -->
@@ -433,7 +467,7 @@
                 Prior to my PhD, I was an AI Resident and then a Research Engineer at VinAI Research (now <a href="https://www.qualcomm.com/research/artificial-intelligence">Qualcomm AI Research</a>), working with <a href="https://gshoai.github.io/">Prof. Minh Hoai Nguyen</a> and <a href="https://scholar.google.com/citations?hl=en&user=FYZ5ODQAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Dr. Anh Tran</a>. I earned my bachelor's degree in Applied Mathematics (Talented Program) at Hanoi University of Science and Technology.
               </p>
               <p style="text-align:center;color:var(--callout-color)">
-                &gt; I'm on the 2027 job market. Feel free to email me, thank you :D
+                &gt; I'm on 2027 industry job market (MTS/ RS/ RE). <button class="email-copy" id="email-copy" type="button" aria-describedby="email-copy-tooltip">Feel free to email me :D<span class="email-copy-tooltip" id="email-copy-tooltip" role="status" aria-live="polite">thao.nguyen@wisc.edu</span></button>
               </p>
               <nav class="contact-links" aria-label="Contact and profile links">
                 <a href="mailto:thao.nguyen@wisc.edu" aria-label="Email thao.nguyen@wisc.edu" title="thao.nguyen@wisc.edu"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
@@ -461,10 +495,10 @@
         </p> -->
 
         <!-- Publications Section -->
-        <h2>Selected Publications</h2>
+        <h2>Selected Publications <span style="font-size: 60%; font-weight: normal; font-style: italic; color: var(--text-color);">[for full list, see <a href="https://scholar.google.com/citations?hl=en&amp;user=P_6-46UAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a>]</span></h2>
         <img src="./images/home/research-vision.webp" alt="Thao Nguyen's research vision for personal AI agents and visual memory" width="1724" height="480" style="width: 100%; height: auto;" decoding="async" />
         <div style="text-align: right; font-size: 90%;">
-          <i>For the full story of this figure, see my [<a href="https://drive.google.com/file/d/1wYseVcYIx7ZLlLpPjd0-G7D6DCrtBayK/view?usp=sharing">prelim slides</a>] :) For all publications, see my <a href="https://scholar.google.com/citations?hl=en&amp;user=P_6-46UAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a>.</i>
+          <i>For the full story of this figure, see my [<a href="https://drive.google.com/file/d/1wYseVcYIx7ZLlLpPjd0-G7D6DCrtBayK/view?usp=sharing">prelim slides</a>] :) (<sup>*</sup>: equal contribution; <sup>&dagger;</sup>: equal advising)</i>
         </div>
         <!-- <p>
           My recent projects have focused on enabling AI agents to understand and reason over users' long-horizon personal data, including building evaluation benchmarks, curating real-world and synthetic data for training, and developing post-training methods to improve their reasoning capabilities.
@@ -585,7 +619,7 @@
           </tr>
         </table>
         <!-- X-Fusion -->
-        <table class="imgtable publication-table" data-selected="false">
+        <table class="imgtable publication-table" data-selected="true">
           <tr>
             <td>
               <a href="https://sichengmo.github.io/XFusion/">
@@ -727,8 +761,6 @@
           </tr>
         </table>
 
-        <p style="text-align: right;"><i><small>(<sup>*</sup>: equal contribution; <sup>&dagger;</sup>: equal advising)</small></i></p>
-
         <!-- Blogs Section -->
         <h2 id="blogs">Blogs</h2>
               <!-- <p style="font-size:80%;color:#A9A9A9">
@@ -851,6 +883,42 @@
   </div>
 
   <!-- Scripts -->
+  <script>
+    const emailCopy = document.getElementById('email-copy');
+    const emailTooltip = document.getElementById('email-copy-tooltip');
+    const emailAddress = emailTooltip.textContent;
+    let emailCopyReset;
+
+    emailCopy.addEventListener('click', async function() {
+      clearTimeout(emailCopyReset);
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(emailAddress);
+        copied = true;
+      } catch {
+        const input = document.createElement('textarea');
+        input.value = emailAddress;
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        input.readOnly = true;
+        document.body.appendChild(input);
+        input.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch {
+          copied = false;
+        } finally {
+          input.remove();
+          emailCopy.focus({ preventScroll: true });
+        }
+      }
+      emailTooltip.textContent = copied ? 'Copied!' : 'Could not copy: ' + emailAddress;
+      emailCopyReset = setTimeout(function() {
+        emailTooltip.textContent = emailAddress;
+      }, 2500);
+    });
+  </script>
+
   <script>
     // Lightbox functionality for conference images
     const lightboxImages = Array.from(document.querySelectorAll('.conference-strip .conference-img'));
